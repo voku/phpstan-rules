@@ -57,4 +57,27 @@ final class ElseIfConditionBasicRuleTest extends RuleTestCase
             __DIR__ . '/fixtures/ElseIfArrayTruthinessFixFixtures.php.fixed'
         );
     }
+
+    public function testNonEmptyArrayIsNeverMarkedFixable(): void
+    {
+        if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::markTestSkipped('Fixability metadata requires PHPStan 2.3.5.');
+        }
+
+        $errors = $this->gatherAnalyserErrors([
+            __DIR__ . '/fixtures/ElseIfArrayTruthinessFixFixtures.php',
+        ]);
+
+        $nonEmptyErrors = \array_filter(
+            $errors,
+            static function (\PHPStan\Analyser\Error $error): bool {
+                return $error->getLine() >= 50;
+            }
+        );
+
+        static::assertNotEmpty($nonEmptyErrors);
+        foreach ($nonEmptyErrors as $error) {
+            static::assertFalse($error->isFixable(), 'Non-empty array conditions must remain advisory.');
+        }
+    }
 }

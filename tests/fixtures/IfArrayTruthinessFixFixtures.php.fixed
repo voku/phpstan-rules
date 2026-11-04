@@ -59,3 +59,16 @@ function checkPossiblyUndefinedArray(bool $flag, array $input): void
         echo 'negative';
     }
 }
+
+/**
+ * @param non-empty-array<int, string> $values
+ */
+function checkDocumentedNonEmptyArray(array $values): void
+{
+    if ($values) {
+        echo 'always true';
+    }
+    if (!$values) {
+        echo 'always false';
+    }
+}

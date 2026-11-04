@@ -1,6 +1,8 @@
 # Changelog
 
 ### Upcoming
+- keep documented `non-empty-array` truthiness conditions advisory and prevent unsafe `count()` autofixes in `if` and `elseif`
+- initialize nullable typed properties where uninitialized
 - support PHPStan 2.3.5 auto-fix for proven array-variable truthiness in `if` / `elseif`, preserving old diagnostics on PHPStan 2.1.56
 - pin the PHPStan 2.3.5 fixer test on PHP 8.4 and retain the PHP 7.4 / PHPStan 2.1.56 regression job
 - raise the supported PHPStan floor to 2.1.56 and exercise that exact lower bound in CI

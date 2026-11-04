@@ -78,4 +78,27 @@ final class IfConditionBasicRuleTest extends RuleTestCase
             static::assertFalse($error->isFixable(), 'Union-of-arrays conditions must remain advisory.');
         }
     }
+
+    public function testNonEmptyArrayIsNeverMarkedFixable(): void
+    {
+        if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::markTestSkipped('Fixability metadata requires PHPStan 2.3.5.');
+        }
+
+        $errors = $this->gatherAnalyserErrors([
+            __DIR__ . '/fixtures/IfArrayTruthinessFixFixtures.php',
+        ]);
+
+        $nonEmptyErrors = \array_filter(
+            $errors,
+            static function (\PHPStan\Analyser\Error $error): bool {
+                return $error->getLine() >= 67;
+            }
+        );
+
+        static::assertNotEmpty($nonEmptyErrors);
+        foreach ($nonEmptyErrors as $error) {
+            static::assertFalse($error->isFixable(), 'Non-empty array conditions must remain advisory.');
+        }
+    }
 }
