@@ -35,7 +35,7 @@ use voku\PHPStan\Rules\WrongCastRule;
  */
 final class RuleErrorIdentifierTest extends RuleTestCase
 {
-    private ?Rule $ruleUnderTest;
+    private ?Rule $ruleUnderTest = null;
 
     protected function getRule(): Rule
     {

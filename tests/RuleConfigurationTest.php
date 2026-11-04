@@ -27,7 +27,7 @@ final class RuleConfigurationTest extends RuleTestCase
 {
     private const FIXTURE = __DIR__ . '/fixtures/ConfigurableChecksFixtures.php';
 
-    private ?Rule $ruleUnderTest;
+    private ?Rule $ruleUnderTest = null;
 
     protected function getRule(): Rule
     {

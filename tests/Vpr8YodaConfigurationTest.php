@@ -24,7 +24,7 @@ final class Vpr8YodaConfigurationTest extends RuleTestCase
 
     private const SWITCH_FIXTURE = __DIR__ . '/fixtures/Vpr8SwitchFixture.php';
 
-    private ?Rule $ruleUnderTest;
+    private ?Rule $ruleUnderTest = null;
 
     protected function getRule(): Rule
     {

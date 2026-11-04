@@ -13,7 +13,7 @@ use PHPStan\Rules\Rule;
  */
 class ExtendedBinaryOpRule implements Rule
 {
-    private ?ExtendedBinaryOpRuleDiagnostics $diagnostics;
+    private ?ExtendedBinaryOpRuleDiagnostics $diagnostics = null;
 
     public function getNodeType(): string
     {

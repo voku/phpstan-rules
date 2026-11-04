@@ -19,7 +19,7 @@ final class ExtendedOpRuleArrayCheckTest extends RuleTestCase
 {
     private const FIXTURE = __DIR__ . '/fixtures/ArrayInCombinationWithNonArrayFixtures.php';
 
-    private ?Rule $ruleUnderTest;
+    private ?Rule $ruleUnderTest = null;
 
     protected function getRule(): Rule
     {
