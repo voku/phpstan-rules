@@ -1,16 +1,27 @@
 <!-- agent-loop:project-instructions:begin -->
 ## agent-loop workflow router
 
-This repository uses `voku/agent-loop` for governed coding work. Keep this always-on router small; detailed procedures live in the installed skills and CLI help. If host integration is uncertain, run `tools/agent-loop/vendor/bin/agent-loop init host-status --format=json` and obey its `next_action_kind` / `next_action` until no repository-owned action remains; `runtime_boundary` describes host/user scope and is not authority to mutate it. Troubleshooting only: use `tools/agent-loop/vendor/bin/agent-loop init status` to inspect broader setup and `init sync-instructions` when managed instruction projection itself needs repair.
+Use `voku/agent-loop` for governed work; detailed procedures live in installed skills and CLI help. When setup is uncertain, run `tools/agent-loop/vendor/bin/agent-loop init host-status --format=json` and obey `next_action_kind` / `next_action`; `runtime_boundary` grants no mutation authority. Troubleshoot with `tools/agent-loop/vendor/bin/agent-loop init status` or `init sync-instructions`.
 
-Before the lifecycle CLI is runnable, recover only the minimum reversible workspace/tool bootstrap needed to execute the repository's declared workflow: inspect the checkout/remotes, fetch the obvious public repository, install already-declared Composer dependencies, obtain required public sibling checkouts for cross-package work, discover available host/GitHub capabilities without exposing credentials, and establish an isolated branch or worktree before implementation. This bootstrap is not product-code mutation and does not authorize approval, task state, or owner artifacts. Missing `vendor/`, a missing remote, or an unavailable preferred PR/push tool is not by itself a terminal workflow blocker; continue safe local work until the next genuinely required action cannot be performed.
+Before the CLI is runnable, do only reversible workspace bootstrap, not product edits, approvals, or owner artifacts. Missing dependencies or preferred tools alone are not terminal blockers.
 
-For a durable task id:
+For durable tasks, run `tools/agent-loop/vendor/bin/agent-loop enter <task-id> --format=json` before edits and `tools/agent-loop/vendor/bin/agent-loop finish <task-id> --format=json` after host work; follow each returned `next_action_kind` / `next_action` until `none` / complete. Execute `command`, fill evidence-backed `command_template`, perform `host_work`; only `decision_required` needs a genuine human-authority decision. Show the exact current decision subject: before asking, present every field of `human_decision.card`, keeping commands verbatim (translate its prose only when `language` differs from `requested_language`); never invent approval.
 
-1. Before mutating product code, run `tools/agent-loop/vendor/bin/agent-loop enter <task-id> --format=json` and obey the returned `next_action_kind` / `next_action`. `command` means execute it as written; `command_template` means fill model-owned placeholders from the actual request and repository evidence and execute it without asking a human merely because placeholders exist; `decision_required` means a genuine human-authority decision is required, so show the exact current decision subject before asking; `host_work` means perform the described host-native implementation/model work; `none` means there is no further lifecycle action. Never fabricate an approval or risk owner.
-2. Use repository-managed skills and subagents when their descriptions match the task. Do not recreate their procedures from conversational memory. In particular, do not pre-build Map/Search, create Session/Recall state, or infer approval/close ordering: deterministic prerequisites and repairs must come from the canonical lifecycle result.
-3. When host-native mutation is complete, run `tools/agent-loop/vendor/bin/agent-loop finish <task-id> --format=json`, then obey its canonical next step until `next_action_kind=none` and the result is complete. If a human decision is requested, present the exact Contract/review/Learning/risk evidence being decided instead of asking for a generic confirmation. If an advertised command deterministically refuses without changing the next step, report a workflow defect rather than teaching the host a private workaround.
-4. Never claim that hooks fired, checks passed, CI is green, a PR merged, or a release/deploy shipped unless current evidence proves it.
+Symbol refactors: before hand-editing a PHP rename, move or removal, run `tools/agent-loop/vendor/bin/agent-loop map plan-capabilities`, build the matching `map <kind>-plan --format json` into a file, then apply it with `tools/agent-loop/vendor/bin/agent-loop edit refactor <plan> --task <task-id>` (`--dry-run` first) and `edit refactor verify`. Hand-edit only when no executable plan type fits; never override a `blocked` or `review_required` plan.
 
-For untracked exploration, use an ephemeral session rather than inventing a durable task.
+Commit messages:
+
+- Before a developer-facing commit, inspect the staged change and the task or decision evidence.
+- Write an accurate title and a grounded reason for the change, in the format the repository's commit convention requires. Do not invent intent, benefits or proof.
+- If the reason stays unclear after bounded investigation, stop that commit and ask the developer one targeted question, even in autonomous mode.
+- Reuse an earlier answer while it still applies. Do not answer for the developer or bypass a rejected hook; if the hook rule itself looks wrong, tell the developer instead.
+
+Use skills for specialist work: a router may select a specialist but never a lifecycle phase. Only the current result routes task start/progress, Recall/L2, repair, Learning, review, or close. Do not pre-build Map/Search or invent Session/Recall state. Use ephemeral sessions for untracked exploration. Claim hooks, checks, CI, merges, and releases only with evidence.
+
+### Agent Learning
+
+This project uses `voku/agent-learning` for reviewable evidence and durable guidance.
+- Durable findings, proposals, and LearningNotes live below `.agent-loop/learning/`.
+- Record validated findings or LearningNotes using the canonical learning commands/skills (`agent-learning-consumer`, `agent-learning-note`).
+- Never auto-promote unverified findings, raw LLM observations, or dream output into active guidance.
 <!-- agent-loop:project-instructions:end -->
