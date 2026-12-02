@@ -56,7 +56,7 @@ jobs:
           fi;
 
           if [[ "${{ matrix.php }}" == "8.4" ]]; then
-            composer require phpstan/phpstan:2.3.5 --no-update
+            composer require phpstan/phpstan:2.3.7 --no-update
           fi;
 
           if [[ "${{ matrix.composer }}" == "basic" ]]; then
@@ -78,7 +78,7 @@ jobs:
 
       - name: Verify the tested PHPStan version
         if: ${{ matrix.php == '8.4' }}
-        run: php vendor/bin/phpstan --version | grep -F '2.3.5'
+        run: php vendor/bin/phpstan --version | grep -F '2.3.7'
 
       - name: Check source files remain unchanged by tests
         run: git diff --exit-code -- src/ tests/

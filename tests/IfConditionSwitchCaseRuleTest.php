@@ -26,7 +26,7 @@ final class IfConditionSwitchCaseRuleTest extends RuleTestCase
             [
                 __DIR__ . '/fixtures/IfConditionSwitchCaseRuleFixtures.php',
             ],
-            [
+            \array_merge([
                 [
                     'Switch_: Do not compare objects directly, stdClass and \'\' found.',
                     27,
@@ -95,7 +95,45 @@ final class IfConditionSwitchCaseRuleTest extends RuleTestCase
                     'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
                     290,
                 ],
-            ]
+            ], self::looseComparisonFoldingErrors())
         );
+    }
+
+    /**
+     * PHPStan >= 2.3.6 folds a loose comparison with an object or array operand to a constant
+     * boolean, so these case conditions are reported by the subject comparison too.
+     *
+     * @return list<array{0: string, 1: int}>
+     */
+    private static function looseComparisonFoldingErrors(): array
+    {
+        // Read the project's lock state: the PHPStan phar ships its own Composer\InstalledVersions.
+        $installed = require __DIR__ . '/../vendor/composer/installed.php';
+        if (\version_compare($installed['versions']['phpstan/phpstan']['version'], '2.3.6', '<')) {
+            return [];
+        }
+
+        return [
+            [
+                'Switch_: Insane comparison between true and true.',
+                27,
+            ],
+            [
+                'Switch_: Condition between true and false are falsy, please do not mix types.',
+                79,
+            ],
+            [
+                'Switch_: Insane comparison between true and false.',
+                79,
+            ],
+            [
+                'Switch_: Condition between true and false are falsy, please do not mix types.',
+                310,
+            ],
+            [
+                'Switch_: Insane comparison between true and false.',
+                310,
+            ],
+        ];
     }
 }

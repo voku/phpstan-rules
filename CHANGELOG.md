@@ -1,6 +1,7 @@
 # Changelog
 
 ### Upcoming
+- test against PHPStan 2.3.7 on PHP 8.4 and expect the `match` / `switch` findings that PHPStan >= 2.3.6 adds for loose comparisons it folds to a constant
 - keep documented `non-empty-array` truthiness conditions advisory and prevent unsafe `count()` autofixes in `if` and `elseif`
 - initialize nullable typed properties where uninitialized
 - support PHPStan 2.3.5 auto-fix for proven array-variable truthiness in `if` / `elseif`, preserving old diagnostics on PHPStan 2.1.56

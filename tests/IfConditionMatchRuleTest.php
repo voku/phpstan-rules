@@ -44,7 +44,7 @@ final class IfConditionMatchRuleTest extends RuleTestCase
             [
                 __DIR__ . '/fixtures/IfConditionMatchRuleFixtures.php',
             ],
-            [
+            \array_merge([
                 [
                     'Match_: Do not compare objects directly, stdClass and \'\' found.',
                     22,
@@ -101,7 +101,45 @@ final class IfConditionMatchRuleTest extends RuleTestCase
                     'Match_: Insane comparison between true and false.',
                     247,
                 ],
-            ]
+            ], self::looseComparisonFoldingErrors())
         );
+    }
+
+    /**
+     * PHPStan >= 2.3.6 folds a loose comparison with an object or array operand to a constant
+     * boolean, so these case conditions are reported by the subject comparison too.
+     *
+     * @return list<array{0: string, 1: int}>
+     */
+    private static function looseComparisonFoldingErrors(): array
+    {
+        // Read the project's lock state: the PHPStan phar ships its own Composer\InstalledVersions.
+        $installed = require __DIR__ . '/../vendor/composer/installed.php';
+        if (\version_compare($installed['versions']['phpstan/phpstan']['version'], '2.3.6', '<')) {
+            return [];
+        }
+
+        return [
+            [
+                'Match_: Insane comparison between true and true.',
+                22,
+            ],
+            [
+                'Match_: Condition between true and false are falsy, please do not mix types.',
+                65,
+            ],
+            [
+                'Match_: Insane comparison between true and false.',
+                65,
+            ],
+            [
+                'Match_: Condition between true and false are falsy, please do not mix types.',
+                261,
+            ],
+            [
+                'Match_: Insane comparison between true and false.',
+                261,
+            ],
+        ];
     }
 }
