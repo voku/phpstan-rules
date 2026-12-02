@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace voku\PHPStan\Rules\Test;
+
+use PHPStan\Rules\Rule;
+use PHPStan\Testing\RuleTestCase;
+use voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule;
+
+/**
+ * @extends RuleTestCase<NoRedundantScalarCastOnTypedPropertyRule>
+ */
+final class NoRedundantScalarCastOnTypedPropertyRuleTest extends RuleTestCase
+{
+    private const TIP = "\n    💡 Read the property directly; keep casts for sources without a native scalar type.";
+
+    protected function getRule(): Rule
+    {
+        return new NoRedundantScalarCastOnTypedPropertyRule();
+    }
+
+    public function testCastToTheNativePropertyTypeIsReported(): void
+    {
+        $this->analyse([__DIR__ . '/fixtures/RedundantScalarCastFixtures.php'], [
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 32],
+            ['Redundant (string) cast: the property is already typed as string.' . self::TIP, 33],
+            ['Redundant (bool) cast: the property is already typed as bool.' . self::TIP, 34],
+            ['Redundant (float) cast: the property is already typed as float.' . self::TIP, 35],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 36],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 41],
+        ]);
+    }
+
+    public function testAutofixKeepsCastsWithComments(): void
+    {
+        if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::markTestSkipped('PHPStan before 2.3.5 cannot execute rule fixes.');
+        }
+
+        $this->fix(__DIR__ . '/fixtures/RedundantScalarCastFixtures.php', __DIR__ . '/fixtures/RedundantScalarCastFixtures.php.fixed');
+    }
+}

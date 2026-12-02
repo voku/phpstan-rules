@@ -150,7 +150,7 @@ rules:
     - voku\PHPStan\Rules\InArrayLooseComparisonRule
 ```
 
-### Opt-in PHPDoc and `empty()` rules
+### Opt-in PHPDoc, cast and `empty()` rules
 
 These rules are **not** part of `rules.neon`; enable the ones you want. Each has a stable `voku.*` identifier for `@phpstan-ignore` and baselines.
 
@@ -159,12 +159,16 @@ These rules are **not** part of `rules.neon`; enable the ones you want. Each has
 | `InlineVarWrongDelimiterRule` | `/* @var T $x */` (ignored by PHPStan) instead of `/** @var T $x */`; autofix on PHPStan >= 2.3.5 | `voku.inlineVarWrongDelimiter` |
 | `NoRedundantInlineVarOnTypedPropertyRule` | an inline `@var` that only restates the type of the property it reads; autofix on PHPStan >= 2.3.5 | `voku.redundantInlineVarOnTypedProperty` |
 | `EmptyWithBooleanExpressionRule` | `empty($a && $b)` / `empty($a \|\| $b)`, almost always a typo | `voku.emptyWithBooleanExpression` |
+| `NoRedundantScalarCastOnTypedPropertyRule` | a scalar cast of a property whose native type already is that scalar (`(int) $row->id` with `public int $id`); autofix on PHPStan >= 2.3.5 | `voku.redundantScalarCastOnTypedProperty` |
+| `NoLossyFloatToIntRule` | `(int) $float` / `intval($float)`, which truncates the fractional digits; `round()`, `floor()` and `ceil()` are allowed | `voku.lossyFloatToInt` |
 
 ```neon
 rules:
     - voku\PHPStan\Rules\InlineVarWrongDelimiterRule
     - voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule
     - voku\PHPStan\Rules\EmptyWithBooleanExpressionRule
+    - voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule
+    - voku\PHPStan\Rules\NoLossyFloatToIntRule
 ```
 
 ### Support
