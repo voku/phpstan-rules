@@ -22,7 +22,7 @@ final class ComparisonDiagnosticPolicyPropagationTest extends RuleTestCase
     private const FIXTURE = __DIR__ . '/fixtures/DuplicateNativeComparisonPropagationFixtures.php';
     private const MATCH_FIXTURE = __DIR__ . '/fixtures/DuplicateNativeComparisonPropagationMatchFixtures.php';
 
-    private ?Rule $ruleUnderTest;
+    private ?Rule $ruleUnderTest = null;
 
     protected function getRule(): Rule
     {

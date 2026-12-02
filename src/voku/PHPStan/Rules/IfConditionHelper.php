@@ -896,7 +896,8 @@ final class IfConditionHelper
             && $variable->getComments() === []
             && $type_1 !== null
             && !($type_1 instanceof \PHPStan\Type\UnionType)
-            && $type_1->isArray()->yes();
+            && $type_1->isArray()->yes()
+            && !$type_1->isIterableAtLeastOnce()->yes();
 
         if ($type_1 instanceof \PHPStan\Type\UnionType) {
             $type_1 = $type_1->generalize(\PHPStan\Type\GeneralizePrecision::lessSpecific());

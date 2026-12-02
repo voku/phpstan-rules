@@ -45,3 +45,18 @@ function checkElseIfUnsafeFixes(bool $flag, bool $other, array $input): void
         echo 'comment';
     }
 }
+
+/** @param non-empty-array<int, string> $values */
+function checkElseIfDocumentedNonEmptyArray(bool $other, array $values): void
+{
+    if ($other) {
+        echo 'first';
+    } elseif ($values) {
+        echo 'always true';
+    }
+    if ($other) {
+        echo 'first';
+    } elseif (!$values) {
+        echo 'always false';
+    }
+}
