@@ -9,6 +9,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Testing\PHPStanTestCase;
 use voku\PHPStan\Rules\DisallowedCallMethodOnNullRule;
 use voku\PHPStan\Rules\ElseIfConditionBasicRule;
+use voku\PHPStan\Rules\EmptyWithBooleanExpressionRule;
 use voku\PHPStan\Rules\ExtendedAssignOpRule;
 use voku\PHPStan\Rules\ExtendedBinaryOpRule;
 use voku\PHPStan\Rules\IfConditionBasicRule;
@@ -20,6 +21,8 @@ use voku\PHPStan\Rules\IfConditionRule;
 use voku\PHPStan\Rules\IfConditionSwitchCaseRule;
 use voku\PHPStan\Rules\IfConditionTernaryOperatorRule;
 use voku\PHPStan\Rules\InArrayLooseComparisonRule;
+use voku\PHPStan\Rules\InlineVarWrongDelimiterRule;
+use voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule;
 use voku\PHPStan\Rules\TraitContextAssignOpCollector;
 use voku\PHPStan\Rules\TraitContextComparisonCollector;
 use voku\PHPStan\Rules\TraitContextComparisonRule;
@@ -76,6 +79,9 @@ final class RulesNeonRegistrationTest extends PHPStanTestCase
     private const OPT_IN_RULES = [
         DisallowedCallMethodOnNullRule::class,
         InArrayLooseComparisonRule::class,
+        EmptyWithBooleanExpressionRule::class,
+        InlineVarWrongDelimiterRule::class,
+        NoRedundantInlineVarOnTypedPropertyRule::class,
     ];
 
     /**

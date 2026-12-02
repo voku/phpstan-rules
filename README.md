@@ -150,6 +150,23 @@ rules:
     - voku\PHPStan\Rules\InArrayLooseComparisonRule
 ```
 
+### Opt-in PHPDoc and `empty()` rules
+
+These rules are **not** part of `rules.neon`; enable the ones you want. Each has a stable `voku.*` identifier for `@phpstan-ignore` and baselines.
+
+| Rule | Reports | Identifier |
+|---|---|---|
+| `InlineVarWrongDelimiterRule` | `/* @var T $x */` (ignored by PHPStan) instead of `/** @var T $x */`; autofix on PHPStan >= 2.3.5 | `voku.inlineVarWrongDelimiter` |
+| `NoRedundantInlineVarOnTypedPropertyRule` | an inline `@var` that only restates the type of the property it reads; autofix on PHPStan >= 2.3.5 | `voku.redundantInlineVarOnTypedProperty` |
+| `EmptyWithBooleanExpressionRule` | `empty($a && $b)` / `empty($a \|\| $b)`, almost always a typo | `voku.emptyWithBooleanExpression` |
+
+```neon
+rules:
+    - voku\PHPStan\Rules\InlineVarWrongDelimiterRule
+    - voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule
+    - voku\PHPStan\Rules\EmptyWithBooleanExpressionRule
+```
+
 ### Support
 
 For support and donations please visit [Github](https://github.com/voku/phpstan-rules/) | [Issues](https://github.com/voku/phpstan-rules/issues) | [PayPal](https://paypal.me/moelleken) | [Patreon](https://www.patreon.com/voku).
