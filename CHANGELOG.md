@@ -1,6 +1,6 @@
 # Changelog
 
-### Upcoming
+### 3.8.0 (2026-12-02)
 - add opt-in `NoRedundantScalarCastOnTypedPropertyRule` (autofix) and `NoLossyFloatToIntRule`
 - add opt-in `InlineVarWrongDelimiterRule` (autofix), `NoRedundantInlineVarOnTypedPropertyRule` (autofix) and `EmptyWithBooleanExpressionRule`
 - test against PHPStan 2.3.7 on PHP 8.4 and expect the `match` / `switch` findings that PHPStan >= 2.3.6 adds for loose comparisons it folds to a constant
