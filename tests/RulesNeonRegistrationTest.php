@@ -22,7 +22,9 @@ use voku\PHPStan\Rules\IfConditionSwitchCaseRule;
 use voku\PHPStan\Rules\IfConditionTernaryOperatorRule;
 use voku\PHPStan\Rules\InArrayLooseComparisonRule;
 use voku\PHPStan\Rules\InlineVarWrongDelimiterRule;
+use voku\PHPStan\Rules\NoLossyFloatToIntRule;
 use voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule;
+use voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule;
 use voku\PHPStan\Rules\TraitContextAssignOpCollector;
 use voku\PHPStan\Rules\TraitContextComparisonCollector;
 use voku\PHPStan\Rules\TraitContextComparisonRule;
@@ -82,6 +84,8 @@ final class RulesNeonRegistrationTest extends PHPStanTestCase
         EmptyWithBooleanExpressionRule::class,
         InlineVarWrongDelimiterRule::class,
         NoRedundantInlineVarOnTypedPropertyRule::class,
+        NoRedundantScalarCastOnTypedPropertyRule::class,
+        NoLossyFloatToIntRule::class,
     ];
 
     /**
