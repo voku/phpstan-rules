@@ -40,4 +40,14 @@ final class NoRedundantScalarCastOnTypedPropertyRuleTest extends RuleTestCase
 
         $this->fix(__DIR__ . '/fixtures/RedundantScalarCastFixtures.php', __DIR__ . '/fixtures/RedundantScalarCastFixtures.php.fixed');
     }
+
+    public function testAutofixIsIdempotent(): void
+    {
+        if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::markTestSkipped('PHPStan before 2.3.5 cannot execute rule fixes.');
+        }
+
+        // the fixed output is a fixed point: a second fix pass must not change it
+        $this->fix(__DIR__ . '/fixtures/RedundantScalarCastFixtures.php.fixed', __DIR__ . '/fixtures/RedundantScalarCastFixtures.php.fixed');
+    }
 }
