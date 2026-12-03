@@ -1,5 +1,8 @@
 # Changelog
 
+### 3.8.1 (2026-12-03)
+- keep agent tooling (`.agent-loop/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`), the `Makefile` and `tools/` out of the dist archive
+
 ### 3.8.0 (2026-12-02)
 - add opt-in `NoRedundantScalarCastOnTypedPropertyRule` (autofix) and `NoLossyFloatToIntRule`
 - add opt-in `InlineVarWrongDelimiterRule` (autofix), `NoRedundantInlineVarOnTypedPropertyRule` (autofix) and `EmptyWithBooleanExpressionRule`
