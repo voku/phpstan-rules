@@ -1,0 +1,487 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+    "history": [
+        {
+            "accepted_at": "2026-12-23T17:34:36+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:34:36+00:00",
+                "artifact_references": [],
+                "candidate_revision": "90e1896d47411f12b1b3c05f4f136906cfa7617f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "90e1896d47411f12b1b3c05f4f136906cfa7617f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "completed",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:79148a0a",
+                "summary": "Reproduced on PHPStan 2.4.1 in a separate copy: --fix removes the cast and turns 0 into a TypeError for 11 of 29 tested expressions (short, full and negated ternaries, match on a constant condition). RuleFixSupport::valueSources() follows the branches but not that PHPStan drops a branch whose condition looks constant. Comparing the native type of the whole expression with each branch finds all 11 and keeps the fix of all safe ones.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T17:36:18+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:36:18+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "context_id": "vpr11-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "completed",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:4bf19454",
+                "summary": "RuleFixSupport::mayTakeIgnoredBranch() withholds the cast fix if a ternary branch or match arm has a native type that PHPStan left out of the whole expression. 9 unsafe fixture lines fail on the old code and pass now; 7 safe lines keep their fix. README and CHANGELOG describe the limits. phpunit: 204 tests pass on PHPStan 2.4.1 (3 skipped) and 2.1.56 (16 skipped); on 2.3.5 two match/switch tests fail with and without this change, because they expect output of PHPStan >= 2.3.6.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T17:36:30+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:36:30+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:7d222e4a2934d119ba8f7d705568739f0246e9eaecaee3a2af70013d5bbd5f14",
+                    "execution-evidence:sha256:02d3109da20f7a0f95f4f3dabd386a153363072a96a69c880b957b642486c134"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:facfd68b1ae6af2c25618a820639b0f6af190bad26dbdedba9f44785035eee70",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-11",
+                "validation_references": [
+                    "execution-evidence:sha256:7d222e4a2934d119ba8f7d705568739f0246e9eaecaee3a2af70013d5bbd5f14",
+                    "execution-evidence:sha256:02d3109da20f7a0f95f4f3dabd386a153363072a96a69c880b957b642486c134"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T17:53:15+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:53:15+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d00f0140cf0f6c0f8e1e789b939fc3477379fd2f575d81c0c56ec27bba91920b",
+                    "execution-evidence:sha256:e0ac7774f6191815c4170ba7c5f27371311df36cc404e971ad78a06e7323c174",
+                    "execution-evidence:sha256:4aa497ceeba8b227039acbb347be064537e10d61b5cf9d41505a222807740f26",
+                    "execution-evidence:sha256:4b22a31a578c7a07454844ae374c96e171f296faaebcf074a8a2878cdc583c66",
+                    "execution-evidence:sha256:e85e1e51dba9a1133a999c25579e4c1345eb54be4b783bee1530ba0607db9e21",
+                    "execution-evidence:sha256:1263e3698374484d5f3522eeda7c359efd7ada8b24512f32d31ecada7c045bde"
+                ],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d00f0140cf0f6c0f8e1e789b939fc3477379fd2f575d81c0c56ec27bba91920b",
+                    "execution-evidence:sha256:e0ac7774f6191815c4170ba7c5f27371311df36cc404e971ad78a06e7323c174",
+                    "execution-evidence:sha256:4aa497ceeba8b227039acbb347be064537e10d61b5cf9d41505a222807740f26",
+                    "execution-evidence:sha256:4b22a31a578c7a07454844ae374c96e171f296faaebcf074a8a2878cdc583c66",
+                    "execution-evidence:sha256:e85e1e51dba9a1133a999c25579e4c1345eb54be4b783bee1530ba0607db9e21",
+                    "execution-evidence:sha256:1263e3698374484d5f3522eeda7c359efd7ada8b24512f32d31ecada7c045bde"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+                "context_id": "wf_abed0d4a-74e-correctness",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "changes_required",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:1ae4d23f",
+                "summary": "The ignored-branch check works (random run: 90 broken methods with the old source, 0 with the new one). Changes required: safe short ternaries with a nested left side such as $a ?: $b ?: $default lost their fix; README/CHANGELOG claim the closure limit also for a closure in a variable; README does not name that a condition which reads the hidden null can narrow another value. Minor: an ignored non-null branch of a wider class also keeps the cast.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T17:53:55+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:53:55+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "context_id": "vpr11-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "completed",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:ba6db6ea",
+                "summary": "Repair after the correctness review: the value of a short ternary itself is no longer compared, because it passed ?: and is not null, so safe chains get their fix again (two new safe fixture lines). README/CHANGELOG: closure limit only for directly called closures; README names variables, arrays, closures in variables, conditions and ?? as remaining limits, each reproduced with --fix. phpunit: 204 tests on PHPStan 2.4.1 and 2.1.56 without failures.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T17:54:01+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T17:54:01+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:6a57e3d2a484008a7d9301dee65f69c075c3b74e50b0447cca72ec891c08fa33",
+                    "execution-evidence:sha256:23dd228a7dd3a7adc18a2118e9d8f2c4e1170d81198607218e463b259c35ebcb"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:6631dabf4e00bd20be651e9d7b48c8d1fc2257dad30db2b69a98139825caaf38",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-11",
+                "validation_references": [
+                    "execution-evidence:sha256:6a57e3d2a484008a7d9301dee65f69c075c3b74e50b0447cca72ec891c08fa33",
+                    "execution-evidence:sha256:23dd228a7dd3a7adc18a2118e9d8f2c4e1170d81198607218e463b259c35ebcb"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:25:04+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:25:04+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:5eaeb4d3e275039070b8035828daa36bb60ba0e45e02b02ee4b853e99dd04ffa",
+                    "execution-evidence:sha256:351050d510e822b68ac0c90fdc7ad5240627918e0195f6ab4d84a572ced52f32",
+                    "execution-evidence:sha256:ba864eb3141a0ef9b1cb7c78b4fd740b48b5b3783897d62a79b0b345000b1968",
+                    "execution-evidence:sha256:3a0e2ba5f20c116fac0b4bfbfb2c8d434c0575163933943323b84a01bc595384",
+                    "execution-evidence:sha256:6fcd1c5d7fd9c77042897a1e045a764a0e42b4e7dec6e9e793c6dc6f875a6c93",
+                    "execution-evidence:sha256:fa6c00d8c1d5c5f5b60ad04ff5a45e0d5e5a7cfcff2ab9464aa4f2d0e6924d51"
+                ],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:5eaeb4d3e275039070b8035828daa36bb60ba0e45e02b02ee4b853e99dd04ffa",
+                    "execution-evidence:sha256:351050d510e822b68ac0c90fdc7ad5240627918e0195f6ab4d84a572ced52f32",
+                    "execution-evidence:sha256:ba864eb3141a0ef9b1cb7c78b4fd740b48b5b3783897d62a79b0b345000b1968",
+                    "execution-evidence:sha256:3a0e2ba5f20c116fac0b4bfbfb2c8d434c0575163933943323b84a01bc595384",
+                    "execution-evidence:sha256:6fcd1c5d7fd9c77042897a1e045a764a0e42b4e7dec6e9e793c6dc6f875a6c93",
+                    "execution-evidence:sha256:fa6c00d8c1d5c5f5b60ad04ff5a45e0d5e5a7cfcff2ab9464aa4f2d0e6924d51"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:7563ed800f22764ed822d2c1511fc06e06969374",
+                "context_id": "wf_5afc2ae1-5e2-correctness",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "changes_required",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:e206254c",
+                "summary": "Code reaches the goal: every unsafe fixture line loses its fix, all safe lines keep it, findings unchanged. Changes required: README/CHANGELOG wording for ArrayAccess offsets, directly called arrow functions and the last condition of the last match arm; safe ternaries with new Address() or $this lost their fix; README does not name that PHPStan remembers a checked property or method result; the check runs on PHPStan without fixes and can influence its own findings there.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:26:16+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:26:16+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "context_id": "vpr11-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "completed",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "build",
+                "submission_id": "submission:build:3:60a7078f",
+                "summary": "Repair after the second review: an ignored branch of the same class no longer withholds the fix if the used branch is new Foo() or $this; the branch check returns early on PHPStan without fixes, so it cannot influence other rules there. README/CHANGELOG wording corrected and every example reproduced with --fix (12 documented cases break, 5 protected ones keep the cast, 7 safe ones are fixed). phpunit: 204 tests on PHPStan 2.4.1 and 2.1.56 without failures; phpstan clean.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:26:22+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:26:22+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:34cb9577400cb92960446dad2f6c22c1e277b5035332e3ecb22f672177a254f2",
+                    "execution-evidence:sha256:9eb48dd708731ee5bcb0b666aafde537c289fddda685b5d5ebac694e9c07f267"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:e295051aba6cc92ca8f2e014fb136398b2f8a18eba0cbce703bc26773ac44a7c",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-11",
+                "validation_references": [
+                    "execution-evidence:sha256:34cb9577400cb92960446dad2f6c22c1e277b5035332e3ecb22f672177a254f2",
+                    "execution-evidence:sha256:9eb48dd708731ee5bcb0b666aafde537c289fddda685b5d5ebac694e9c07f267"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:38:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:38:58+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:7601487c1b7bc69b52e6bd2e15fefa348b368a75b3c6943357f7f9c845d5177d",
+                    "execution-evidence:sha256:411dfb06857dc4455fdd3ac85af2ae1c5f52d8afabed4c0f47d349a8d01fd58f",
+                    "execution-evidence:sha256:2dee18faf0b7d74f08fa399361f6a8d6651095c6ad2e613f0084f35df265782f",
+                    "execution-evidence:sha256:6fe4b070e51604967e4aeaf44134b6aa9df320035ff28dfc25134a56ce76e8b0",
+                    "execution-evidence:sha256:4a6238fe8d196262edcc82afaa023e9dd7b2b96c495000843b66b0e7515e5f46",
+                    "execution-evidence:sha256:4d453380fdf703f0f4560e7f7a549de4e079605c649b0df511abe56c14d03242"
+                ],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:7601487c1b7bc69b52e6bd2e15fefa348b368a75b3c6943357f7f9c845d5177d",
+                    "execution-evidence:sha256:411dfb06857dc4455fdd3ac85af2ae1c5f52d8afabed4c0f47d349a8d01fd58f",
+                    "execution-evidence:sha256:2dee18faf0b7d74f08fa399361f6a8d6651095c6ad2e613f0084f35df265782f",
+                    "execution-evidence:sha256:6fe4b070e51604967e4aeaf44134b6aa9df320035ff28dfc25134a56ce76e8b0",
+                    "execution-evidence:sha256:4a6238fe8d196262edcc82afaa023e9dd7b2b96c495000843b66b0e7515e5f46",
+                    "execution-evidence:sha256:4d453380fdf703f0f4560e7f7a549de4e079605c649b0df511abe56c14d03242"
+                ],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "context_id": "wf_1b201cb1-3e5-correctness",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "observations": [
+                    "Minor, old: the widening to the class also accepts another closure or one part of an intersection type as an ignored branch.",
+                    "Minor: README says PHPStan never reports a property changed by a later call; after a void method of the same object it does."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:3:15657ee5",
+                "summary": "No blocking finding. New tests fail on the old source (2 of 204) and pass on the new one. 2,400 random ternary/match expressions: 171 methods broken by the old fix, 22 by the new one, all through a property that does not exist, which the README names. Findings identical on 2.1.56, 2.3.5 and 2.4.1.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:38:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:38:58+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:227484f5f3adefdcdf1748f14e078611c062c24472fc60078c7dece66375a02a",
+                    "execution-evidence:sha256:e2a762d35358660812356fc11831fc9ce0a3dd2feabb90cef260515087651a3f",
+                    "execution-evidence:sha256:d2a5562d8d831928d6d3a5125d1dfcb9517d2d9e14d8f378254e596667cc24ca",
+                    "execution-evidence:sha256:1a2e4dcb3c0bc3ebf0807a64f0488f4802f5e1a930f923e3f9e9395842fd9bfe",
+                    "execution-evidence:sha256:7fa2c2f50fbfe9d4644b8e3a8fe3f6e4e2712f990c3e2598b05962df122cf587",
+                    "execution-evidence:sha256:cd68f8dae6cf8cf0e857b1a6481cbc400c43f9ef2936f37229239c85051f8f45"
+                ],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:227484f5f3adefdcdf1748f14e078611c062c24472fc60078c7dece66375a02a",
+                    "execution-evidence:sha256:e2a762d35358660812356fc11831fc9ce0a3dd2feabb90cef260515087651a3f",
+                    "execution-evidence:sha256:d2a5562d8d831928d6d3a5125d1dfcb9517d2d9e14d8f378254e596667cc24ca",
+                    "execution-evidence:sha256:1a2e4dcb3c0bc3ebf0807a64f0488f4802f5e1a930f923e3f9e9395842fd9bfe",
+                    "execution-evidence:sha256:7fa2c2f50fbfe9d4644b8e3a8fe3f6e4e2712f990c3e2598b05962df122cf587",
+                    "execution-evidence:sha256:cd68f8dae6cf8cf0e857b1a6481cbc400c43f9ef2936f37229239c85051f8f45"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "context_id": "wf_1b201cb1-3e5-blindspots",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "observations": [
+                    "Minor, old: ?-> directly on a ternary with is_null() or a similar condition still gets an unsafe fix, because PHPStan drops the null there."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:115be638",
+                "summary": "No blocking finding. 6,000 random expressions: no fix that only the new code offers, 158 unsafe old fixes withheld. 187 everyday expressions: no changed behaviour, lost fixes only behind truly constant conditions or for a wider class. No crash or slowdown.",
+                "task_id": "VPR-11",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T18:39:03+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T18:39:03+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "schema_version": "1.0",
+                "task_id": "VPR-11",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:1a61e77320997270f35712b9d15e37d57c50f9fbbe590943e8a6e951dc333589",
+                    "execution-evidence:sha256:c146a5f94f4b79f07aac45a0e077056a7e6cdb65c3e7ac25f42d3729087ff9ca"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+                "consistency_references": [
+                    "execution-evidence:sha256:c20cd9b5c4a361998980e02d3d3993490a072bac7a25c3f5e4fc6c857ebc6557"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+                "outcome": "pass",
+                "run_id": "run:VPR-11:03a4d8f77b32b144",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:aaa315352a777ed4e67a7c678ebd40b2e6cb62cc16d87dfb562dff6d0232286c",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task VPR-11: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/phpstan-rules/.agent-loop/tasks\n[OK] board: task VPR-11 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:VPR-11:03a4d8f77b32b144 binds active Session 2026-12-23-vpr-11-r1-15f436a4 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phpstan-rules/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: VPR-11 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] php vendor/bin/phpunit -c phpunit.xml (pre-review-validation attempt 3 passed it on this candidate; execution-evidence:sha256:2ae93018d6fab73cceb9600a0d2b945f392c4c7e6e1c77b6ae1d16db5fdc3327)\n\n[REUSED] php vendor/bin/phpstan analyse (pre-review-validation attempt 3 passed it on this candidate; execution-evidence:sha256:971e53bb129bf99f22144ec0c0f4627994c4e89be5404ebc55f43de37c31b3b1)",
+                "task_id": "VPR-11",
+                "validation_references": [
+                    "execution-evidence:sha256:1a61e77320997270f35712b9d15e37d57c50f9fbbe590943e8a6e951dc333589",
+                    "execution-evidence:sha256:c146a5f94f4b79f07aac45a0e077056a7e6cdb65c3e7ac25f42d3729087ff9ca"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:VPR-11:03a4d8f77b32b144",
+    "schema_version": "1.0",
+    "task_id": "VPR-11"
+}
