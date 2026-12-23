@@ -1,0 +1,41 @@
+{
+    "acceptance_criteria": [
+        "Surgical change applied within declared fast-path scope",
+        "Required verification passes"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-23T18:39:40+00:00",
+    "approved_by": "Claude Code",
+    "base_commit": "51678e0b066a00c17d2fad783318b443e5d82712",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T18:39:40+00:00",
+    "goal": "Give the changelog entries since 3.8.1 the version 3.9.0 and the date 2026-12-23",
+    "kind": "task_contract",
+    "non_goals": [
+        "No architectural refactoring",
+        "No modifications outside declared fast-path scope",
+        "No breaking changes"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "CHANGELOG.md"
+    ],
+    "status": "approved",
+    "tags": [
+        "fast_path",
+        "micro_task",
+        "surgical"
+    ],
+    "task_id": "QUICK-20261223-183940-5b4c",
+    "updated_at": "2026-12-23T18:39:40+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml"
+    ]
+}
