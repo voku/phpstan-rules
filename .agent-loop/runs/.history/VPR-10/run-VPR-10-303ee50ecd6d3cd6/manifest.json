@@ -1,0 +1,208 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "agent-loop pipeline status VPR-10 --format=json",
+    "next_action_invocation": {
+        "arguments": [
+            "pipeline",
+            "status",
+            "VPR-10",
+            "--format=json"
+        ],
+        "executable": "agent-loop",
+        "template": false
+    },
+    "next_action_kind": "command",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-22T16:42:49+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Code",
+            "source": {
+                "path": ".agent-loop/contracts/VPR-10/contract.json",
+                "sha256": "sha256:02be103a5504537703e9e70bf36805322e342f081c6471d8bf3c61ff6f2aedef"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "VPR-10",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:4f5eb2e4a6d692aee2eee1e64f8086b69756d26a7192a1d4b6490a3bc2321951"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "No autofix is offered inside a trait or when only PHPDoc, not a native type, proves the type; the diagnostics themselves stay. The comment-delimiter fix is exempt because it never changes runtime behaviour.",
+                "Existing autofixes for natively typed code outside traits still work and stay idempotent.",
+                "Valid PHP 8.5 pipe expressions and and/or/xor produce no voku errors, also with every optional check enabled.",
+                "An always-true last elseif or last match arm is silent by default and reported with reportAlwaysTrueInLastCondition: true.",
+                "NoLossyFloatToIntRule is silent for whole float constants that fit an int and still reports 2.5, 1e30, INF and NAN.",
+                "CI names PHPStan 2.4.1 in one place, runs PHP 8.5 as a required job and PHP 8.6 as an allowed-to-fail job, and keeps the PHP 7.4 / PHPStan 2.1.56 job.",
+                "The full suite passes on PHPStan 2.4.1 and 2.1.56, and self-analysis is clean on 2.4.1.",
+                "README and CHANGELOG describe the changed behaviour and its limits."
+            ],
+            "goal": "Make voku/phpstan-rules correct and safe on PHPStan 2.4.1: stop --fix from breaking working code, remove false positives on PHP 8.5 pipes, on exhaustive last conditions, on whole-number float constants and on and/or/xor, and test PHPStan 2.4.1 plus PHP 8.5 and 8.6 in CI, while keeping PHP 7.4 and PHPStan 2.1.56 as the supported floor.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/VPR-10/contract.json",
+                "sha256": "sha256:02be103a5504537703e9e70bf36805322e342f081c6471d8bf3c61ff6f2aedef"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/VPR-10/contract.json",
+                "sha256": "sha256:02be103a5504537703e9e70bf36805322e342f081c6471d8bf3c61ff6f2aedef"
+            },
+            "created_by": "Claude Code",
+            "document": {
+                "path": ".agent-loop/recall/VPR-10/execution-contract.md",
+                "sha256": "sha256:2b920f3cbcbdaa0e62106c36fd838a1504d030dd04b7f5fcfd8ed1768552f1c3"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "prompt_ids": [
+                "test-driven-development"
+            ],
+            "prompt_policy_sha256": "bf6e6dfd0bf3130a15d7d5eff0ccb7bc55872e688ae0bcdebab221c3e885b50b",
+            "recall_bundle_sha256": "23b422069821d170e9cfe665c5d5d01e9cc68d1c18ddd48698c426191e3f5d4c",
+            "required": true,
+            "source": {
+                "path": ".agent-loop/recall/VPR-10/execution-contract.json",
+                "sha256": "sha256:4f5ba92d6759f52c5ac70fd9adb5ba8ea434c03adaae878f29abf8601669039f"
+            },
+            "state": "ready"
+        },
+        "execution_plan": {
+            "digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/VPR-10/execution-plan.json",
+            "pipeline": {
+                "current_stage": "investigate",
+                "state": "in_progress"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "review_observations": [],
+            "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+            "state": "missing"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "state": "missing"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "23b422069821d170e9cfe665c5d5d01e9cc68d1c18ddd48698c426191e3f5d4c",
+            "compilation_id": "compilation.VPR-10.2026-12-22-164250.41c969be",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "4b937a310c94e41840f9094085b79f69fd2f2627d806dec4213f5deb30de9e70",
+            "source": {
+                "path": ".agent-loop/recall/VPR-10/meta.json",
+                "sha256": "sha256:83f9e19d716079f535b0403d48f21afc91e05a72bc8365441d3bd2b392448679"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "path": ".agent-loop/recall/VPR-10/reviews/VPR-10.blindspots.json",
+            "state": "missing"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "10d6f53df4e8769c2f5716059f227ae15aa2444b",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-22-vpr-10-r1-407307db",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-22-vpr-10-r1-407307db/session.json",
+                "sha256": "sha256:c0af1e6192d2139043433b5dbc4227333919c6821010ed6b472905a9b8e85015"
+            },
+            "state": "active",
+            "task_id": "VPR-10"
+        },
+        "verification": {
+            "action": "agent-loop pipeline status VPR-10 --format=json",
+            "action_invocation": {
+                "arguments": [
+                    "pipeline",
+                    "status",
+                    "VPR-10",
+                    "--format=json"
+                ],
+                "executable": "agent-loop",
+                "template": false
+            },
+            "gate": "execution_review",
+            "implementation_snapshot": "sha256:3aa6751c2e3e32ad9648b82264e4b6ef6af0f11a8ef9d21ded64d5cd0e1d9f8b",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "reason": "independent review pipeline is incomplete at stage investigate",
+            "recall_outcome_draft": null,
+            "repair_action": null,
+            "repair_invocation": null,
+            "state": "blocked",
+            "validation_failed": false
+        }
+    },
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "state": "incomplete",
+    "task_id": "VPR-10"
+}

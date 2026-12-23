@@ -1,0 +1,65 @@
+{
+    "acceptance_criteria": [
+        "No autofix is offered inside a trait or when only PHPDoc, not a native type, proves the type; the diagnostics themselves stay. The comment-delimiter fix is exempt because it never changes runtime behaviour.",
+        "Existing autofixes for natively typed code outside traits still work and stay idempotent.",
+        "Valid PHP 8.5 pipe expressions and and/or/xor produce no voku errors, also with every optional check enabled.",
+        "An always-true last elseif or last match arm is silent by default and reported with reportAlwaysTrueInLastCondition: true.",
+        "NoLossyFloatToIntRule is silent for whole float constants that fit an int and still reports 2.5, 1e30, INF and NAN.",
+        "CI names PHPStan 2.4.1 in one place, runs PHP 8.5 as a required job and PHP 8.6 as an allowed-to-fail job, and keeps the PHP 7.4 / PHPStan 2.1.56 job.",
+        "The full suite passes on PHPStan 2.4.1 and 2.1.56, and self-analysis is clean on 2.4.1.",
+        "README and CHANGELOG describe the changed behaviour and its limits."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-22T16:42:49+00:00",
+    "approved_by": "Lars Moelleken",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "10d6f53df4e8769c2f5716059f227ae15aa2444b",
+    "behavior_anchors": [
+        "PHP source fixture + rule configuration -> exact PHPStan error list and fixability",
+        "phpstan analyse --fix on real files -> resulting source still runs"
+    ],
+    "created_at": "2026-12-22T16:08:09+00:00",
+    "goal": "Make voku/phpstan-rules correct and safe on PHPStan 2.4.1: stop --fix from breaking working code, remove false positives on PHP 8.5 pipes, on exhaustive last conditions, on whole-number float constants and on and/or/xor, and test PHPStan 2.4.1 plus PHP 8.5 and 8.6 in CI, while keeping PHP 7.4 and PHPStan 2.1.56 as the supported floor.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Raising the PHP 7.4 or PHPStan 2.1.56 floor, or using APIs that do not exist in 2.1.56 without a guard.",
+        "New rules or new autofixes.",
+        "Extending trait deferral to the ternary, match, switch, boolean and basic if/elseif rules; that becomes one follow-up card.",
+        "Changing the pinned output of reportDuplicateNativeComparisons: false.",
+        "Tagging or publishing a release."
+    ],
+    "operating_prompt_manifest": "tools/agent-loop/vendor/voku/agent-recall-compiler/resources/skills/agent-recall-consumer/operating-prompts.json",
+    "operating_prompts": [
+        {
+            "arguments": [],
+            "id": "test-driven-development"
+        }
+    ],
+    "planned_by": "Claude Code",
+    "recorded_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src",
+        "tests",
+        "README.md",
+        "CHANGELOG.md",
+        ".github/workflows/ci.yml"
+    ],
+    "status": "superseded",
+    "tags": [
+        "phpstan-2.4",
+        "regression"
+    ],
+    "task_id": "VPR-10",
+    "updated_at": "2026-12-22T19:23:11+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}
