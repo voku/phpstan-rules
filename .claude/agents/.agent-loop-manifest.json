@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "kind": "subagents",
     "agent": "claude",
     "required_capabilities": [
@@ -7,30 +7,53 @@
     ],
     "entries": [
         {
+            "target": "agent-loop-blindspot-reviewer.md",
+            "source_id": "voku/agent-loop:subagent:agent-loop-blindspot-reviewer",
+            "semantic_owner": "voku/agent-loop",
+            "source_path": null,
+            "source_reference": "resources/subagents/agent-loop-blindspot-reviewer.md",
+            "source_sha256": "sha256:19b57c37e1d28c1a4c3895e394098696e9504baba6e08170b421bc6e2f175400",
+            "representation_sha256": "sha256:74a4e7535df1cbcbd2ac0255391f6cfb206c5b4f8ace70acbf15f7e9c7c5ee1e",
+            "adopted": false
+        },
+        {
             "target": "agent-loop-code-reviewer.md",
             "source_id": "voku/agent-loop:subagent:agent-loop-code-reviewer",
             "semantic_owner": "voku/agent-loop",
-            "source_path": "/home/user/phpstan-rules/tools/agent-loop/vendor/voku/agent-loop/docs/agents/subagents/agent-loop-code-reviewer.md",
-            "source_sha256": "sha256:80c2e0542f01b26b04d574e8fcc6a3903f7f0dc6b948d4082d66ce9333b2eabb",
-            "representation_sha256": "sha256:ca5a2db16de53f6ab4b27fcad9912aa7a58900827815e7234b63c5b6d14e8919",
+            "source_path": null,
+            "source_reference": "resources/subagents/agent-loop-code-reviewer.md",
+            "source_sha256": "sha256:9acf31749f236468d79b5842051ed29ea7ac6c49a31014e9560b060e79fe0896",
+            "representation_sha256": "sha256:c945ca3578d22ead5a310b7eebea9228f279340bf356118cbb08f72b11020a6d",
             "adopted": false
         },
         {
             "target": "agent-loop-investigator.md",
             "source_id": "voku/agent-loop:subagent:agent-loop-investigator",
             "semantic_owner": "voku/agent-loop",
-            "source_path": "/home/user/phpstan-rules/tools/agent-loop/vendor/voku/agent-loop/docs/agents/subagents/agent-loop-investigator.md",
-            "source_sha256": "sha256:758cb2a5d411943acd0dc5aaeae6632007542d15791257b3fcecd77331707059",
-            "representation_sha256": "sha256:6c173241c46b1bab36a436b7c27a98849f3a7932e0ecad2fd91719271dce67df",
+            "source_path": null,
+            "source_reference": "resources/subagents/agent-loop-investigator.md",
+            "source_sha256": "sha256:fe725e1db876b3712eba476fcb912294dddea541860931e2665a50e21405345c",
+            "representation_sha256": "sha256:03743d9fca58ba8d6e9fe2691cd8e83a01d4c54b6b688156d3232ad6670efde7",
+            "adopted": false
+        },
+        {
+            "target": "agent-loop-solution-triager.md",
+            "source_id": "voku/agent-loop:subagent:agent-loop-solution-triager",
+            "semantic_owner": "voku/agent-loop",
+            "source_path": null,
+            "source_reference": "resources/subagents/agent-loop-solution-triager.md",
+            "source_sha256": "sha256:f8cf89810b2e25356ecda922cd034fc5718ba43831f7eed5e3045b75b12db618",
+            "representation_sha256": "sha256:580dd07e262819195fd433807d5c521ccf0f211ab1c5fe4ccd5c42675aef645b",
             "adopted": false
         },
         {
             "target": "agent-loop-surgical-builder.md",
             "source_id": "voku/agent-loop:subagent:agent-loop-surgical-builder",
             "semantic_owner": "voku/agent-loop",
-            "source_path": "/home/user/phpstan-rules/tools/agent-loop/vendor/voku/agent-loop/docs/agents/subagents/agent-loop-surgical-builder.md",
-            "source_sha256": "sha256:1425a0eef344c2fbc03659f79d9ceb33fc05379c5b41d6686f4e762150223bf3",
-            "representation_sha256": "sha256:2cb190d55944468476c25f6d77b8af203e7f49d0cc0e91cc26e7a2944cbbd911",
+            "source_path": null,
+            "source_reference": "resources/subagents/agent-loop-surgical-builder.md",
+            "source_sha256": "sha256:a15a41b9a6cc2c4d97f8c1dd69b067cc29e4eeb8b277eecf8136ecc461bd2afb",
+            "representation_sha256": "sha256:15e7393522c9f365435298990f21e3f7f4d1edbdc09918c77c64eb2cf072c436",
             "adopted": false
         }
     ]

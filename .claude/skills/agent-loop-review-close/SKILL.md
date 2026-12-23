@@ -1,162 +1,73 @@
 ---
 name: agent-loop-review-close
-description: Review, verify, and close an agent-loop task safely after implementation, including code review, blind-spot review, truthful Recall outcomes, Learning validation, governed Run learning close-out, accepted-risk boundaries, and optional reflection.
+description: Review and close a governed agent-loop task through the canonical finish front door while preserving explicit review and Learning inputs.
+metadata:
+  author: Lars Moelleken <lars@moelleken.org>
 ---
 
 # Agent Loop Review Close
 
-Use this skill after implementation when a governed Run needs review evidence,
-truthful learning close-out, verification, reporting, and final close. This is
-the single owner of that sequence; progress/edit skills should not copy it.
+**Trigger Anchor:** Implementation and validation complete -> execute review commands, present evidence, supply explicit review/learning inputs, and close via `agent-loop finish`.
 
 ## Fast Path
 
-Resolve project-owned paths and persisted state first:
-
+When there is no valid governed task id, route directly to the context-light first-draft review instead of invoking task-bound workflow commands:
 ```bash
-tools/agent-loop/vendor/bin/agent-loop init paths --format=json
+tools/agent-loop/vendor/bin/agent-loop review first-draft
+```
+
+For a governed task, resolve current state first:
+```bash
 tools/agent-loop/vendor/bin/agent-loop workflow status <task-id> --format=json
 ```
 
-Then preserve the actual execution and review evidence in this order:
+1. **Review Correctness & Blindspots:**
+   ```bash
+   tools/agent-loop/vendor/bin/agent-loop review code <task-id>
+   tools/agent-loop/vendor/bin/agent-loop review blindspots <task-id>
+   ```
+2. **Canonical Close Front Door:**
+   ```bash
+   tools/agent-loop/vendor/bin/agent-loop finish <task-id> [finish inputs from next_action]
+   ```
+   Obey the returned `next_action` and `next_action_kind` until `next_action == "none"` and `complete == true`.
+   Finish the changes, commits and Learning records before the first `finish`, and acknowledge only the exact report hash it currently names: the blind-spot report is regenerated whenever the implementation or Learning records change, so a hash acknowledged earlier goes stale and the same gate comes back. Read the report before acknowledging it; fix real findings first, then finish.
 
-```bash
-tools/agent-loop/vendor/bin/agent-loop session validation record <task-id> \
-  --contract-revision <n> \
-  --command "<exact Contract validation command>" \
-  --status passed \
-  --exit-code 0 \
-  --by <actor>
+## Learning Disposition Inputs
 
-tools/agent-loop/vendor/bin/agent-loop review code <task-id>
-tools/agent-loop/vendor/bin/agent-loop review blindspots <task-id>
-
-tools/agent-loop/vendor/bin/agent-loop recall log-outcome \
-  --draft <recall-root>/<task-id>/recall-log.draft.json \
-  --by <actor> \
-  --commit <sha>
-
-tools/agent-loop/vendor/bin/agent-loop learn validate
-
-tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> \
-  --status <findings_recorded|no_durable_learning|follow_up_required> \
-  --by <actor> \
-  --reason "<bounded conclusion from the observed evidence>"
-
-tools/agent-loop/vendor/bin/agent-loop verify --task-id=<task-id>
-tools/agent-loop/vendor/bin/agent-loop workflow report <task-id> --changed-file <path>
-tools/agent-loop/vendor/bin/agent-loop workflow close <task-id> --status done
-tools/agent-loop/vendor/bin/agent-loop workflow status <task-id> --expect complete
-```
-
-Use repeatable `--finding <finding-id>` when the truthful learning status is
-`findings_recorded`. Do not invent a finding, a passing validation, or
-`no_durable_learning` merely to make the sequence complete.
-
-## Review Boundary
-
-`review code` is the primary correctness review for a governed task and must run
-before `review blindspots`. The blind-spot review is separate process/evidence
-analysis; neither review grants approval or substitutes for validation.
-
-When there is no governed task/artifact set, use the context-light
-`review first-draft` flow instead of pretending a governed review exists.
-
-## Validation Evidence
-
-The Contract owns the required validation command strings. Record a pass only
-after observing the exact current-revision command result. Re-planning creates a
-new Contract revision; evidence for an older revision does not satisfy it.
-
-Task verification is:
-
-```bash
-tools/agent-loop/vendor/bin/agent-loop verify --task-id=<task-id>
-```
-
-Repository-wide `verify` remains available separately. Use `--strict` only when
-all expected roots/components must exist rather than being allowed to skip.
-
-## Learning Boundary
-
-Recall outcomes describe whether selected guidance held. Learning findings are
-not durable guidance. Complete the Recall draft, validate the configured
-Learning root, and choose exactly one Run-learning conclusion from evidence:
-
-- `findings_recorded`: reusable evidence-backed findings exist; reference them
-  with `--finding`;
-- `no_durable_learning`: the evidence is task-local or already covered by
-  authoritative guidance;
-- `follow_up_required`: a concrete unresolved learning follow-up remains.
-
-The detailed lifecycle remains owned by `agent-loop-learning-boundary`.
-`workflow close` consumes the Run decision; it does not approve proposals or
-promote memory.
-
-## Report And Scope
-
-`workflow report` is a read-only handoff. Pass every observed changed path with
-repeatable `--changed-file`; it deliberately does not run Git or infer scope.
-If scope no longer matches the approved Contract, re-plan instead of laundering
-the difference through close-out prose.
+Supply exactly one truthful conclusion when `finish` prompts for it:
+- `findings_recorded`: reusable evidence-backed findings exist (reference validated IDs).
+- `no_durable_learning`: changes are task-local or already covered by authoritative guidance, and no passing review recorded observations (`finish` refuses it while `review_observations` is non-empty).
+- `follow_up_required`: an unresolved item remains that cannot safely be closed in this Contract.
 
 ## Optional Reflection
 
-At `ready_to_close`, task reflection may provide extra scrutiny:
+Reflection is not one of the workflow lifecycle phases. It is a read-only prompt primitive that may add scrutiny without becoming alternate close-out choreography.
 
+When the task is ready to close, optional task reflection is:
 ```bash
 tools/agent-loop/vendor/bin/agent-loop workflow reflect <task-id> --scope task
 ```
+If it returns `RETURN_TO_REVIEW`, resolve that concrete review gap and return to `finish`. Do not translate reflection output directly into lifecycle state.
 
-If it returns `RETURN_TO_REVIEW`, resolve that concrete gap before close. After a
-successful close, project reflection can identify future investment:
-
+After successful completion, optional project reflection can surface future investment:
 ```bash
 tools/agent-loop/vendor/bin/agent-loop workflow reflect <task-id> --scope project
 ```
+Any resulting follow-up requires its own normal governance and approval.
 
-Reflection is not one of the workflow lifecycle phases; it is a read-only prompt primitive and never a completion or promotion gate by itself.
+### Bad vs Good Close-out
 
-## Accepted Risk
-
-Accepted risk is a named waiver only for bypassable evidence gates:
-
+### Bad
 ```bash
-tools/agent-loop/vendor/bin/agent-loop workflow close <task-id> \
-  --status done \
-  --accept-risk "<specific understood risk>" \
-  --accept-risk-by "<named actor>"
+# Bypassing finish with manual close and fabricated approvals
+tools/agent-loop/vendor/bin/agent-loop workflow close TASK-1 --status done --accept-risk
 ```
 
-It cannot change task authority, and some gates refuse it. Which gates those
-are is decided by the lifecycle kernel, not by this skill: close reports the
-gate it refused on, and accepted risk is rejected where it does not apply. Do
-not use accepted risk as a generic "make it green" switch.
-
-## When Close Fails
-
-Ask the lifecycle kernel which gate is decisive rather than working down a
-checklist:
-
+### Good
 ```bash
-tools/agent-loop/vendor/bin/agent-loop workflow status <task-id> --format=json
+# Governed review and finish loop
+tools/agent-loop/vendor/bin/agent-loop review code TASK-1
+tools/agent-loop/vendor/bin/agent-loop review blindspots TASK-1
+tools/agent-loop/vendor/bin/agent-loop finish TASK-1
 ```
-
-`references.<name>.gate` names the decisive gate, `references.<name>.reason`
-carries the exact failure, and `next_action` is the canonical next step. Repair
-the owner that gate names, checkpoint the repair when it matters for
-resumability, then rerun `finish`.
-
-## Completion Check
-
-Completion is `manifest.state == "complete"` with `next_action == "none"` from
-`workflow status --format=json` after `finish` succeeds. That state is derived
-from current owner evidence; it is the answer, not a summary of one.
-
-Do not restate the gate list here. This skill previously carried a prose copy
-of it, which drifted: it enumerated eight of the eleven gates the close
-readiness inspector actually runs, omitting compiled-Recall presence,
-implementation-snapshot availability and evidence-integrity binding. An agent
-following that copy would have believed it had enumerated the requirements
-while missing three gates that can block close, and nothing could detect the
-drift, because prose has no test.
