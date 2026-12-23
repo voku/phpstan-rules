@@ -105,4 +105,23 @@ final class UnsafeCastFixFixtures
 
         return (int) $rows['first']->views;
     }
+
+    /**
+     * PHPStan takes these conditions for constant and ignores the other branch, but `$parent` may be null.
+     *
+     * @return list<int>
+     */
+    public function branchThatPhpStanIgnores(?MagicGetPublicEntity $parent, MagicGetPublicEntity $entity, bool $flag): array
+    {
+        return [
+            (int) ($parent->next ?: $entity->optional)->views,
+            (int) ($parent->next ?: false)->views,
+            (int) ($parent->next ? $entity : $entity->optional)->views,
+            (int) (!$parent->next ? $entity->optional : $entity)->views,
+            (int) ($parent->next === null ? $entity->optional : $entity)->views,
+            (int) ($parent->next instanceof MagicGetPublicEntity ? $entity : null)->views,
+            (int) ($flag && !$parent->next ? $entity->optional : $entity)->views,
+            (int) (($flag ? $parent->next : $entity) ?: $entity->optional)->views,
+        ];
+    }
 }

@@ -54,10 +54,10 @@ final class UnsafeAutofixTest extends RuleTestCase
             'if on a variable that may be undefined' => ['IfConditionBasicRule', [__DIR__ . '/fixtures/SessionAutofixFixtures.php'], [15, 25]],
             'elseif on a PHPDoc-only array' => ['ElseIfConditionBasicRule', $phpDocOnly, [47]],
             'cast on a PHPDoc-only receiver' => ['NoRedundantScalarCastOnTypedPropertyRule', $phpDocOnly, [59]],
-            'cast of a property behind __get(), of a variable that may be undefined or of a non-object' => [
+            'cast of a property behind __get(), of a variable that may be undefined, of a non-object or of an ignored branch' => [
                 'NoRedundantScalarCastOnTypedPropertyRule',
                 [__DIR__ . '/fixtures/UnsafeCastFixFixtures.php'],
-                [14, 22, 31, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 61, 69, 86, 96, 106],
+                [14, 22, 31, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 61, 69, 86, 96, 106, 117, 118, 119, 120, 121, 122, 123, 124],
             ],
             'inline @var on a PHPDoc-only receiver' => ['NoRedundantInlineVarOnTypedPropertyRule', $phpDocOnly, [68]],
         ];
@@ -87,15 +87,32 @@ final class UnsafeAutofixTest extends RuleTestCase
     }
 
     /**
+     * The fix is only offered for the safe branches at the end of the fixture.
+     *
      * @requires PHP 8.0
      */
     public function testUnsafeCastFixIsNotOfferedForNullsafeAndMatch(): void
     {
-        $this->testUnsafeFixIsReportedButNotOffered(
-            'NoRedundantScalarCastOnTypedPropertyRule',
-            [__DIR__ . '/fixtures/UnsafeCastFixFixtures80.php'],
-            [19, 20, 21, 22, 41, 42, 43, 44, 45]
-        );
+        $this->ruleUnderTest = $this->createRule('NoRedundantScalarCastOnTypedPropertyRule');
+
+        $unsafe = [19, 20, 21, 22, 41, 42, 43, 44, 45, 54];
+        $safe = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+
+        $lines = [];
+        $fixable = [];
+        foreach ($this->gatherAnalyserErrors([__DIR__ . '/fixtures/UnsafeCastFixFixtures80.php']) as $error) {
+            $lines[] = $error->getLine();
+            if (\method_exists($error, 'isFixable') && $error->isFixable()) {
+                $fixable[] = $error->getLine();
+            }
+        }
+
+        // PHPStan 2.1 reports them in another order
+        \sort($lines);
+        \sort($fixable);
+
+        static::assertSame(\array_merge($unsafe, $safe), $lines, 'The diagnostic itself must stay.');
+        static::assertSame(\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode') ? $safe : [], $fixable);
     }
 
     /**

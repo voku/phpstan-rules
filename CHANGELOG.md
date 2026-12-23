@@ -2,9 +2,10 @@
 
 ### Unreleased
 - do not offer the array-truthiness, scalar cast and inline `@var` autofixes inside a trait or when only PHPDoc proves the type, because `--fix` could turn working code into a `TypeError`; the findings themselves are still reported
-- do not offer the array-truthiness autofix for `$_SESSION` and `$http_response_header`, and the scalar cast autofix for a property that `__get()` may answer for or that is read from an undefined variable or from a property of `null`, `false` or anything else that is not an object
+- do not offer the array-truthiness autofix for `$_SESSION` and `$http_response_header`, and the scalar cast autofix for a property that `__get()` may answer for or that is read from an undefined variable, from a property of `null`, `false` or anything else that is not an object, from an offset of anything that is neither an array nor an `ArrayAccess` object, or from a directly called `function () { ... }` without a return type
+- do not offer the scalar cast autofix behind a ternary or `match` if PHPStan ignores a branch that may be `null`, e.g. `(int) ($user->address ?: $fallback)->zip` with `?User $user` and `?Address $fallback`
 - do not report PHP 8.5 pipes (`$value |> $callable`) and `and` / `or` / `xor` as comparisons
-- follow PHPStan's `reportAlwaysTrueInLastCondition` for every message that states that a last `elseif`, a last `match (true)` arm or a comparison in an `if` before a final `throw` is always true, e.g. "Insane comparison between X and X" or "Non-empty array is never empty.": they are no longer reported by default; the README lists the messages
+- follow PHPStan's `reportAlwaysTrueInLastCondition` for every message that states that a last `elseif`, a comparison that is the last condition in the last arm of a `match` or that stands in an `if` before a final `throw` is always true, e.g. "Insane comparison between X and X" or "Non-empty array is never empty.": they are no longer reported by default; the README lists the messages
 - `NoLossyFloatToIntRule`: allow constant whole numbers that fit into an int, e.g. `(int) 1e6`, and rounding in a pipe, e.g. `$price |> round(...) |> intval(...)`
 - test against PHPStan 2.4.1, PHP 8.5 and (without blocking) PHP 8.6
 - document all autofixes and their limits, the trait behaviour and `voku.classesForCheckStringToIntCast`
