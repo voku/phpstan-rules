@@ -115,7 +115,7 @@ final class DisallowedCallMethodOnNullRule implements Rule
             }
 
             $errors[] = RuleErrorBuilder::message($referencedClass)
-                ->line($var->getLine())
+                ->line($var->getStartLine())
                 ->discoveringSymbolsTip()
                 ->identifier('voku.callMethodReferencedClass')
                 ->build();

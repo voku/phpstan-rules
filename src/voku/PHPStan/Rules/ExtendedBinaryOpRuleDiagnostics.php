@@ -56,6 +56,10 @@ final class ExtendedBinaryOpRuleDiagnostics
             $node instanceof Node\Expr\BinaryOp\BooleanAnd
             ||
             $node instanceof Node\Expr\BinaryOp\BooleanOr
+            ||
+            $node instanceof Node\Expr\BinaryOp\Pipe
+            ||
+            IfConditionHelper::isWordOperator($node)
         ) {
             return;
         }

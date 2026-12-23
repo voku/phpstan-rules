@@ -43,9 +43,14 @@ final class IfConditionHelper
         }
 
         if (
-            !property_exists($cond, 'left')
-            &&
-            !property_exists($cond, 'right')
+            // a pipe is a call: only its result is the condition, its operands are not compared
+            $cond instanceof BinaryOp\Pipe
+            ||
+            (
+                !property_exists($cond, 'left')
+                &&
+                !property_exists($cond, 'right')
+            )
         ) {
             $errors = self::processNodeHelper(
                 $condType,
@@ -201,6 +206,8 @@ final class IfConditionHelper
                 $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\BooleanAnd
                 ||
                 $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\BooleanOr
+                ||
+                self::isWordOperator($binaryOp)
             ) {
                 self::processObjectMethodUsageForComparison($leftType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
                 self::processObjectMethodUsageForComparison($rightType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
@@ -212,6 +219,8 @@ final class IfConditionHelper
                 $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
                 ||
                 $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Concat
+                ||
+                $binaryOp instanceof BinaryOp\Pipe
             ) {
                 continue;
             }
@@ -389,7 +398,7 @@ final class IfConditionHelper
         Node                $origNode
     ): void
     {
-        if (!$type_1) {
+        if (!$type_1 || self::isWordOperator($cond)) {
             return;
         }
 
@@ -450,6 +459,8 @@ final class IfConditionHelper
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\BooleanOr
             ||
+            self::isWordOperator($cond)
+            ||
             $origNodeClass === \PHPStan\Node\BooleanAndNode::class
             ||
             $origNodeClass === \PHPStan\Node\BooleanOrNode::class
@@ -476,7 +487,17 @@ final class IfConditionHelper
         // Enums are singleton values; comparing them via match (which uses ===) is always valid.
         // Only skip when no explicit binary operator is involved (e.g. match arm conditions),
         // so that invalid ordering comparisons like $enum1 > $enum2 are still reported.
-        if ($type_1->isEnum()->yes() && $type_2->isEnum()->yes() && !($cond instanceof \PhpParser\Node\Expr\BinaryOp)) {
+        if (
+            $type_1->isEnum()->yes()
+            &&
+            $type_2->isEnum()->yes()
+            &&
+            (
+                !($cond instanceof BinaryOp)
+                ||
+                $cond instanceof BinaryOp\Pipe // a call that returns an enum
+            )
+        ) {
             return;
         }
 
@@ -887,17 +908,23 @@ final class IfConditionHelper
 
         // A fix must only be offered when the complete inferred type is an array.
         // The existing diagnostics intentionally also inspect array members of unions.
+        // count() throws a TypeError for null, so neither PHPDoc alone nor one using class of a trait
+        // is proof enough.
         $variable = $cond instanceof Node\Expr\BooleanNot ? $cond->expr : $cond;
         $fixableArray = $scope !== null
             && $variable instanceof Node\Expr\Variable
             && \is_string($variable->name)
             && $scope->hasVariableType($variable->name)->yes()
+            // undefined without an active session or after a failed connection, although PHPStan types them as arrays
+            && !\in_array($variable->name, ['_SESSION', 'http_response_header'], true)
             && $cond->getComments() === []
             && $variable->getComments() === []
             && $type_1 !== null
             && !($type_1 instanceof \PHPStan\Type\UnionType)
             && $type_1->isArray()->yes()
-            && !$type_1->isIterableAtLeastOnce()->yes();
+            && !$type_1->isIterableAtLeastOnce()->yes()
+            && !$scope->isInTrait()
+            && $scope->getNativeType($variable)->isArray()->yes();
 
         if ($type_1 instanceof \PHPStan\Type\UnionType) {
             $type_1 = $type_1->generalize(\PHPStan\Type\GeneralizePrecision::lessSpecific());
@@ -973,6 +1000,10 @@ final class IfConditionHelper
                     $expr->left instanceof MagicConst
                     ||
                     $expr instanceof \PhpParser\Node\Expr\BinaryOp\Concat
+                    ||
+                    $expr instanceof BinaryOp\Pipe
+                    ||
+                    self::isWordOperator($expr)
                 ) {
                     continue;
                 }
@@ -1475,6 +1506,16 @@ final class IfConditionHelper
                 }
             )
             ->build();
+    }
+
+    /**
+     * `and`, `or` and `xor` combine truth values like `&&` and `||`; they do not compare their operands.
+     */
+    public static function isWordOperator(Node $node): bool
+    {
+        return $node instanceof BinaryOp\LogicalAnd
+            || $node instanceof BinaryOp\LogicalOr
+            || $node instanceof BinaryOp\LogicalXor;
     }
 
 }

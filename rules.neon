@@ -124,6 +124,7 @@ services:
 			classesNotInIfConditions: %voku.classesNotInIfConditions%
 			checkYodaConditions: %voku.checkYodaConditions%
 			checkForAssignments: %voku.checkForAssignments%
+			reportAlwaysTrueInLastCondition: %reportAlwaysTrueInLastCondition%
 		tags:
 			- phpstan.rules.rule
 

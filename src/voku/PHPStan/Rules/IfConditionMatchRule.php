@@ -104,7 +104,8 @@ final class IfConditionMatchRule implements Rule
                         $caseErrors,
                         $this->reportDuplicateNativeComparisons,
                         $this->reportAlwaysTrueInLastCondition,
-                        $this->treatPhpDocTypesAsCertain
+                        $this->treatPhpDocTypesAsCertain,
+                        $scope->getType($node->cond)->isTrue()->yes()
                     );
                 }
 

@@ -9,6 +9,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\FileTypeMapper;
+use PHPStan\Type\MixedType;
 use PHPStan\Type\VerbosityLevel;
 use function array_search;
 use function array_values;
@@ -27,7 +28,8 @@ use function stripos;
  *
  * Scalar casts around the property are unwrapped. Only an exactly equal type is reported, so real
  * narrowing (e.g. `int` property asserted as `positive-int`) stays silent. A standalone single-line
- * annotation gets an autofix that removes it (PHPStan >= 2.3.5). Opt-in.
+ * annotation gets an autofix that removes it (PHPStan >= 2.3.5), but not in a trait (another using
+ * class may type the property differently) and not when only PHPDoc types the property. Opt-in.
  *
  * @implements Rule<Node\Stmt\Expression>
  */
@@ -123,6 +125,8 @@ final class NoRedundantInlineVarOnTypedPropertyRule implements Rule
         $commentIndex = array_search($docComment, $node->getComments(), true);
         if (
             $commentIndex !== false
+            && !$scope->isInTrait()
+            && self::isNativelyTyped($source, $scope)
             && RuleFixSupport::isAvailable()
             && preg_match($pattern, $docText) === 1
         ) {
@@ -136,5 +140,41 @@ final class NoRedundantInlineVarOnTypedPropertyRule implements Rule
         }
 
         return [$error->build()];
+    }
+
+    /**
+     * @param Node\Expr\PropertyFetch|Node\Expr\StaticPropertyFetch $source
+     */
+    private static function isNativelyTyped(Node\Expr $source, Scope $scope): bool
+    {
+        if (!$scope->getNativeType($source) instanceof MixedType) {
+            return true;
+        }
+
+        // `mixed` is also PHPStan's answer for a property without a type, so look at the declaration
+        if ($source instanceof Node\Expr\PropertyFetch) {
+            $receiverType = $scope->getNativeType($source->var);
+        } elseif ($source->class instanceof Node\Name) {
+            $receiverType = $scope->resolveTypeByName($source->class);
+        } else {
+            return false;
+        }
+
+        $classReflections = $receiverType->getObjectClassReflections();
+        if ($classReflections === [] || !$source->name instanceof Node\Identifier) {
+            return false;
+        }
+
+        foreach ($classReflections as $classReflection) {
+            $propertyName = $source->name->toString();
+            if (
+                !$classReflection->hasNativeProperty($propertyName)
+                || !$classReflection->getNativeProperty($propertyName)->hasNativeType()
+            ) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

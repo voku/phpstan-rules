@@ -30,4 +30,17 @@ final class NoLossyFloatToIntRuleTest extends RuleTestCase
             [self::MESSAGE, 19],
         ]);
     }
+
+    public function testWholeNumberConstantsAreNotLossy(): void
+    {
+        $this->analyse([__DIR__ . '/fixtures/LossyFloatToIntConstants.php'], [
+            [self::MESSAGE, 28],
+            [self::MESSAGE, 29],
+            [self::MESSAGE, 30],
+            [self::MESSAGE, 31],
+            [self::MESSAGE, 32],
+            [self::MESSAGE, 33],
+            [self::MESSAGE, 34],
+        ]);
+    }
 }

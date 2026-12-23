@@ -24,6 +24,8 @@ final class ElseIfConditionBasicRule implements Rule
 
     private bool $checkYodaConditions;
 
+    private bool $reportAlwaysTrueInLastCondition;
+
     private ?ReflectionProvider $reflectionProvider;
 
     /**
@@ -33,7 +35,8 @@ final class ElseIfConditionBasicRule implements Rule
         array $classesNotInIfConditions,
         ?ReflectionProvider $reflectionProvider = null,
         bool $checkForAssignments = false,
-        bool $checkYodaConditions = false
+        bool $checkYodaConditions = false,
+        bool $reportAlwaysTrueInLastCondition = true
     )
     {
         $this->reflectionProvider = $reflectionProvider;
@@ -43,6 +46,8 @@ final class ElseIfConditionBasicRule implements Rule
         $this->checkForAssignments = $checkForAssignments;
         
         $this->checkYodaConditions = $checkYodaConditions;
+
+        $this->reportAlwaysTrueInLastCondition = $reportAlwaysTrueInLastCondition;
     }
 
     public function getNodeType(): string
@@ -80,17 +85,22 @@ final class ElseIfConditionBasicRule implements Rule
             return [];
         }
 
-        return IfConditionHelper::processNodeHelper(
-            $scope->getType($node->cond),
-            null,
+        return IfConditionDiagnosticPolicy::filterBareVariable(
             $node->cond,
-            [],
-            $this->classesNotInIfConditions,
-            $node,
-            $this->reflectionProvider,
-            $this->checkForAssignments,
-            $this->checkYodaConditions,
-            $scope
+            $scope,
+            IfConditionHelper::processNodeHelper(
+                $scope->getType($node->cond),
+                null,
+                $node->cond,
+                [],
+                $this->classesNotInIfConditions,
+                $node,
+                $this->reflectionProvider,
+                $this->checkForAssignments,
+                $this->checkYodaConditions,
+                $scope
+            ),
+            $this->reportAlwaysTrueInLastCondition
         );
     }
 }
