@@ -1,0 +1,48 @@
+{
+    "acceptance_criteria": [
+        "All eleven condition and operator rules report a trait finding once if two using classes agree and not at all if one of them has no such finding, with reportDuplicateNativeComparisons on and off. Outside traits nothing changes.",
+        "Differences only in types or in the name of the using class count as agreement, and different texts are then reported with \"in context of class X\". Two compared constants, e.g. self::TYPE === 1, must be the same in every class.",
+        "A using class in which $this instanceof X makes the code unreachable has no vote.",
+        "Collected data contains no file path of the trait, and a result cache that moved to another directory still gives the findings.",
+        "README and CHANGELOG tell users to regenerate the baseline for trait findings, to change ignoreErrors paths from the using class to the trait, and to register the collector and TraitContextComparisonRule if they register single rules without rules.neon."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T21:06:46+00:00",
+    "goal": "A finding of any condition or operator rule in a trait is reported once, in the file of the trait, and only if every using class that can reach the code has a finding of this kind. The collected data no longer contains the path of the trait, so PHPStan 2.4 can reuse its result cache in another directory without the internal error \"File ... does not exist\".",
+    "kind": "task_contract",
+    "non_goals": [
+        "Detect other unreachable code, e.g. behind a class constant or property_exists(); such a class counts as disagreeing, which the README says.",
+        "Change the typed-property, cast and inline @var rules, or code of an anonymous class inside a trait.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules",
+        "rules.neon",
+        "tests",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "candidate",
+    "tags": [
+        "phpstan-2.4",
+        "regression"
+    ],
+    "task_id": "VPR-12",
+    "updated_at": "2026-12-23T21:06:46+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}

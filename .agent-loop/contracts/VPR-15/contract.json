@@ -1,0 +1,43 @@
+{
+    "acceptance_criteria": [
+        "??= with objects, strings, arrays, booleans and integers has no \"Coalesce:\" finding, and ?? has none for boolean and string or integer. The new test lines fail on the current code.",
+        "Checks for assignments and Yoda conditions inside the operands stay, and an arm like case $a ?? 'x' of switch and match is still compared with the subject.",
+        "The two @phpstan-ignore comments for this message in tests/fixtures/special/AFoo.php are removed and the self-analysis stays clean."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T21:06:46+00:00",
+    "goal": "?? and ??= are no longer reported as comparisons. $logger ??= new Logger() gives \"Coalesce: Do not compare objects directly\" today; in ten public packages 169 of 1915 findings come from ??= and all of them are wrong.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Report that the left side of ?? can never be null; PHPStan does that itself from level 4.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/IfConditionHelper.php",
+        "src/voku/PHPStan/Rules/ExtendedAssignOpRuleDiagnostics.php",
+        "tests",
+        "CHANGELOG.md"
+    ],
+    "status": "candidate",
+    "tags": [
+        "regression"
+    ],
+    "task_id": "VPR-15",
+    "updated_at": "2026-12-23T21:06:46+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "match with an array subject reports neither message; match (true) and match (false) keep their findings. The new fixture lines fail on the current code.",
+        "switch with an array subject keeps the hint for an arm of type bool or null (case true, case null), because $array == true and $array == null check the truth value, and loses it for every other arm and for default.",
+        "if, elseif, the ternary, !, && and || report exactly the same as before."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T21:06:46+00:00",
+    "goal": "An array that match or switch compares with an arm is no longer reported as if it was used as a truth value (\"Non-empty array is never empty.\", \"Use a function e.g. count($foo) > 0 instead of $foo.\").",
+    "kind": "task_contract",
+    "non_goals": [
+        "Report an array arm of switch (true), or correct the double-negative message for match (false) with a != arm; both are older gaps.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/IfConditionHelper.php",
+        "tests/IfConditionMatchRuleTest.php",
+        "tests/IfConditionSwitchCaseRuleTest.php",
+        "tests/fixtures/IfConditionMatchRuleFixtures.php",
+        "tests/fixtures/IfConditionSwitchCaseRuleFixtures.php",
+        "CHANGELOG.md"
+    ],
+    "status": "candidate",
+    "tags": [
+        "regression"
+    ],
+    "task_id": "VPR-13",
+    "updated_at": "2026-12-23T21:06:46+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}
