@@ -5,8 +5,11 @@
         "The two @phpstan-ignore comments for this message in tests/fixtures/special/AFoo.php are removed and the self-analysis stays clean."
     ],
     "acceptance_observations": [],
-    "approved_at": null,
-    "approved_by": null,
+    "approved_at": "2026-12-23T21:19:43+00:00",
+    "approved_by": "Lars Moelleken",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
     "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
     "behavior_anchors": [],
     "created_at": "2026-12-23T21:06:46+00:00",
@@ -19,6 +22,7 @@
     "operating_prompt_manifest": null,
     "operating_prompts": [],
     "planned_by": "Claude Code",
+    "recorded_by": "Claude Code",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
@@ -30,12 +34,12 @@
         "tests",
         "CHANGELOG.md"
     ],
-    "status": "candidate",
+    "status": "approved",
     "tags": [
         "regression"
     ],
     "task_id": "VPR-15",
-    "updated_at": "2026-12-23T21:06:46+00:00",
+    "updated_at": "2026-12-23T21:19:43+00:00",
     "validation": [
         "php vendor/bin/phpunit -c phpunit.xml",
         "php vendor/bin/phpstan analyse"
