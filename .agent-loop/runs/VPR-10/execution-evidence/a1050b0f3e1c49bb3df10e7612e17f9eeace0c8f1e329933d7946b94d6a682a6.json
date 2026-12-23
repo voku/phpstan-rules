@@ -1,0 +1,16 @@
+{
+    "attempt": 4,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:b7066abf09dba716027b9d8e609519529bdca717",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T01:09:54+00:00",
+    "reference": "execution-evidence:sha256:a1050b0f3e1c49bb3df10e7612e17f9eeace0c8f1e329933d7946b94d6a682a6",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:30c6b97aee2b11db8e7991693e6afddca7ba26855a5cb7e20c54dffc8e12c14e",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/ElseIfConditionBasicRule.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

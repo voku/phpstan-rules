@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:f435727fe6a012039ba2c7b9c7c7ecc056d00c03",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:16:12+00:00",
+    "reference": "execution-evidence:sha256:1be29f9b6e1b3599bf8d57790db38a80de9f3f51f97b8df604e3d4a9e4226f16",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:79da7c27c4a36cdde52043f763c1306223350324e3714b0a99ec7d9b511c90b3",
+    "source_reference": "workspace-file:tests/fixtures/ValidCodeFixtures.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

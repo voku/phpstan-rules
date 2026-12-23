@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:f435727fe6a012039ba2c7b9c7c7ecc056d00c03",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:16:12+00:00",
+    "reference": "execution-evidence:sha256:0fa08d8cf4352016ecf2a41d456353ab90a60fdf6bda0123e4607313a965a1f6",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:aa49ab0f9467b8399d406fcb22c580a96c5a7e226c87af82dfc682d181cd4d77",
+    "source_reference": "workspace-file:tests/fixtures/LossyFloatToIntConstants.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

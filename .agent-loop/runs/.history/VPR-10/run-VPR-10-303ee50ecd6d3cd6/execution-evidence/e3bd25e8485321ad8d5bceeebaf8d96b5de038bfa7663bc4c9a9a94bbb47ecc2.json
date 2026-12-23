@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:f435727fe6a012039ba2c7b9c7c7ecc056d00c03",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:16:11+00:00",
+    "reference": "execution-evidence:sha256:e3bd25e8485321ad8d5bceeebaf8d96b5de038bfa7663bc4c9a9a94bbb47ecc2",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:70f346cf4e7d57c729bd2afc992a65dc1979649a238e7dba0b432d73dc26057e",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/NoLossyFloatToIntRule.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

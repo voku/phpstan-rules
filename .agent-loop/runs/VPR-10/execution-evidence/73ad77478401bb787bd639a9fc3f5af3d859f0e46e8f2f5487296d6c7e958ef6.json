@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:6380a9dbddaaf41df2c29e4b5525be5bab8a3473",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:45:13+00:00",
+    "reference": "execution-evidence:sha256:73ad77478401bb787bd639a9fc3f5af3d859f0e46e8f2f5487296d6c7e958ef6",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:fe51aececa00fd704c40c81a59bcbfcd471f5e7f7975537976f93e7f68d95a38",
+    "source_reference": "workspace-file:tests/fixtures/MagicGetPublicEntity.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

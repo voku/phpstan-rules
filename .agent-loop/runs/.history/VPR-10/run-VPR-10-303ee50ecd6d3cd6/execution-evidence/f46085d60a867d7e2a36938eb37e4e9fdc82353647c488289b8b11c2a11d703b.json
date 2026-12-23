@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:fc06209b2f980f8286a23a566a10d4e93b63aa4d",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:51:38+00:00",
+    "reference": "execution-evidence:sha256:f46085d60a867d7e2a36938eb37e4e9fdc82353647c488289b8b11c2a11d703b",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:0ba75a8f63139c59a2ef8aaad7eeb8622f1575b44fc86bb837badece96eb11c3",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/NoRedundantInlineVarOnTypedPropertyRule.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

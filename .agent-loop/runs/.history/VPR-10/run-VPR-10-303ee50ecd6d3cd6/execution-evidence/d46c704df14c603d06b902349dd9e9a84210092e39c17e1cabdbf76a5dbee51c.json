@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:4f240305951633834b38aa6293535f69efe9e2a4",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T16:52:15+00:00",
+    "reference": "execution-evidence:sha256:d46c704df14c603d06b902349dd9e9a84210092e39c17e1cabdbf76a5dbee51c",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:eeeb02dc50a81de4461594a08219463f1521853cc4266c7c3bc7d5bc1855b0a1",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/ExtendedBinaryOpRuleDiagnostics.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

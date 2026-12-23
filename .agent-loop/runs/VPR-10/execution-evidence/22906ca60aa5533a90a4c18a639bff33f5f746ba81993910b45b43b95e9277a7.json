@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:6380a9dbddaaf41df2c29e4b5525be5bab8a3473",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:24+00:00",
+    "reference": "execution-evidence:sha256:22906ca60aa5533a90a4c18a639bff33f5f746ba81993910b45b43b95e9277a7",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:69854a6c3514eb6c9dbbb17466a209bd2fa424f0f6347a610a17435605d1fef2",
+    "source_reference": "workspace-file:tests/fixtures/IfConditionSwitchCaseRuleFixtures.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

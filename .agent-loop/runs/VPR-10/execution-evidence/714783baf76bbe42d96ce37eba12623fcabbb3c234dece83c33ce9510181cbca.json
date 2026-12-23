@@ -1,0 +1,16 @@
+{
+    "attempt": 3,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:647dfd0d6eafd73ca12063e9ecf3493d1c3bc2ea",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T21:22:45+00:00",
+    "reference": "execution-evidence:sha256:714783baf76bbe42d96ce37eba12623fcabbb3c234dece83c33ce9510181cbca",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:47279c5402339a6e4f8d0547117d1532ffcdd532a96b15547f59bfde83abacce",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/UnsafeAutofixStrictConsumer.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

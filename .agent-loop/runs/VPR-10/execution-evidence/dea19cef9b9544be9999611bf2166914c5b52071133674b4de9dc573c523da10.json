@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:b7066abf09dba716027b9d8e609519529bdca717",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T01:09:54+00:00",
+    "reference": "execution-evidence:sha256:dea19cef9b9544be9999611bf2166914c5b52071133674b4de9dc573c523da10",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:70f346cf4e7d57c729bd2afc992a65dc1979649a238e7dba0b432d73dc26057e",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/NoLossyFloatToIntRule.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-10"
+}

@@ -1,0 +1,16 @@
+{
+    "attempt": 3,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:647dfd0d6eafd73ca12063e9ecf3493d1c3bc2ea",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T21:22:45+00:00",
+    "reference": "execution-evidence:sha256:46d6c406271d470e749b1bfea9c105b65e88b21703bd9b872990005753219ae5",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:1e6df70e8d13a120ba5d4a1b7020b1779cc1e172da8e05f48df30b79916dac2a",
+    "source_reference": "workspace-file:tests/fixtures/RedundantMixedVarFixtures.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

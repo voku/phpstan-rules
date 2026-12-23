@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:f435727fe6a012039ba2c7b9c7c7ecc056d00c03",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:16:11+00:00",
+    "reference": "execution-evidence:sha256:5233f1323f08f5c1a9b5bae7bcc02394c916f766477455dc3941d3f5f8d9a9d0",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:a4a9ac1d7f90f44aef1a5cb96913348ad3aa5897ede0196b068a6c89cc7426cf",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/IfConditionDiagnosticPolicy.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

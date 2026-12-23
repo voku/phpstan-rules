@@ -1,0 +1,16 @@
+{
+    "attempt": 4,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:b7066abf09dba716027b9d8e609519529bdca717",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T00:22:22+00:00",
+    "reference": "execution-evidence:sha256:6cc1155da585fcfd24bf2b6e0911ef4ce649038452ca5aca9858d220ac928962",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:8c767568279d766ec7a5e3348a8d168c1e480131a0b52739db7d5c3c7e54f49f",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/RuleFixSupport.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

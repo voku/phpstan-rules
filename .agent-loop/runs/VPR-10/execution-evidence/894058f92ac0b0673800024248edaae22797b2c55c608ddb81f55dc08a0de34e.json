@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:19+00:00",
+    "reference": "execution-evidence:sha256:894058f92ac0b0673800024248edaae22797b2c55c608ddb81f55dc08a0de34e",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:7aa578bb1c05755093c9e8120bd602c348f3f0e95dbcc2c905c3964ef00dfb44",
+    "source_reference": "workspace-file:tests/NoLossyFloatToIntRuleTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

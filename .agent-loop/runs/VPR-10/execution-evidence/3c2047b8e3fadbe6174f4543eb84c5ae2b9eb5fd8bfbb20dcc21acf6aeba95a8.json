@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:6380a9dbddaaf41df2c29e4b5525be5bab8a3473",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:24+00:00",
+    "reference": "execution-evidence:sha256:3c2047b8e3fadbe6174f4543eb84c5ae2b9eb5fd8bfbb20dcc21acf6aeba95a8",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:ecd7138adfa99b4f005fa060b71020d9064959651003dd6af4b3089a0384da17",
+    "source_reference": "workspace-file:tests/fixtures/HasAnyViews.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

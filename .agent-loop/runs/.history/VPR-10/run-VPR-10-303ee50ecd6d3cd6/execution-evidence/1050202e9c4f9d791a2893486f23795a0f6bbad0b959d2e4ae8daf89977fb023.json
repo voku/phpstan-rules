@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:f435727fe6a012039ba2c7b9c7c7ecc056d00c03",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1e2f6e6f7d8c42cef6123835594bc5cec61a82953ec907035e247406acb84562",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T17:16:12+00:00",
+    "reference": "execution-evidence:sha256:1050202e9c4f9d791a2893486f23795a0f6bbad0b959d2e4ae8daf89977fb023",
+    "run_id": "run:VPR-10:303ee50ecd6d3cd6",
+    "schema_version": "1.0",
+    "source_digest": "sha256:3abec1d0044e29d847a2d8f39c9055c14af1f41f45ad0e4c664893fb794a6d24",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/UnsafeAutofixTrait.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}
