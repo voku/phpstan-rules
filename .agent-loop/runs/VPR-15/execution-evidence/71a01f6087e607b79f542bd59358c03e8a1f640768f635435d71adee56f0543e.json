@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T22:22:34+00:00",
+    "reference": "execution-evidence:sha256:71a01f6087e607b79f542bd59358c03e8a1f640768f635435d71adee56f0543e",
+    "run_id": "run:VPR-15:6131d61837502d66",
+    "schema_version": "1.0",
+    "source_digest": "sha256:15f2e16910ce274d656f46dd9b629e3d11d2f8b13ee3c78c3ca2bd2ae4a1b95a",
+    "source_reference": "excluded-file:tests/IfConditionMatchRuleTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-15"
+}

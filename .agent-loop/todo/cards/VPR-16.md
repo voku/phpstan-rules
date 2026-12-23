@@ -4,8 +4,8 @@
 - **Lane:** BACKLOG
 - **Status:** open
 - **Created:** 2026-12-23T21:34:54+00:00
-- **Updated:** 2026-12-23T21:35:04+00:00
-- **Summary:** Older gaps that the reviews of VPR-13 named and that VPR-13 left alone. (1) switch ($items) with case null or case false recommends count($foo) > 0, although these arms match an empty array. (2) switch ($items) with case !$flag says 'instead of `!$foo`', although the arm is negated and not the array. (3) match (false) and switch (false) with a != arm say 'double negative boolean conditions'. (4) An array arm of switch (true) is not reported, but the same arm of match (true) is. (5) match (['foo']) with an arm like 1 == 1 still says that non-empty arrays are loosely equal to true, although match compares by identity.
+- **Updated:** 2026-12-23T22:23:50+00:00
+- **Summary:** Older gaps that the reviews of VPR-13 named and that VPR-13 left alone. (1) switch ($items) with case null or case false recommends count($foo) > 0, although these arms match an empty array. (2) switch ($items) with case !$flag says 'instead of `!$foo`', although the arm is negated and not the array. (3) match (false) and switch (false) with a != arm say 'double negative boolean conditions'. (4) An array arm of switch (true) is not reported, but the same arm of match (true) is. (5) match (['foo']) with an arm like 1 == 1 still says that non-empty arrays are loosely equal to true, although match compares by identity. (6) An arm like case $a ?? 'x' or $a ?? 'x' => is not compared with an object subject, although an arm with ??= is; the reviews of VPR-15 named it.
 - **Next:** Decide which of these are worth a change; the code is unusual.
 - **Validation:** php vendor/bin/phpunit -c phpunit.xml; php vendor/bin/phpstan analyse
 - **Format version:** 1

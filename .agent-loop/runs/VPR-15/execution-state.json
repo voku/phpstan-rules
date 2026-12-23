@@ -1,0 +1,388 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+    "history": [
+        {
+            "accepted_at": "2026-12-23T21:35:15+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:35:15+00:00",
+                "artifact_references": [],
+                "candidate_revision": "2b26458f530bb6341aafca4cd524665404729809",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "2b26458f530bb6341aafca4cd524665404729809",
+                "context_id": "vpr15-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "completed",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:4a0802e5",
+                "summary": "Located the comparison paths that treat ?? and ??= as operators: IfConditionHelper (processObjectComparison, processObjectMethodUsageForComparison, processBooleanComparison) and ExtendedAssignOpRuleDiagnostics::checkErrors(). 169 of 1915 findings in ten public packages come from ??= and all are wrong. Assignment and Yoda checks of the operands and arms of switch and match have to stay.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T21:35:29+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:35:29+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "context_id": "vpr15-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "completed",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:da1077be",
+                "summary": "?? and ??= are recognised by one helper isCoalesce() and skipped where two operands are compared. Arms of switch and match are still compared with the subject, assignment and Yoda checks of the operands stay. New CoalesceIsNoComparisonTest covers eight rules, the two ignore comments in AFoo.php are gone, CHANGELOG updated.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T21:35:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:35:35+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:e95d95b0b9e879e0773d924f205eede6ef599e6315aff679162a6218c33c0aaf",
+                    "execution-evidence:sha256:f8e8a0cb4a8fe0dca7f078a756a9e52c70ad31193d0d6d6857941080542481ac"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "pass",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:870c525b80d67fa5e58153f27e92ad84c67950821e19835369082d8b80ab53d8",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-15",
+                "validation_references": [
+                    "execution-evidence:sha256:e95d95b0b9e879e0773d924f205eede6ef599e6315aff679162a6218c33c0aaf",
+                    "execution-evidence:sha256:f8e8a0cb4a8fe0dca7f078a756a9e52c70ad31193d0d6d6857941080542481ac"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T21:54:40+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:54:40+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:9ff69a7ab59cdab9592e99758bbce303d084ce3738b9a3d0ae557b3fd8734c8b",
+                    "execution-evidence:sha256:a26248e92e5dc2ffad49f704750d3dc4cef16a7a0ea08cd60548ebc934030d13"
+                ],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:9ff69a7ab59cdab9592e99758bbce303d084ce3738b9a3d0ae557b3fd8734c8b",
+                    "execution-evidence:sha256:a26248e92e5dc2ffad49f704750d3dc4cef16a7a0ea08cd60548ebc934030d13"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+                "context_id": "vpr15-correctness-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "changes_required",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:d6d81c62",
+                "summary": "A ??= arm of switch or match is no longer compared with an object subject, because processObjectComparison() and processObjectMethodUsageForComparison() skip every ??= even if it is only the arm. This loses right findings (Match_/Switch_: Do not compare objects directly) and breaks criterion 2. No test covers it. The blindspot reviewer found the same independently.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T21:55:19+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:55:19+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "context_id": "vpr15-build-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "completed",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:c97b8968",
+                "summary": "A ??= arm of switch and match is compared with an object subject again: only a ?? or ??= whose operands would be compared is skipped (isCoalesceOfTheOperands). processObjectMethodUsageForComparison() is as before. New fixture lines for an object subject in switch and match fail without this; the data set that proved nothing is gone; CHANGELOG says that ignores have to be removed.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T21:55:27+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T21:55:27+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:93b52431a1504c0749bdea9a8e37432678781b01b23429fa844889b97132c75c",
+                    "execution-evidence:sha256:0227c469951bfafec2c9df363c10d4d6b252f67e5ea8e281c2becb3a15cbdf7b"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "pass",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:76d07c502ae313883ed9468bc49b7c9a49f2dfb148dc515bd9e97c9040153c49",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-15",
+                "validation_references": [
+                    "execution-evidence:sha256:93b52431a1504c0749bdea9a8e37432678781b01b23429fa844889b97132c75c",
+                    "execution-evidence:sha256:0227c469951bfafec2c9df363c10d4d6b252f67e5ea8e281c2becb3a15cbdf7b"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T22:22:34+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T22:22:34+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:5e70755325fc6ce1b8fa1129c460a95ee1418db84aab0e4face2ed59dff27815",
+                    "execution-evidence:sha256:6c32424dd2a37241027e0b0428b870af48c848fd930e0c265f38cf23a939371a",
+                    "execution-evidence:sha256:117d2b02275784c9b818c133ea2d1513585ef1d12cbd7f87b168516896d0740b",
+                    "execution-evidence:sha256:ba9d1bc1c2fa66e6fdc31230907371cd30955adc5c955749028244379f103a62",
+                    "execution-evidence:sha256:3af240aec85e58953e0aabdf0aa1afa0f8dce814d8684ea1367177783ba7bf23",
+                    "execution-evidence:sha256:45c9337beabac49bb41238e86343a7b1fb0454f44813aa9f8aa6e0adf3e0b6fe",
+                    "execution-evidence:sha256:a762691d26a59a0580d7abc1ce164ddf9d4ac8fa53d1c89320c76bc524e43011",
+                    "execution-evidence:sha256:71a01f6087e607b79f542bd59358c03e8a1f640768f635435d71adee56f0543e",
+                    "execution-evidence:sha256:6d06745f097b44e0df349df0436b86060a83a25bd36456a9ac427abac658209c",
+                    "execution-evidence:sha256:3c3a060412e283a228e9651741ea4b3cd537e9a3318fbe7ce6abc3228c61f483",
+                    "execution-evidence:sha256:d18e100083ef0e350f7fbeef81e9b16b6a3fbfbbb4757e69ca2a8cb1f0077d01"
+                ],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:5e70755325fc6ce1b8fa1129c460a95ee1418db84aab0e4face2ed59dff27815",
+                    "execution-evidence:sha256:6c32424dd2a37241027e0b0428b870af48c848fd930e0c265f38cf23a939371a",
+                    "execution-evidence:sha256:117d2b02275784c9b818c133ea2d1513585ef1d12cbd7f87b168516896d0740b",
+                    "execution-evidence:sha256:ba9d1bc1c2fa66e6fdc31230907371cd30955adc5c955749028244379f103a62",
+                    "execution-evidence:sha256:3af240aec85e58953e0aabdf0aa1afa0f8dce814d8684ea1367177783ba7bf23",
+                    "execution-evidence:sha256:45c9337beabac49bb41238e86343a7b1fb0454f44813aa9f8aa6e0adf3e0b6fe",
+                    "execution-evidence:sha256:a762691d26a59a0580d7abc1ce164ddf9d4ac8fa53d1c89320c76bc524e43011",
+                    "execution-evidence:sha256:71a01f6087e607b79f542bd59358c03e8a1f640768f635435d71adee56f0543e",
+                    "execution-evidence:sha256:6d06745f097b44e0df349df0436b86060a83a25bd36456a9ac427abac658209c",
+                    "execution-evidence:sha256:3c3a060412e283a228e9651741ea4b3cd537e9a3318fbe7ce6abc3228c61f483",
+                    "execution-evidence:sha256:d18e100083ef0e350f7fbeef81e9b16b6a3fbfbbb4757e69ca2a8cb1f0077d01"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "context_id": "vpr15-correctness-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "observations": [
+                    "The comment in tests/fixtures/CoalesceFixtures80.php says that `??` and `??=` \"in the result are no comparison\", but no test proves this part. testCoalesceIsNotReportedInMatch runs only IfConditionMatchRule, and this rule never looks at the result of an arm. The behaviour itself is right, and CoalesceFixtures.php proves `??` and `??=` with the correct rules, so this is not blocking. To fix it, also analyse the file with ExtendedAssignOpRule and IfConditionRule, or shorten the comment.",
+                    "The CHANGELOG line \"an arm of `switch` or `match` is still compared with the subject, e.g. `case $a ?? 'x':`\" is true for a boolean subject. An arm with `??` is still not compared with an object subject. The contract puts this out of scope for a later card, and the word \"still\" is right because nothing changed. It is only a limit that the text does not name."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:c3b59237",
+                "summary": "The repair is correct and complete. A `??=` arm of switch or match is compared with its subject exactly as before the change. In a probe with 20 subject types and 29 `??`/`??=` arm forms, all \"Switch_:\" and \"Match_:\" findings are identical before and after, on PHPStan 2.4.1 and 2.1.56.\n\nAll three acceptance criteria are fulfilled:\n1. No \"Coalesce:\" comparison finding is left for `??` or `??=`.\n2. Assignment and Yoda findings inside the operands stay.\n3. The two ignore comments in AFoo.php are gone and the self-analysis is clean on both versions.\n\nNo new finding appears in my probes, in cakephp or in seven symfony packages. The new tests fail on the old code, and each part of the fix is guarded by at least one test. The three CHANGELOG lines match real behaviour. I found nothing blocking.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T22:22:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T22:22:35+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:5632917cfb886198fe93031261654b8b184a942104e44f36d902731690bc0f9d",
+                    "execution-evidence:sha256:eada776bec308048ea52fabb3d886653e095d87bd81f33f3a2d7864e73e866f9",
+                    "execution-evidence:sha256:c366e01f755896da36dc5eb296aa1a3a7680e2c090ddc958976fe26bab67ab11",
+                    "execution-evidence:sha256:ed41714dfaff9259579dde802af02d35baea1bb24785d773ba3ba632e0a531bd",
+                    "execution-evidence:sha256:2948d5b99f6b17ee898c4a7cca76e1f8c417aa20d6f102ee3b11f3b4e25bc8c4",
+                    "execution-evidence:sha256:9bcc7cece9634018108cf922e0afc48a0af7dd4da700598dcbd9dc4ae7ea72bb",
+                    "execution-evidence:sha256:58658d78c6f68bc99c97fb835305ab339ae633f2299651411dc51976f50739f0",
+                    "execution-evidence:sha256:92d271e53efc60b70104f61d187d5c866b0cbc17fdebc8d6cfc33e48d2e650a5",
+                    "execution-evidence:sha256:886dff6fd6948adedef8e7f61cc7116e34a0b9acd067023ecd087cd2947957be",
+                    "execution-evidence:sha256:ef117cdc1a150399f8bd71549632371b34e21bb91874f51ba9acaadd82190793",
+                    "execution-evidence:sha256:50d48a8c093835cf2506d612ae837afadea77e4f0fafe1af32feb33c326f607d"
+                ],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:5632917cfb886198fe93031261654b8b184a942104e44f36d902731690bc0f9d",
+                    "execution-evidence:sha256:eada776bec308048ea52fabb3d886653e095d87bd81f33f3a2d7864e73e866f9",
+                    "execution-evidence:sha256:c366e01f755896da36dc5eb296aa1a3a7680e2c090ddc958976fe26bab67ab11",
+                    "execution-evidence:sha256:ed41714dfaff9259579dde802af02d35baea1bb24785d773ba3ba632e0a531bd",
+                    "execution-evidence:sha256:2948d5b99f6b17ee898c4a7cca76e1f8c417aa20d6f102ee3b11f3b4e25bc8c4",
+                    "execution-evidence:sha256:9bcc7cece9634018108cf922e0afc48a0af7dd4da700598dcbd9dc4ae7ea72bb",
+                    "execution-evidence:sha256:58658d78c6f68bc99c97fb835305ab339ae633f2299651411dc51976f50739f0",
+                    "execution-evidence:sha256:92d271e53efc60b70104f61d187d5c866b0cbc17fdebc8d6cfc33e48d2e650a5",
+                    "execution-evidence:sha256:886dff6fd6948adedef8e7f61cc7116e34a0b9acd067023ecd087cd2947957be",
+                    "execution-evidence:sha256:ef117cdc1a150399f8bd71549632371b34e21bb91874f51ba9acaadd82190793",
+                    "execution-evidence:sha256:50d48a8c093835cf2506d612ae837afadea77e4f0fafe1af32feb33c326f607d"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "context_id": "vpr15-blindspot-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "observations": [
+                    "Not every new test line fails on the old code, although criterion 1 says so. The case '?? as an operator' passes on the old code, because ExtendedBinaryOpRule already skipped ??. The switch and match cases also pass there, but they are useful guards for the arm rule. Fixture line 25 (`$text ??= 1`) and line 42 (`if ($object ??= $this->create())`) had no finding before. This is not blocking: objects, strings, arrays, booleans and integers are each covered by another line that does fail on the old code.",
+                    "The CHANGELOG line 'an arm of switch or match is still compared with the subject, e.g. `case $a ?? 'x':`' is true for a boolean subject. For an object subject, an arm with ?? (not ??=) has no finding, before and after. The contract puts this gap out of scope, and the word 'still' is not wrong. When the later card closes the gap, this sentence becomes true for both.",
+                    "The redundant check in processObjectComparison() can confuse a later reader. It tests `$cond instanceof BinaryOp\\Coalesce` and then calls isCoalesceOfTheOperands(), which tests BinaryOp\\Coalesce again. The first check is what keeps the old gap for ?? arms. A short comment that this is on purpose would help the later card.",
+                    "Existed before this change: Six of the 220 findings that disappear in the public packages are on three Symfony lines with a real precedence bug: `(\"\\0\" === $key[0] ?? '')`. The old text was wrong, the contract demands the removal, and the CHANGELOG now explains it. The CHANGELOG statement that PHPStan reports such a left side from level 4 is correct."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:a345ad40",
+                "summary": "The contract is fulfilled. I found no blocking problem.\n\n- Matrix: I generated every place where ?? and ??= can stand, times operand types, with classesNotInIfConditions, Yoda and assignment checks on. That is 66044 cases, plus 61712 cases with constant values. After the change only findings disappear that compare the two sides of the coalesce with each other. No finding is new.\n- Attempt 1 repair: the lost comparison of a ??= arm with an object subject is back, for switch and match, on PHPStan 2.4.1 and 2.1.56. The new tests fail again when I undo the repair.\n- Public packages on 2.4.1: 220 findings disappear (cakephp 56, laravel 15, symfony 81, other vendors 68) and none is new.\n- PHPUnit and the self-analysis are green on both PHPStan versions.\n\nThe four observations are small and do not need a change before the merge.",
+                "task_id": "VPR-15",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-23T22:22:43+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-23T22:22:43+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "schema_version": "1.0",
+                "task_id": "VPR-15",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:16cdd118bed692571695932502fc304c1bbab34eb2efd9b9916a84e1ff95bf83",
+                    "execution-evidence:sha256:358a1044b55e48243775952398b2f27a04540b204054871fefe8f44b4dfbe82c"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:77fa09a22d20c22f1982660f8414a7fd5a37990f",
+                "consistency_references": [
+                    "execution-evidence:sha256:08dd66e3b4a309d973af8742b5808cacd63814829ccfae6f84cd781bbf0d820f"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+                "outcome": "pass",
+                "run_id": "run:VPR-15:6131d61837502d66",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:fceb7f9d42a8f5bd3a9f87847e34b22d8174458e368203093fe5c2f31234877c",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task VPR-15: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/phpstan-rules/.agent-loop/tasks\n[OK] board: task VPR-15 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:VPR-15:6131d61837502d66 binds active Session 2026-12-23-vpr-15-r1-9c5f7590 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phpstan-rules/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: VPR-15 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] php vendor/bin/phpunit -c phpunit.xml (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:12b7c562eae2ccb744f2e82d8d21c41c94c15f47e39f1d61f76cb4f7de7cbfdc)\n\n[REUSED] php vendor/bin/phpstan analyse (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:54b92a1a42f9b33bb22c1ebb143e69bf053d4801e50555f7d0dd46102635b252)",
+                "task_id": "VPR-15",
+                "validation_references": [
+                    "execution-evidence:sha256:16cdd118bed692571695932502fc304c1bbab34eb2efd9b9916a84e1ff95bf83",
+                    "execution-evidence:sha256:358a1044b55e48243775952398b2f27a04540b204054871fefe8f44b4dfbe82c"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:VPR-15:6131d61837502d66",
+    "schema_version": "1.0",
+    "task_id": "VPR-15"
+}
