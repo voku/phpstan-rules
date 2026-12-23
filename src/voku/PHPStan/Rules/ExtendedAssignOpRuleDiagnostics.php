@@ -86,6 +86,10 @@ final class ExtendedAssignOpRuleDiagnostics
         array &$errors,
         bool &$errorsFound
     ): void {
+        if ($node instanceof Node\Expr\AssignOp\Coalesce) {
+            return;
+        }
+
         if (
             $type_1->isString()->yes()
             &&

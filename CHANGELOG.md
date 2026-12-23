@@ -2,6 +2,9 @@
 
 ### Unreleased
 - do not report an array that `match` or `switch` compares with an arm as if it was used as a truth value, e.g. `match ($items) { [] => ... }`; `switch` keeps the hint for an arm of type `bool` or `null`, because `$items == true` checks the truth value
+- do not report `??` and `??=` as comparisons any more, e.g. "Coalesce: Do not compare objects directly" for `$this->logger ??= new Logger()` or "Do not compare boolean and string." for `$options['debug'] ?? 'default'`; `@phpstan-ignore` comments and baseline entries for these messages have to be removed
+  - an arm of `switch` or `match` is still compared with the subject, e.g. `case $a ?? 'x':`
+  - the message was wrong for `"\0" === $key[0] ?? ''`, too, but this code means `("\0" === $key[0]) ?? ''`; PHPStan reports such a left side from level 4
 
 ### 3.9.0 (2026-12-23)
 - do not offer the array-truthiness, scalar cast and inline `@var` autofixes inside a trait or when only PHPDoc proves the type, because `--fix` could turn working code into a `TypeError`; the findings themselves are still reported

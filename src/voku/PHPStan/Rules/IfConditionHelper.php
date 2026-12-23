@@ -404,7 +404,7 @@ final class IfConditionHelper
         Node                $origNode
     ): void
     {
-        if (!$type_1 || self::isWordOperator($cond)) {
+        if (!$type_1 || self::isWordOperator($cond) || self::isCoalesceOfTheOperands($cond, $origNode)) {
             return;
         }
 
@@ -460,6 +460,8 @@ final class IfConditionHelper
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\NotIdentical
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
+            ||
+            self::isCoalesceOfTheOperands($cond, $origNode)
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\BooleanAnd
             ||
@@ -1518,6 +1520,17 @@ final class IfConditionHelper
                 }
             )
             ->build();
+    }
+
+    /**
+     * `$a ?? $b` and `$a ??= $b` choose a value, they do not compare the two. In `switch` and `match` they are only the
+     * arm, which is compared with the subject.
+     */
+    private static function isCoalesceOfTheOperands(Node $cond, Node $origNode): bool
+    {
+        return ($cond instanceof BinaryOp\Coalesce || $cond instanceof Node\Expr\AssignOp\Coalesce)
+            && !$origNode instanceof Node\Stmt\Switch_
+            && !$origNode instanceof Node\Expr\Match_;
     }
 
     /**
