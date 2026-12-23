@@ -6,8 +6,10 @@ namespace voku\PHPStan\Rules\Test;
 
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
+use PHPStan\Type\FileTypeMapper;
 use voku\PHPStan\Rules\DisallowedCallMethodOnNullRule;
 use voku\PHPStan\Rules\ElseIfConditionBasicRule;
+use voku\PHPStan\Rules\EmptyWithBooleanExpressionRule;
 use voku\PHPStan\Rules\ExtendedAssignOpRule;
 use voku\PHPStan\Rules\ExtendedBinaryOpRule;
 use voku\PHPStan\Rules\IfConditionBasicRule;
@@ -19,6 +21,11 @@ use voku\PHPStan\Rules\IfConditionRule;
 use voku\PHPStan\Rules\IfConditionSwitchCaseRule;
 use voku\PHPStan\Rules\IfConditionTernaryOperatorRule;
 use voku\PHPStan\Rules\Test\fixtures\WrongCastBaseClass;
+use voku\PHPStan\Rules\InArrayLooseComparisonRule;
+use voku\PHPStan\Rules\InlineVarWrongDelimiterRule;
+use voku\PHPStan\Rules\NoLossyFloatToIntRule;
+use voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule;
+use voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule;
 use voku\PHPStan\Rules\WrongCastRule;
 
 /**
@@ -53,6 +60,7 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
         $ruleNames = [
             'DisallowedCallMethodOnNullRule',
             'ElseIfConditionBasicRule',
+            'EmptyWithBooleanExpressionRule',
             'ExtendedAssignOpRule',
             'ExtendedBinaryOpRule',
             'IfConditionBasicRule',
@@ -63,6 +71,11 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
             'IfConditionRule',
             'IfConditionSwitchCaseRule',
             'IfConditionTernaryOperatorRule',
+            'InArrayLooseComparisonRule',
+            'InlineVarWrongDelimiterRule',
+            'NoLossyFloatToIntRule',
+            'NoRedundantInlineVarOnTypedPropertyRule',
+            'NoRedundantScalarCastOnTypedPropertyRule',
             'WrongCastRule',
         ];
 
@@ -108,6 +121,23 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
     }
 
     /**
+     * @dataProvider provideRuleNames
+     *
+     * @requires PHP 8.1
+     */
+    public function testValidPhp85CodeProducesNoErrors(string $ruleName): void
+    {
+        $this->ruleUnderTest = $this->createStrictlyConfiguredRule($ruleName);
+
+        $this->analyse(
+            [
+                __DIR__ . '/fixtures/ValidCodeFixtures85.php',
+            ],
+            []
+        );
+    }
+
+    /**
      * Every knob this package exposes is turned on, so the fixture also proves that the optional
      * checks do not fire on code that follows the recommendation.
      */
@@ -130,11 +160,11 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
             case 'IfConditionBooleanNotRule':
                 return new IfConditionBooleanNotRule($classesNotInIfConditions, $reflectionProvider, true, true);
             case 'IfConditionTernaryOperatorRule':
-                return new IfConditionTernaryOperatorRule($classesNotInIfConditions, $reflectionProvider, true);
+                return new IfConditionTernaryOperatorRule($classesNotInIfConditions, $reflectionProvider, true, true);
             case 'IfConditionMatchRule':
-                return new IfConditionMatchRule($classesNotInIfConditions, true, $reflectionProvider);
+                return new IfConditionMatchRule($classesNotInIfConditions, true, $reflectionProvider, true);
             case 'IfConditionSwitchCaseRule':
-                return new IfConditionSwitchCaseRule($classesNotInIfConditions, true, $reflectionProvider);
+                return new IfConditionSwitchCaseRule($classesNotInIfConditions, true, $reflectionProvider, true);
             case 'ExtendedBinaryOpRule':
                 return new ExtendedBinaryOpRule();
             case 'ExtendedAssignOpRule':
@@ -143,6 +173,18 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
                 return new WrongCastRule([WrongCastBaseClass::class]);
             case 'DisallowedCallMethodOnNullRule':
                 return new DisallowedCallMethodOnNullRule($reflectionProvider);
+            case 'EmptyWithBooleanExpressionRule':
+                return new EmptyWithBooleanExpressionRule();
+            case 'InArrayLooseComparisonRule':
+                return new InArrayLooseComparisonRule();
+            case 'InlineVarWrongDelimiterRule':
+                return new InlineVarWrongDelimiterRule();
+            case 'NoLossyFloatToIntRule':
+                return new NoLossyFloatToIntRule($reflectionProvider);
+            case 'NoRedundantInlineVarOnTypedPropertyRule':
+                return new NoRedundantInlineVarOnTypedPropertyRule(self::getContainer()->getByType(FileTypeMapper::class));
+            case 'NoRedundantScalarCastOnTypedPropertyRule':
+                return new NoRedundantScalarCastOnTypedPropertyRule();
         }
 
         throw new \LogicException('Unknown rule: ' . $ruleName);

@@ -10,19 +10,29 @@ defaults:
   run:
     shell: bash
 
+env:
+  # pinned on PHP 8.4, the other jobs take the newest version Composer resolves
+  PHPSTAN_VERSION: '2.4.1'
+  # lower bound of composer.json, pinned on PHP 7.4
+  PHPSTAN_FLOOR_VERSION: '2.1.56'
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    # setup-php still installs PHP 8.6 as a nightly build, do not let that block a merge
+    continue-on-error: ${{ matrix.php == '8.6' }}
     strategy:
       fail-fast: false
       matrix:
         php: [
-          7.4,
-          8.0,
-          8.1,
-          8.2,
-          8.3,
-          8.4
+          '7.4',
+          '8.0',
+          '8.1',
+          '8.2',
+          '8.3',
+          '8.4',
+          '8.5',
+          '8.6'
         ]
         composer: [basic]
     timeout-minutes: 10
@@ -34,7 +44,7 @@ jobs:
         uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ matrix.php }}
-          coverage: xdebug
+          coverage: ${{ matrix.php == '8.6' && 'none' || 'xdebug' }}
           extensions: zip
           tools: composer
 
@@ -52,11 +62,11 @@ jobs:
       - name: Install dependencies
         run: |
           if [[ "${{ matrix.php }}" == "7.4" ]]; then
-            composer require phpstan/phpstan:2.1.56 --no-update
+            composer require "phpstan/phpstan:${PHPSTAN_FLOOR_VERSION}" --no-update
           fi;
 
           if [[ "${{ matrix.php }}" == "8.4" ]]; then
-            composer require phpstan/phpstan:2.3.7 --no-update
+            composer require "phpstan/phpstan:${PHPSTAN_VERSION}" --no-update
           fi;
 
           if [[ "${{ matrix.composer }}" == "basic" ]]; then
@@ -72,13 +82,21 @@ jobs:
               # PHP 7.4's current Xdebug coverage build intermittently segfaults (exit 139).
               # Keep the full compatibility test suite, without native coverage instrumentation.
               XDEBUG_MODE=off php vendor/bin/phpunit -c phpunit.xml --debug
+            elif [[ "${{ matrix.php }}" == "8.6" ]]; then
+              php vendor/bin/phpunit -c phpunit.xml --no-coverage
             else
               php vendor/bin/phpunit -c phpunit.xml --coverage-clover=build/logs/clover.xml
             fi
 
       - name: Verify the tested PHPStan version
-        if: ${{ matrix.php == '8.4' }}
-        run: php vendor/bin/phpstan --version | grep -F '2.3.7'
+        if: ${{ matrix.php == '7.4' || matrix.php == '8.4' }}
+        run: |
+          expected="${PHPSTAN_VERSION}"
+          if [[ "${{ matrix.php }}" == "7.4" ]]; then
+            expected="${PHPSTAN_FLOOR_VERSION}"
+          fi;
+
+          php vendor/bin/phpstan --version | grep -F "${expected}"
 
       - name: Check source files remain unchanged by tests
         run: git diff --exit-code -- src/ tests/
@@ -89,7 +107,7 @@ jobs:
           php vendor/bin/phpstan analyse
 
       - name: Upload coverage results to Coveralls
-        if: ${{ matrix.php != '7.4' }}
+        if: ${{ matrix.php != '7.4' && matrix.php != '8.6' }}
         env:
             COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -97,7 +115,7 @@ jobs:
             php-coveralls --coverage_clover=build/logs/clover.xml -v
 
       - name: Upload coverage results to Codecov
-        if: ${{ matrix.php != '7.4' }}
+        if: ${{ matrix.php != '7.4' && matrix.php != '8.6' }}
         uses: codecov/codecov-action@v7
         with:
             files: build/logs/clover.xml

@@ -68,11 +68,7 @@ class WrongCastRule implements Rule
                 &&
                 $tmpClass
                 &&
-                (
-                    $tmpClass->getName() === $classForCheckStringToIntCast
-                    ||
-                    $tmpClass->isSubclassOf($classForCheckStringToIntCast)
-                )
+                $tmpClass->is($classForCheckStringToIntCast)
             ) {
                 return [
                     RuleErrorBuilder::message(

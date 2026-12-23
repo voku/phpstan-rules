@@ -57,6 +57,11 @@ final class IfConditionRuleDiagnostics
      */
     public function processNode(BinaryOp $node, Scope $scope): array
     {
+        if ($node instanceof BinaryOp\Pipe) {
+            // `$value |> $callable` is a call, not a comparison of both operands
+            return [];
+        }
+
         $leftType = $scope->getType($node->left);
         $rightType = $scope->getType($node->right);
 

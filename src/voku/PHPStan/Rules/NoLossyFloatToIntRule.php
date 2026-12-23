@@ -20,6 +20,8 @@ use PHPStan\Type\TypeUtils;
  * Reports `(int) $value` / `intval($value)` when `$value` is a float: the fractional digits are
  * silently truncated (`(int) 2.9 === 2`).
  *
+ * A constant whole number that fits into an int (`(int) 1e6`) loses nothing and stays silent.
+ *
  * Deliberately narrow: only a type that is float on every non-null branch is reported, so unions such
  * as `int|float` or `float|string` stay silent. `round()`, `floor()` and `ceil()` around the value
  * already express intentional rounding and are not reported. Opt-in.
@@ -58,7 +60,12 @@ final class NoLossyFloatToIntRule implements Rule
             return [];
         }
 
-        if ($value === null || self::isExplicitRounding($value) || !self::isDefinitelyFloat($scope->getType($value))) {
+        if ($value === null || self::isExplicitRounding($value)) {
+            return [];
+        }
+
+        $type = $scope->getType($value);
+        if (!self::isDefinitelyFloat($type) || self::isLosslessConstant($type)) {
             return [];
         }
 
@@ -94,6 +101,11 @@ final class NoLossyFloatToIntRule implements Rule
 
     private static function isExplicitRounding(Expr $value): bool
     {
+        if ($value instanceof Expr\BinaryOp\Pipe) {
+            // `$price |> round(...)`
+            $value = $value->right;
+        }
+
         return $value instanceof FuncCall
             && $value->name instanceof Node\Name
             && \in_array(\strtolower($value->name->getLast()), ['round', 'floor', 'ceil'], true);
@@ -112,5 +124,23 @@ final class NoLossyFloatToIntRule implements Rule
         }
 
         return $parts !== [];
+    }
+
+    private static function isLosslessConstant(Type $type): bool
+    {
+        $values = TypeCombinator::removeNull($type)->getConstantScalarValues();
+        foreach ($values as $value) {
+            // (float) PHP_INT_MAX is rounded up and no longer fits, -(float) PHP_INT_MIN is exact
+            if (
+                !\is_float($value)
+                || \floor($value) !== $value
+                || $value < (float) \PHP_INT_MIN
+                || $value >= -(float) \PHP_INT_MIN
+            ) {
+                return false;
+            }
+        }
+
+        return $values !== [];
     }
 }

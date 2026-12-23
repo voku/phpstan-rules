@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:6380a9dbddaaf41df2c29e4b5525be5bab8a3473",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:24+00:00",
+    "reference": "execution-evidence:sha256:3e838448aa95d61ecc0c412e5422659797e655bc7f94e196fc69a94acfdfb823",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:67317127a955530e65f4bbfd1790783c5c95bea83de18f6c693e6960d0801d8b",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/NoRedundantScalarCastOnTypedPropertyRule.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

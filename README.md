@@ -30,26 +30,48 @@ includes:
 	- vendor/voku/phpstan-rules/rules.neon
 ```
 
-## PHPStan 2.3.5 automatic fixes
+## Automatic fixes (PHPStan >= 2.3.5)
 
-On PHPStan 2.3.5+, selected array-condition diagnostics from
-`IfConditionBasicRule` and `ElseIfConditionBasicRule` are auto-fixable with
-`phpstan analyse --fix`:
+On PHPStan 2.3.5+ these findings can be fixed with `phpstan analyse --fix`:
 
-- `if ($values)` becomes `if (\count($values) > 0)`.
-- `elseif (!$values)` becomes `elseif (\count($values) === 0)`.
+| Rule | Fix |
+|---|---|
+| `IfConditionBasicRule`, `ElseIfConditionBasicRule` | `if ($values)` becomes `if (\count($values) > 0)`, `elseif (!$values)` becomes `elseif (\count($values) === 0)` |
+| `NoRedundantScalarCastOnTypedPropertyRule` (opt-in) | `(int) $row->id` becomes `$row->id` |
+| `NoRedundantInlineVarOnTypedPropertyRule` (opt-in) | removes the redundant inline `@var` |
+| `InlineVarWrongDelimiterRule` (opt-in) | `/* @var T $x */` becomes `/** @var T $x */` |
 
-A fix is offered **only** when PHPStan can prove the whole expression type is
-an array and the condition is a definitely defined, plain named variable or its
-negation. Conditions with comments on the expression remain unchanged. The current
-diagnostics for unions, unknown types and known non-empty arrays remain
-read-only. Conversion of loose comparisons to strict comparisons is
-deliberately **not** automatically performed because it can change semantics.
+The first three are offered **only** under these conditions:
 
-The package keeps `rules.neon` registration and supports PHPStan 2.1.56;
-older versions continue reporting the same errors without auto-fix metadata.
-Run `--fix` in a dedicated working branch and review the diff, then rerun
-PHPStan and the regression test suite. **Do not** enable `--fix` in a
+- A **native** type has to prove the array or the scalar. A parameter that is an array only according to its PHPDoc
+  can still be `null` at runtime, and `count(null)` throws a `TypeError`. For the inline `@var` it is enough that the
+  property (`mixed` counts) and the object it is read from have a native type, because removing a comment never
+  changes runtime behaviour.
+- The code must not be written directly in a trait. PHPStan checks a trait once per using class, but a fix changes
+  it for all of them, and another using class may need the original code.
+- A condition has to be a definitely defined, plain named variable or its negation (but not `$_SESSION` or
+  `$http_response_header`, which are undefined without an active session or a successful connection). Conditions and
+  casts with comments on the expression remain unchanged.
+- A property behind a removed cast has to be accessible, otherwise `__get()` may answer with another type. It must not
+  be read from a variable that may be undefined, nor from a property of a value that may be something else than an
+  object, e.g. `null` or `false`.
+
+What PHPStan itself takes for a native type is trusted. It can be wrong if you use `@phpstan-assert` on a function
+that does not really check, if you use `assert()` while assertions are disabled at runtime, if a variable is changed
+by `include`, `extract()` or through a reference, if you read a property or array offset that does not exist, or if
+a variable (also in the `use` of a closure) is a copy of `$_SESSION` or of another variable that may be undefined.
+The same applies to a variable that holds a property of something that may not be an object: after
+`$tags = $user->tags;` with `?User $user`, `$tags` may be `null`. PHPStan reports that read for `User|false` only from
+level 7 and for `?User` only from level 8.
+
+In all other cases the finding is still reported, just without a fix. That includes unions and known non-empty
+arrays. `InlineVarWrongDelimiterRule` does not fix types that contain spaces, e.g.
+`/* @var array<string, int> $x */`. Conversion of loose comparisons to strict comparisons is deliberately **not**
+automatically performed because it can change semantics.
+
+The package supports PHPStan 2.1.56; older versions than 2.3.5 report the same errors without a fix. Run `--fix`
+in a dedicated working branch and review the diff, then rerun PHPStan and the regression test suite. `--fix` skips
+findings that are in your baseline or ignored; add `--fix-ignored` to fix those too. **Do not** enable `--fix` in a
 read-only reporting or approval workflow.
 
 ## Rules
@@ -121,13 +143,37 @@ parameters:
         reportDuplicateNativeComparisons: false
 ```
 
-Duplicate suppression follows PHPStan's own `treatPhpDocTypesAsCertain` and `reportAlwaysTrueInLastCondition` parameters. If PHPStan would not publish the native finding under the active configuration, this extension keeps its diagnostic instead of guessing. Trait contexts also fail open until the contextual trait follow-up in issue #74 is resolved.
+Duplicate suppression follows PHPStan's own `treatPhpDocTypesAsCertain` and `reportAlwaysTrueInLastCondition` parameters. If PHPStan would not publish the native finding under the active configuration, this extension keeps its diagnostic instead of guessing.
+
+There is one exception: a last `elseif` without an `else`, or a last `match (true)` arm, that is always true makes an exhaustive check readable, so PHPStan does not report it by default. An `else` that only throws does not count, and a comparison in an `if` that is followed only by a `throw` at the end of a function, method or block (but not of a closure) is treated the same way. A variable alone in such an `if` is still reported.
+
+This extension then hides its own messages that state this result, even if they contain advice as well:
+
+- "Insane comparison between ...", "Possible insane comparison between null and ..." and "Non-empty ... is never empty."
+- "Condition between ... are falsy, please do not mix types." and every message with "is always true"
+- only for `!==`: "Possible insane comparison between ..." and "Do not compare boolean and ..."
+
+All other messages stay, e.g. "Use a function e.g. `count($foo) > 0` instead of `$foo`.", and conditions that are always false are not affected. Set PHPStan's `reportAlwaysTrueInLastCondition: true` to see everything.
+
+PHPStan checks a trait once per using class. Findings on binary and assignment operators in a trait are only reported when all using classes agree. The ternary, `match`, `switch`, boolean and basic `if` / `elseif` rules still report once per using class. With `reportDuplicateNativeComparisons: false` the ternary, `match`, `switch` and boolean rules can hide a finding in a trait that PHPStan does not report either, because the using classes disagree.
 
 ### ExtendedBinaryOpRule
 
 This rule will check "+", "*", "/", "-", ... (operators) and "." (concatenation) for compatible types. 
 
 It's included in the default `rules.neon` so that you don't need to add it manually.
+
+### WrongCastRule
+
+This rule reports a cast from string to int inside the configured classes (and their subclasses). It's included in the default `rules.neon`, but does nothing until you configure a class:
+
+```neon
+parameters:
+    voku:
+        classesForCheckStringToIntCast: [
+            App\Database\AbstractRepository
+        ]
+```
 
 ### DisallowedCallMethodOnNull
 
@@ -143,7 +189,7 @@ rules:
 
 This opt-in rule detects the PHP 7 -> PHP 8 loose-comparison hazard in `in_array()` and `array_search()` when a definite int/float is compared with a definite non-numeric string through a typed, non-constant haystack.
 
-It is deliberately **not** part of `rules.neon`: strict mode, numeric strings, mixed/union types, unknown strict flags and constant haystacks remain outside its reporting surface.
+It is deliberately **not** part of `rules.neon`: strict mode, numeric strings, mixed/union types, unknown strict flags and constant haystacks remain outside its reporting surface. Inside a namespace, a call has to be fully qualified (`\in_array()`) or imported (`use function in_array;`), because any other call may resolve to a function of that namespace.
 
 ```neon
 rules:
@@ -160,7 +206,7 @@ These rules are **not** part of `rules.neon`; enable the ones you want. Each has
 | `NoRedundantInlineVarOnTypedPropertyRule` | an inline `@var` that only restates the type of the property it reads; autofix on PHPStan >= 2.3.5 | `voku.redundantInlineVarOnTypedProperty` |
 | `EmptyWithBooleanExpressionRule` | `empty($a && $b)` / `empty($a \|\| $b)`, almost always a typo | `voku.emptyWithBooleanExpression` |
 | `NoRedundantScalarCastOnTypedPropertyRule` | a scalar cast of a property whose native type already is that scalar (`(int) $row->id` with `public int $id`); autofix on PHPStan >= 2.3.5 | `voku.redundantScalarCastOnTypedProperty` |
-| `NoLossyFloatToIntRule` | `(int) $float` / `intval($float)`, which truncates the fractional digits; `round()`, `floor()` and `ceil()` are allowed | `voku.lossyFloatToInt` |
+| `NoLossyFloatToIntRule` | `(int) $float` / `intval($float)`, which truncates the fractional digits; `round()`, `floor()`, `ceil()` and constant whole numbers that fit into an int (`(int) 1e6`) are allowed | `voku.lossyFloatToInt` |
 
 ```neon
 rules:
@@ -170,6 +216,8 @@ rules:
     - voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule
     - voku\PHPStan\Rules\NoLossyFloatToIntRule
 ```
+
+`NoRedundantScalarCastOnTypedPropertyRule` overlaps with `cast.useless` from [`phpstan/phpstan-strict-rules`](https://github.com/phpstan/phpstan-strict-rules), which checks every expression but only fixes int and bool casts. With strict-rules installed, you will usually want only one of both.
 
 ### Support
 

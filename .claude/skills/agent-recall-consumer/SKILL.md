@@ -1,6 +1,6 @@
 ---
 name: agent-recall-consumer
-description: Use voku/agent-recall-compiler to compile task-scoped Recall briefings, embed Recall through its typed PHP API, apply explicit operating-prompt recipes, review implementations, and record evidence-backed outcomes.
+description: Use voku/agent-recall-compiler for task-scoped Recall, discovery-first investigations of unclear or stale repository work, explicit prompt recipes, PHP embedding, implementation review, and evidence-backed outcomes.
 ---
 
 # Agent Recall Consumer
@@ -11,17 +11,13 @@ Use this skill when a coding agent needs task-scoped Recall guidance from the cu
 
 This directory is the canonical home for instructions and reusable recipe assets that directly exercise `agent-recall-compiler`. Recall owns its commands, public compile contract, output contract, review primitives, L2 construction semantics, and bundled operating-prompt catalog.
 
-The bundled manifest is:
+The standalone CLI resolves the shipped consumer catalog through Recall owner truth:
 
 ```text
-skills/agent-recall-consumer/operating-prompts.json
+--operating-prompt-source bundled
 ```
 
-From an installed Composer dependency:
-
-```text
-tools/agent-loop/vendor/voku/agent-recall-compiler/skills/agent-recall-consumer/operating-prompts.json
-```
+PHP hosts that need the manifest path use `BundledOperatingPromptManifest::consumer()` instead of reconstructing package layout.
 
 Callers still select every recipe and provide every required argument explicitly. Bundling the catalog does not create hidden defaults.
 
@@ -36,11 +32,14 @@ recall output: <cwd>/.agent-loop/recall/<task-id>
 
 Do not copy historical project-specific roots or ad-hoc output directories into new automation. Override `--root` or `--output-dir` only when the consuming project intentionally uses a different location.
 
-When `agent-loop` is installed, prefer its wrapper for project-owned path resolution:
+When `agent-loop` is installed, prefer its wrapper for project-owned path resolution. Before running any compile example below, set `TARGET_FILE` to an existing source file in the consuming repository; never substitute an invented path or compile against a missing file. Every example requires this precondition:
 
 ```bash
+: "${TARGET_FILE:?Set TARGET_FILE to an existing repository source file}"
+TARGET_FILE="${TARGET_FILE#./}"
+test -f "$TARGET_FILE" || { printf '%s\n' "Missing source file: $TARGET_FILE" >&2; exit 1; }
 tools/agent-loop/vendor/bin/agent-loop init paths --format=json
-tools/agent-loop/vendor/bin/agent-loop recall compile --task PROJECT-123 --description "Implement region-aware navigation" --file src/Navigation/Menu.php
+tools/agent-loop/vendor/bin/agent-loop recall compile --task PROJECT-123 --description "Implement region-aware navigation" --file "$TARGET_FILE"
 ```
 
 `agent-loop recall compile` resolves the configured Learning and Recall roots through the project layout. The standalone compiler uses the defaults above.
@@ -64,7 +63,7 @@ The task brief may be the governed `governed_recall_input` envelope; Recall rema
 
 Embedded compilation writes the same canonical artifacts as the CLI but emits no CLI success report to `STDOUT`, so an outer JSON or structured host protocol stays valid. `CompileResult` exposes the compilation ID, bundle digest, and common artifact paths without requiring the caller to know CLI spelling or internal provider construction.
 
-See `EMBEDDING.md` and `docs/embedding.md` for the compact and full embedding boundaries.
+See [the bundled embedding guide](EMBEDDING.md) and [the package embedding documentation](https://github.com/voku/agent-recall-compiler/blob/main/docs/embedding.md) for the compact and full embedding boundaries.
 
 ## Compile
 
@@ -74,7 +73,7 @@ Minimal standalone compile:
 tools/agent-loop/vendor/bin/agent-recall-compiler compile \
   --task PROJECT-123 \
   --description "Implement region-aware navigation" \
-  --file src/Navigation/Menu.php
+  --file "$TARGET_FILE"
 ```
 
 For behavioral work, provide concrete files and behavior anchors through the supported task-brief/Contract input instead of dumping the repository. Missing or conflicting governed guidance is a real blocker, not an invitation to invent a fallback.
@@ -85,12 +84,18 @@ Use a bundled L2 recipe without copying its semantics elsewhere:
 tools/agent-loop/vendor/bin/agent-recall-compiler compile \
   --task PROJECT-123 \
   --description "Review the current implementation as a first draft" \
-  --file src/Navigation/Menu.php \
-  --operating-prompt-manifest tools/agent-loop/vendor/voku/agent-recall-compiler/skills/agent-recall-consumer/operating-prompts.json \
+  --file "$TARGET_FILE" \
+  --operating-prompt-source bundled \
   --operating-prompt '{"id":"adversarial-review","arguments":{"minimum_failure_modes":3}}'
 ```
 
 Recipe selection and arguments are task policy. A selected recipe may be L1 or L2; follow the generated `system.md` contract and do not treat prompt construction as implementation.
+
+## Discovery-first Investigation
+
+When investigating an unclear/stale task, a suspicious PR, or a request to "deep dive" / "follow the white rabbit", use the bundled `discovery-first` L2 recipe to construct a repository-grounded investigation contract. This skill's activation is **not** automatic recipe selection, permission to edit, or proof of completed discovery. The caller or approved task Contract must explicitly select the recipe; L2 prompt construction does not implement or validate the underlying task.
+
+Read [DISCOVERY.md](DISCOVERY.md) for a runnable CLI invocation, evidential stop conditions, and the distinction between missing indexed context and missing source facts.
 
 ## Review
 
@@ -115,6 +120,26 @@ tools/agent-loop/vendor/bin/agent-recall-compiler prompt future-work --scope tas
 
 It does not mutate workflow state or imply that follow-up work must be created.
 
+## Open-Ended Exploration
+
+When the user asks what else is worth exploring in a conversation, investigation, or technical discussion, use the context-light inquiry prompt rather than a task continuation or backlog generator:
+
+```bash
+tools/agent-loop/vendor/bin/agent-recall-compiler prompt explore
+```
+
+This asks for one grounded question, its evidence, and a cheap **non-mutating** probe, or `NOTHING_TO_EXPLORE`. It needs neither a completed task nor repository context. Exploration must not silently become implementation, planning, authorization, or follow-up task creation. Use `next-step` for task outcome/continuation and `future-work` for optional investment after verified completion. The caller explicitly chooses whether to invoke the prompt; no automatic routing is implied.
+
+## Next-Step Reflection
+
+When a task reaches observed completion, stalls, or produces no substantiated solution, optionally ask the agent for its own highest-value next step:
+
+```bash
+tools/agent-loop/vendor/bin/agent-recall-compiler prompt next-step
+```
+
+The prompt first checks the *actual* outcome and then distinguishes a still-authorized continuation from an alternate hypothesis, a blocked dependency, a candidate follow-up, or no useful next step. This is not an automatic workflow transition or permission to start new work. The consuming harness or `agent-loop` owns when to invoke it and whether any proposed action is approved. Use `future-work` for optional deepening after verified completion.
+
 ## Handoff TODO Cards
 
 Use the bundled `todo-card-handoff` L2 recipe when validated follow-up work must be persisted for another coding agent that will not have the current chat, Session-private context, hidden reasoning, or prior-agent memory:
@@ -123,8 +148,8 @@ Use the bundled `todo-card-handoff` L2 recipe when validated follow-up work must
 tools/agent-loop/vendor/bin/agent-recall-compiler compile \
   --task PROJECT-123 \
   --description "Prepare self-contained follow-up TODO cards for the next coding agent" \
-  --file src/Navigation/Menu.php \
-  --operating-prompt-manifest tools/agent-loop/vendor/voku/agent-recall-compiler/skills/agent-recall-consumer/operating-prompts.json \
+  --file "$TARGET_FILE" \
+  --operating-prompt-source bundled \
   --operating-prompt '{"id":"todo-card-handoff","arguments":{}}'
 ```
 
@@ -140,8 +165,8 @@ Use the bundled `execution-dispatch` L2 recipe only after a durable task/work pa
 tools/agent-loop/vendor/bin/agent-recall-compiler compile \
   --task PROJECT-123 \
   --description "Dispatch the current authorized slice from the durable work package" \
-  --file src/Navigation/Menu.php \
-  --operating-prompt-manifest tools/agent-loop/vendor/voku/agent-recall-compiler/skills/agent-recall-consumer/operating-prompts.json \
+  --file "$TARGET_FILE" \
+  --operating-prompt-source bundled \
   --operating-prompt '{"id":"execution-dispatch","arguments":{}}'
 ```
 
@@ -187,9 +212,9 @@ tools/agent-loop/vendor/bin/agent-loop recall log-outcome \
 
 Treat `selected` as exposure only. Set `applied=true` only when guidance affected the work, and classify outcomes from evidence as `helpful`, `irrelevant`, `harmful`, `not_used`, or `unknown`.
 
-An untouched compiler draft is not feedback: its pre-filled `outcome: unknown`, `applied: false`, `comment: null` rows are placeholders for the later session to complete. An explicit `unknown` outcome requires a non-empty comment explaining why the selected guidance cannot be judged.
+A `helpful` row also needs `attribution`: `seen_before_decision` (did you read this guidance before the decision it helped?) and `also_prescribed_by` (which of `task_prompt`, `contract`, `skill`, `template`, `constraint`, `repository_docs` already prescribed that decision; `[]` if nothing else did). Answer from what actually happened in the session, not from what would look best: guidance first opened while filling this draft is `seen_before_decision: false`.
 
-When the caller has no evidence to judge selected guidance, do not manufacture `not_used` or `irrelevant` merely to satisfy completeness. Remove the placeholder outcome rows and set `guidance_outcomes_withheld_reason` to a bounded reason. Silent omission without that declared withholding fails. The resulting selection events retain `outcome_withheld_reason`, so downstream Learning can distinguish deliberate absence from dropped feedback.
+The compiled draft starts with an empty `guidance_outcomes` list. Add a row only for selected guidance that actually changed, confirmed, or misled your work, and leave the list empty when nothing notable happened: unjudged selections are neutral and are still recorded as selection events. Do not write prose explaining that nothing happened. An added `unknown` row needs a comment explaining why it cannot be judged. `guidance_outcomes_withheld_reason` is optional; when given it is kept on the unjudged selection events as `outcome_withheld_reason`. Never manufacture `not_used` or `irrelevant` to fill the list.
 
 `not_used` and `irrelevant` are real negative signals used by staleness/retirement policy. A harness that did not read or apply the guidance must not emit either as a convenient empty bucket.
 

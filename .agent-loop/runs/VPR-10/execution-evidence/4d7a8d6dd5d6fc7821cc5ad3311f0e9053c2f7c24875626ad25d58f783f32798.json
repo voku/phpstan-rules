@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:19+00:00",
+    "reference": "execution-evidence:sha256:4d7a8d6dd5d6fc7821cc5ad3311f0e9053c2f7c24875626ad25d58f783f32798",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:c999105bd1172f3f536c82cd9f6b3ee0b58102e7e4bfe383c953a8cab73c642b",
+    "source_reference": "workspace-file:tests/fixtures/SessionAutofixFixtures.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

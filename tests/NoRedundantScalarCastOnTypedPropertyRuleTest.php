@@ -29,6 +29,18 @@ final class NoRedundantScalarCastOnTypedPropertyRuleTest extends RuleTestCase
             ['Redundant (float) cast: the property is already typed as float.' . self::TIP, 35],
             ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 36],
             ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 41],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 62],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 63],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 64],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 65],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 66],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 67],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 68],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 69],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 70],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 88],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 89],
+            ['Redundant (int) cast: the property is already typed as int.' . self::TIP, 90],
         ]);
     }
 

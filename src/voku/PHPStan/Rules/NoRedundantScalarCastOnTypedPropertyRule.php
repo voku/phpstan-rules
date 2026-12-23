@@ -10,6 +10,7 @@ use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\StaticPropertyFetch;
 use PhpParser\NodeFinder;
 use PHPStan\Analyser\Scope;
+use PHPStan\Reflection\Php\PhpPropertyReflection;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\BooleanType;
@@ -28,7 +29,10 @@ use PHPStan\Type\VerbosityLevel;
  * there still converts. Only a property type that is entirely a subtype of the cast target is
  * reported, so value-changing casts stay silent: `(int)` on `?int` (null -> 0), `(float)` on `int`,
  * `(string)` on `int`. The autofix removes the cast (PHPStan >= 2.3.5) unless a comment is attached
- * inside it. Opt-in.
+ * inside it, the code is in a trait (another using class may type the property differently), only
+ * PHPDoc proves which property is read, the property is not accessible, so that `__get()` answers, or
+ * the read may give null: from an undefined variable or from something that may not be an object
+ * (`Foo|false`, `?Foo`). Opt-in.
  *
  * @implements Rule<Cast>
  */
@@ -51,8 +55,13 @@ final class NoRedundantScalarCastOnTypedPropertyRule implements Rule
             return [];
         }
 
-        $propertyType = self::nativePropertyType($node->expr, $scope);
-        if ($propertyType === null || !$targetType->isSuperTypeOf($propertyType)->yes()) {
+        $property = self::nativelyTypedProperty($node->expr, $scope, false);
+        if ($property === null) {
+            return [];
+        }
+
+        $propertyType = $property->getNativeType();
+        if (!$targetType->isSuperTypeOf($propertyType)->yes()) {
             return [];
         }
 
@@ -71,7 +80,17 @@ final class NoRedundantScalarCastOnTypedPropertyRule implements Rule
                 return $part->getComments() !== [];
             }
         );
-        if ($commented === null && RuleFixSupport::isAvailable()) {
+        // PHPDoc may name a subclass that makes the property readable, while `__get()` answers for the real object
+        $nativeProperty = self::nativelyTypedProperty($node->expr, $scope, true);
+        if (
+            $commented === null
+            && !$scope->isInTrait()
+            && $nativeProperty !== null
+            && $scope->canReadProperty($nativeProperty)
+            && $targetType->isSuperTypeOf($scope->getNativeType($node->expr))->yes()
+            && !RuleFixSupport::mayReadUntypedNull($node->expr, $scope)
+            && RuleFixSupport::isAvailable()
+        ) {
             $error->fixNode($node, static function (Cast $cast): Node\Expr {
                 return $cast->expr;
             });
@@ -98,10 +117,11 @@ final class NoRedundantScalarCastOnTypedPropertyRule implements Rule
         return null;
     }
 
-    private static function nativePropertyType(Node\Expr $value, Scope $scope): ?Type
+    private static function nativelyTypedProperty(Node\Expr $value, Scope $scope, bool $nativeReceiver): ?PhpPropertyReflection
     {
         if ($value instanceof PropertyFetch && $value->name instanceof Node\Identifier) {
-            $classReflections = $scope->getType($value->var)->getObjectClassReflections();
+            $receiverType = $nativeReceiver ? $scope->getNativeType($value->var) : $scope->getType($value->var);
+            $classReflections = $receiverType->getObjectClassReflections();
         } elseif (
             $value instanceof StaticPropertyFetch
             && $value->class instanceof Node\Name
@@ -122,10 +142,7 @@ final class NoRedundantScalarCastOnTypedPropertyRule implements Rule
         }
 
         $property = $classReflections[0]->getNativeProperty($propertyName);
-        if (!$property->hasNativeType()) {
-            return null;
-        }
 
-        return $property->getNativeType();
+        return $property->hasNativeType() ? $property : null;
     }
 }

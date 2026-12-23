@@ -3,3 +3,5 @@
 /sessions/
 /edit/
 /tool-inventory.json
+*.lock
+/learning/.derived/

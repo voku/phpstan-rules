@@ -363,3 +363,10 @@ switch ($boolVal2) {
         // ...
         break;
 }
+
+// Error: `and` is a logical operator like `&&`, the object needs the same method usage check
+switch (true) {
+    case ($obj and $flag):
+        // ...
+        break;
+}

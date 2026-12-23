@@ -1,0 +1,16 @@
+{
+    "attempt": 3,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:647dfd0d6eafd73ca12063e9ecf3493d1c3bc2ea",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T21:22:45+00:00",
+    "reference": "execution-evidence:sha256:53cb4780d848ddbc780e24034d84f2bdf471121856c96d1f1ae2f67a3ba83c85",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:98162e89ab04bd856c60e99e3cda966d2e4e54265a8ed110608f0473feda2b54",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/IfConditionMatchRule.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

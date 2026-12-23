@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:b7066abf09dba716027b9d8e609519529bdca717",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T01:09:54+00:00",
+    "reference": "execution-evidence:sha256:94eb461a6a83eb6e8f01ec66226d65e2431d370c3ffa6168d27f8724eba94fad",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:b8821431611475dc751460cf47373df3e98fa3a1e277babaf1325fec5bc3685a",
+    "source_reference": "workspace-file:tests/fixtures/UnsafeCastFixFixtures84.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-10"
+}

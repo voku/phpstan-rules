@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:19+00:00",
+    "reference": "execution-evidence:sha256:7245924bfb29371af02c038b583d6d042591b2c98a7ed5977cdc356b5344b5c7",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:e6aa31d11a5b356df4bf57ee9c8e53f24de30c505e374d5885a41d3f0ce08812",
+    "source_reference": "workspace-file:tests/NoRedundantInlineVarOnTypedPropertyRuleTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

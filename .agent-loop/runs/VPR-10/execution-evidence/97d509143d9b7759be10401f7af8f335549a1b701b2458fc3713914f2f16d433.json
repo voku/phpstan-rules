@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:19+00:00",
+    "reference": "execution-evidence:sha256:97d509143d9b7759be10401f7af8f335549a1b701b2458fc3713914f2f16d433",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:58c1dd961745944d4aadcc3bf933f699b02d9da913e0564429b938200b4717ad",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/UnsafeAutofixNullableConsumer.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

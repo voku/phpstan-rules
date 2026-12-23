@@ -39,6 +39,25 @@ final class NoRedundantInlineVarOnTypedPropertyRuleTest extends RuleTestCase
         ]);
     }
 
+    /**
+     * `mixed` is only a native type if it is written in the declaration; PHPStan also uses it for "no type".
+     *
+     * @requires PHP 8.0
+     */
+    public function testAutofixIsOfferedForANativeMixedProperty(): void
+    {
+        $fixable = [];
+        foreach ($this->gatherAnalyserErrors([__DIR__ . '/fixtures/RedundantMixedVarFixtures.php']) as $error) {
+            // Fixability metadata is new in PHPStan 2.3.5.
+            $fixable[(int) $error->getLine()] = \method_exists($error, 'isFixable') && $error->isFixable();
+        }
+
+        static::assertSame([21, 29, 37, 45, 56, 65, 79], \array_keys($fixable));
+        if (\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::assertSame([21 => true, 29 => false, 37 => true, 45 => true, 56 => false, 65 => true, 79 => false], $fixable);
+        }
+    }
+
     public function testAutofix(): void
     {
         if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {

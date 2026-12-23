@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "decision": "follow_up_required",
+    "decided_by": "Claude Code",
+    "decided_at": "2026-12-23T01:10:41+00:00",
+    "reason": "The reviews passed with non-blocking observations. The short-ternary cast fix and the README wording go to VPR-11, wider trait deferral (a non-goal of this Contract) to VPR-12, the match finding per arm to VPR-13. The other observations are known limits of PHPStan or of this rule set and stay recorded in the Run.",
+    "finding_ids": [],
+    "follow_up_ref": "VPR-11",
+    "contract_revision": 2,
+    "implementation_snapshot": "sha256:63f0ab84c7c94eaf9285aa1ebabddb45cafdaa7c00a46bea264f080d91e7e15b",
+    "validation_evidence_sha256": "sha256:337daa24b5274041a7c04ac73e4c71bf34736778e22225a9d9325eacf2104195",
+    "review_evidence_sha256": "sha256:4ee9d774a04b13fd929be52b37808c740995696adb8e21ba78c00f92015baf68"
+}

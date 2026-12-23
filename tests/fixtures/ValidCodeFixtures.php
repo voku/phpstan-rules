@@ -200,4 +200,37 @@ final class ValidCodeFixtures
     {
         return $value === '' || $length === 0;
     }
+
+    public function wordOperatorsAreLogicalNotComparisons(DateTimeImmutable $date, string $text, bool $flag): int
+    {
+        if ($date and $flag) {
+            return 1;
+        }
+
+        if ($text or $flag) {
+            return 2;
+        }
+
+        $either = ($text xor $flag);
+
+        return $either ? 3 : 4;
+    }
+
+    public function wordOperatorsWithConstantOperand(bool $flag, bool $other): bool
+    {
+        return ($flag and 1) or ($other and 'yes');
+    }
+
+    public function wordOperatorsInsideAComparison(bool $flag, bool $expected): int
+    {
+        if ((true xor $flag) === $expected) {
+            return 1;
+        }
+
+        if ((PHP_DEBUG and $flag) === $expected) {
+            return 2;
+        }
+
+        return (0 or $flag) === $expected ? 3 : 4;
+    }
 }

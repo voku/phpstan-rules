@@ -1,0 +1,16 @@
+{
+    "attempt": 3,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:647dfd0d6eafd73ca12063e9ecf3493d1c3bc2ea",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T21:22:45+00:00",
+    "reference": "execution-evidence:sha256:c628ff75dcf2eb84e1aa6f02c6b47391867c57cc99827200d05c5cdd6ded9a00",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:e56622ef3832532b5fcf186e89e78f7abc8fe4410f89ae6f385851f806abee57",
+    "source_reference": "workspace-file:tests/LastConditionConfigurationTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

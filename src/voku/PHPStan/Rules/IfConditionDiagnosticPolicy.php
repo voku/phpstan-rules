@@ -10,11 +10,11 @@ use PHPStan\Rules\RuleError;
 use PHPStan\Type\Type;
 
 /**
- * Output policy for binary comparison diagnostics produced by IfConditionHelper.
+ * Output policy for condition diagnostics produced by IfConditionHelper.
  *
  * The helper remains responsible for discovering extension-specific findings. This class only
  * removes a generic truth claim when PHPStan owns the same constant loose comparison, or when
- * PHPStan deliberately suppresses an always-true final binary comparison.
+ * PHPStan deliberately suppresses an always-true last condition.
  */
 final class IfConditionDiagnosticPolicy
 {
@@ -28,6 +28,7 @@ final class IfConditionDiagnosticPolicy
 
     /**
      * @param array<int, RuleError> $errors
+     * @param bool                  $isTakenWhenTrue false for a `match` arm that is not compared with `true`
      *
      * @return array<int, RuleError>
      */
@@ -37,7 +38,8 @@ final class IfConditionDiagnosticPolicy
         array $errors,
         bool $reportDuplicateNativeComparisons,
         bool $reportAlwaysTrueInLastCondition,
-        bool $treatPhpDocTypesAsCertain
+        bool $treatPhpDocTypesAsCertain,
+        bool $isTakenWhenTrue = true
     ): array
     {
         $suppressNativeDuplicate = !$reportDuplicateNativeComparisons
@@ -47,11 +49,10 @@ final class IfConditionDiagnosticPolicy
                 $reportAlwaysTrueInLastCondition,
                 $treatPhpDocTypesAsCertain
             );
-        $suppressAlwaysTrue = self::isSuppressedAlwaysTrueLastCondition(
+        $suppressAlwaysTrue = $isTakenWhenTrue && self::isSuppressedAlwaysTrueLastCondition(
             $condition,
             $scope,
-            $reportAlwaysTrueInLastCondition,
-            $treatPhpDocTypesAsCertain
+            $reportAlwaysTrueInLastCondition
         );
 
         if (!$suppressNativeDuplicate && !$suppressAlwaysTrue) {
@@ -66,7 +67,7 @@ final class IfConditionDiagnosticPolicy
                 continue;
             }
 
-            if ($suppressAlwaysTrue && self::isAlwaysTrueBinaryClaim($message)) {
+            if ($suppressAlwaysTrue && self::isAlwaysTrueBinaryClaim($condition, $message)) {
                 continue;
             }
 
@@ -74,6 +75,32 @@ final class IfConditionDiagnosticPolicy
         }
 
         return $filtered;
+    }
+
+    /**
+     * A variable alone as the condition: only "Non-empty array is never empty." claims a truth value there.
+     *
+     * @param array<int, RuleError> $errors
+     *
+     * @return array<int, RuleError>
+     */
+    public static function filterBareVariable(
+        Node\Expr\Variable $condition,
+        Scope $scope,
+        array $errors,
+        bool $reportAlwaysTrueInLastCondition
+    ): array
+    {
+        if (!self::isSuppressedAlwaysTrueLastCondition($condition, $scope, $reportAlwaysTrueInLastCondition)) {
+            return $errors;
+        }
+
+        return \array_values(\array_filter(
+            $errors,
+            static function (RuleError $error): bool {
+                return \strpos($error->getMessage(), 'Non-empty array is never empty.') === false;
+            }
+        ));
     }
 
     private static function isProvablyReportedByNativeConstantLooseComparison(
@@ -114,10 +141,9 @@ final class IfConditionDiagnosticPolicy
     }
 
     private static function isSuppressedAlwaysTrueLastCondition(
-        Node\Expr\BinaryOp $condition,
+        Node\Expr $condition,
         Scope $scope,
-        bool $reportAlwaysTrueInLastCondition,
-        bool $treatPhpDocTypesAsCertain
+        bool $reportAlwaysTrueInLastCondition
     ): bool
     {
         if (
@@ -128,7 +154,8 @@ final class IfConditionDiagnosticPolicy
             return false;
         }
 
-        return self::configuredType($condition, $scope, $treatPhpDocTypesAsCertain)
+        // The messages are built from the PHPDoc-aware types, whatever treatPhpDocTypesAsCertain says.
+        return $scope->getType($condition)
             ->toBoolean()
             ->isTrue()
             ->yes();
@@ -166,9 +193,28 @@ final class IfConditionDiagnosticPolicy
             && \strpos($message, ' are falsy, please do not mix types.') !== false;
     }
 
-    private static function isAlwaysTrueBinaryClaim(string $message): bool
+    private static function isAlwaysTrueBinaryClaim(Node\Expr\BinaryOp $condition, string $message): bool
     {
-        return self::isNativeConstantTruthClaim($message)
-            || \strpos($message, ' is always true') !== false;
+        if (
+            self::isNativeConstantTruthClaim($message)
+            ||
+            \strpos($message, ' is always true') !== false
+            ||
+            \strpos($message, 'Insane comparison between ') !== false
+            ||
+            \strpos($message, 'Possible insane comparison between null and ') !== false
+            ||
+            \strpos($message, 'Non-empty string is never empty.') !== false
+        ) {
+            return true;
+        }
+
+        // For a loose comparison these are advice on PHP 7/8 semantics, for `!==` they only say "always true".
+        return $condition instanceof Node\Expr\BinaryOp\NotIdentical
+            && (
+                \strpos($message, 'Possible insane comparison between ') !== false
+                ||
+                \strpos($message, 'Do not compare boolean and ') !== false
+            );
     }
 }

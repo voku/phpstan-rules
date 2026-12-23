@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T19:30:59+00:00",
+    "reference": "execution-evidence:sha256:adc5fbb05efbf457bb34a665fd87f8b90b7c000e7c45e241f7e250a36c79cdb6",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:25a95b3324f0abe497a6353e56df69df7fbf6378891b537424e458544f77747a",
+    "source_reference": "workspace-file:tests/ComparisonDiagnosticPolicyTest.php",
+    "stage_id": "build",
+    "task_id": "VPR-10"
+}

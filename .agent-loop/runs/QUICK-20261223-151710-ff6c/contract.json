@@ -1,0 +1,42 @@
+{
+    "acceptance_criteria": [
+        "Surgical change applied within declared fast-path scope",
+        "Required verification passes"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-23T15:17:10+00:00",
+    "approved_by": "fast-path-preapproval",
+    "base_commit": "695a00aa593ef02b9ffd5984872404ae7e2716d9",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T15:17:10+00:00",
+    "goal": "Test that a second --fix run changes nothing for the array and the comment-delimiter fix",
+    "kind": "task_contract",
+    "non_goals": [
+        "No architectural refactoring",
+        "No modifications outside declared fast-path scope",
+        "No breaking changes"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "fast-path-preapproval",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "tests/UnsafeAutofixTest.php"
+    ],
+    "status": "approved",
+    "tags": [
+        "fast_path",
+        "micro_task",
+        "surgical"
+    ],
+    "task_id": "QUICK-20261223-151710-ff6c",
+    "updated_at": "2026-12-23T15:17:10+00:00",
+    "validation": [
+        "php vendor/bin/phpunit",
+        "php vendor/bin/phpstan analyse --no-progress --memory-limit=1G"
+    ]
+}

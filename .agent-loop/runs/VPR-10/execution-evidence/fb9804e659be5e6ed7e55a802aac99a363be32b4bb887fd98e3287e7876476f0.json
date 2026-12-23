@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:6380a9dbddaaf41df2c29e4b5525be5bab8a3473",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:45:13+00:00",
+    "reference": "execution-evidence:sha256:fb9804e659be5e6ed7e55a802aac99a363be32b4bb887fd98e3287e7876476f0",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:4c48bbd5b1d47a9037f70893e0395599834ff30b61f3418570323b2760e93d77",
+    "source_reference": "workspace-file:rules.neon",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

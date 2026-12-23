@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:370fe76cc9a296d52960c93876150e401694e7f0",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-22T20:11:19+00:00",
+    "reference": "execution-evidence:sha256:8f4472971a0dd98fb486b5729552d95d6242c2db6a2d5dae74043429aba32e63",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:a2da12bf210574b2242b7ae2831eabe0bad97602cce85c2c658e40af383f6766",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/WrongCastRule.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-10"
+}

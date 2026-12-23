@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:10d6f53df4e8769c2f5716059f227ae15aa2444b:b7066abf09dba716027b9d8e609519529bdca717",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a7fe01a7ab9cd6cdebae6c80e7339cc525281f11098217b21892a852c346b33a",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T01:09:54+00:00",
+    "reference": "execution-evidence:sha256:0c7367b8b1de0c37fa3a02f7517cebb5bbaf32fd9554c9b12f1345a304b45501",
+    "run_id": "run:VPR-10:c0d15f036e54aef7",
+    "schema_version": "1.0",
+    "source_digest": "sha256:845212de3620cffce1b390553f7fa7c98396d144fb8597a78669eb3e4afaaa5f",
+    "source_reference": "workspace-file:tests/fixtures/MagicGetPublicEntity.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-10"
+}

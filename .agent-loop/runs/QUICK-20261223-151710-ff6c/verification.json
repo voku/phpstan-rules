@@ -1,0 +1,30 @@
+{
+    "contract_revision": 1,
+    "contract_sha256": "sha256:5a3e26ce61956fe54fb0f03c2fdbe91e8f98f856f74efc14b57efe8fffc443bf",
+    "implementation_snapshot": "sha256:5030f60152b33f4d96df18f9001402cc16cd9ab39d6203120acb1c7ff499673c",
+    "kind": "run_verification_receipt",
+    "obligations": [
+        {
+            "command": "php vendor/bin/phpunit",
+            "duration_ms": 4091,
+            "executed_at": "2026-12-23T15:29:11+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        },
+        {
+            "command": "php vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+            "duration_ms": 2210,
+            "executed_at": "2026-12-23T15:29:14+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        }
+    ],
+    "run_id": "run:QUICK-20261223-151710-ff6c:22ba2c74a0c7adac",
+    "schema_version": "1.1",
+    "source_session_id": "2026-12-23-quick-20261223-151710-ff6c-r1-8af2771f",
+    "task_id": "QUICK-20261223-151710-ff6c",
+    "verdict": "satisfied",
+    "verified_at": "2026-12-23T15:29:14+00:00"
+}
