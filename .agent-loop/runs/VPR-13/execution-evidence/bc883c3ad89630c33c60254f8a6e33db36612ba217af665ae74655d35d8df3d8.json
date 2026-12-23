@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:063078ce9417828a26abfe5de55e368a6e087226",
+    "contract_revision": 1,
+    "evidence_kind": "validation",
+    "execution_plan_digest": "sha256:226a3154ceb400bc65d4d1bb5debbeb768bb063c4b58692986a8f40b818e5ab8",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T21:31:54+00:00",
+    "reference": "execution-evidence:sha256:bc883c3ad89630c33c60254f8a6e33db36612ba217af665ae74655d35d8df3d8",
+    "run_id": "run:VPR-13:462af354fc13e602",
+    "schema_version": "1.0",
+    "source_digest": "sha256:76fbef51a6d274071be551e69aa565c721db247a9ec05f9b3734a8881bd515f0",
+    "source_reference": "php vendor/bin/phpunit -c phpunit.xml",
+    "stage_id": "pre-review-validation",
+    "task_id": "VPR-13"
+}

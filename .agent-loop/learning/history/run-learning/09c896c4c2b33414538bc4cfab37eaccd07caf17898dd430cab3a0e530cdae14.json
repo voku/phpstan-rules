@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:VPR-13:462af354fc13e602",
+    "decision": "follow_up_required",
+    "decided_by": "Claude Code",
+    "decided_at": "2026-12-23T21:34:54+00:00",
+    "reason": null,
+    "finding_ids": [],
+    "follow_up_ref": "VPR-16",
+    "contract_revision": 1,
+    "implementation_snapshot": "sha256:4e7cb253cfea7cf21adfaa09a71571553eafedaddb1b2f5424d1bd89c5daf605",
+    "validation_evidence_sha256": "sha256:2aad5377f683ba5251579c3d8a8aade4bf9e901e9c9d7f36fc81379d88a47e59",
+    "review_evidence_sha256": "sha256:394d1e79f966f802f870e348f2b1b94f8a05d2a46f8bb8044035a3d4d2d37c6f"
+}

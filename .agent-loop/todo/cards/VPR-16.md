@@ -1,0 +1,14 @@
+# VPR-16: Correct the hints for unusual switch and match arms
+
+- **Ticket:** VPR-16
+- **Lane:** BACKLOG
+- **Status:** open
+- **Created:** 2026-12-23T21:34:54+00:00
+- **Updated:** 2026-12-23T21:35:04+00:00
+- **Summary:** Older gaps that the reviews of VPR-13 named and that VPR-13 left alone. (1) switch ($items) with case null or case false recommends count($foo) > 0, although these arms match an empty array. (2) switch ($items) with case !$flag says 'instead of `!$foo`', although the arm is negated and not the array. (3) match (false) and switch (false) with a != arm say 'double negative boolean conditions'. (4) An array arm of switch (true) is not reported, but the same arm of match (true) is. (5) match (['foo']) with an arm like 1 == 1 still says that non-empty arrays are loosely equal to true, although match compares by identity.
+- **Next:** Decide which of these are worth a change; the code is unusual.
+- **Validation:** php vendor/bin/phpunit -c phpunit.xml; php vendor/bin/phpstan analyse
+- **Format version:** 1
+
+## Agent Task Brief
+Test first. Start with a fixture that shows the five messages as they are today.
