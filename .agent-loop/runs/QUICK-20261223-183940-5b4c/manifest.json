@@ -1,0 +1,183 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-23T18:39:40+00:00",
+            "approved_by": "Claude Code",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/QUICK-20261223-183940-5b4c/contract.json",
+                "sha256": "sha256:d43f70bdf615be12cc9248b753a1d2d8a86ce2495012d1684f88b67686100183"
+            },
+            "state": "current"
+        },
+        "board": {
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:4f5eb2e4a6d692aee2eee1e64f8086b69756d26a7192a1d4b6490a3bc2321951"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "ad_hoc_task"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan QUICK-20261223-183940-5b4c --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:11b4b1bc1d303ae0a3a774051e5ebaba6a2ffdbdd46da5495ca6318192a19654",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+            "source": {
+                "path": ".agent-loop/runs/QUICK-20261223-183940-5b4c/verification.json",
+                "sha256": "sha256:d0e140fdacadd01ed9b2863c1f7c2f01787a926929a657638e6a3e78dca5f2da"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Surgical change applied within declared fast-path scope",
+                "Required verification passes"
+            ],
+            "goal": "Give the changelog entries since 3.8.1 the version 3.9.0 and the date 2026-12-23",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/QUICK-20261223-183940-5b4c/contract.json",
+                "sha256": "sha256:d43f70bdf615be12cc9248b753a1d2d8a86ce2495012d1684f88b67686100183"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/QUICK-20261223-183940-5b4c/contract.json",
+                "sha256": "sha256:d43f70bdf615be12cc9248b753a1d2d8a86ce2495012d1684f88b67686100183"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:c0fc7c7e7966048079c56a5dbbfae12b9b8a44cf5b2db4d37635faef49661d66",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/QUICK-20261223-183940-5b4c/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "manual",
+            "source": "execution_plan",
+            "stages": [],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-23T18:39:49+00:00",
+            "decided_by": "fast-path-auto-close",
+            "decision": "no_durable_learning",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/414139f791f4affec2c0adb16d7fd3a4fa42a4a51bf5cde9c432d54cb0dca551.json",
+                "sha256": "sha256:55279bf296fb5e5cf86c662da18ce15bab051c824955d4c371d9274fce7ffbad"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:dc2347aa36d59f7f2b70bc85e872eb988292ca8eb96287799bef837251883bff",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:fb5c6261021f6d85954a76b4eedaa725f4bfe4acaac33598b080364a877e7a71"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "1e100090584708ec200b498f36a23d880b0906cfb184b4f544ff85b970a6a1bc",
+            "compilation_id": "compilation.QUICK-20261223-183940-5b4c.2026-12-23-183940.2e0ef34a",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "378b9008216be7d80004d27a3adc7134fdd829b16f974831bd8967dcb06046b0",
+            "source": {
+                "path": ".agent-loop/recall/QUICK-20261223-183940-5b4c/meta.json",
+                "sha256": "sha256:24803dd6a9f4c0ae031bf71455c6f8543cc5b6a643f594408d367c21b9cf675d"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/QUICK-20261223-183940-5b4c/reviews/QUICK-20261223-183940-5b4c.blindspots.json",
+                "sha256": "sha256:2048eb68830c77b18933f9297eee53f91e07ae6acb13fca3b3f99c474cd639ac"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "51678e0b066a00c17d2fad783318b443e5d82712",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-23-quick-20261223-183940-5b4c-r1-c3dfe660",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-23-quick-20261223-183940-5b4c-r1-c3dfe660/session.json",
+                "sha256": "sha256:6ceb0f1eec0cb1cef22f39b05f2a6463e68dbcb7fee1ec3e1840a1354e6ba044"
+            },
+            "state": "done",
+            "task_id": "QUICK-20261223-183940-5b4c"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:11b4b1bc1d303ae0a3a774051e5ebaba6a2ffdbdd46da5495ca6318192a19654",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+            "source": {
+                "path": ".agent-loop/runs/QUICK-20261223-183940-5b4c/verification.json",
+                "sha256": "sha256:d0e140fdacadd01ed9b2863c1f7c2f01787a926929a657638e6a3e78dca5f2da"
+            },
+            "source_session_id": "2026-12-23-quick-20261223-183940-5b4c-r1-c3dfe660",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "QUICK-20261223-183940-5b4c"
+}

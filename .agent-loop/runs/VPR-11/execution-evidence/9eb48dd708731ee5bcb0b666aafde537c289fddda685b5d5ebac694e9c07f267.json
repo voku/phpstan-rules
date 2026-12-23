@@ -1,0 +1,16 @@
+{
+    "attempt": 3,
+    "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:526c25a459801d02804f2a191750e98299dc1f24",
+    "contract_revision": 1,
+    "evidence_kind": "validation",
+    "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T18:26:21+00:00",
+    "reference": "execution-evidence:sha256:9eb48dd708731ee5bcb0b666aafde537c289fddda685b5d5ebac694e9c07f267",
+    "run_id": "run:VPR-11:03a4d8f77b32b144",
+    "schema_version": "1.0",
+    "source_digest": "sha256:3c66da8dc33ba4c69398231b928c95de3ab0ed82b0e28fb365318bae6f4bba51",
+    "source_reference": "php vendor/bin/phpstan analyse",
+    "stage_id": "pre-review-validation",
+    "task_id": "VPR-11"
+}

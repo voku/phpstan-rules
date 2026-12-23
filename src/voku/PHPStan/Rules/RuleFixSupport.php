@@ -8,6 +8,7 @@ use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\MixedType;
+use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
 
@@ -49,6 +50,10 @@ final class RuleFixSupport
             return $value->returnType === null;
         }
 
+        if (self::mayTakeIgnoredBranch($value, $scope)) {
+            return true;
+        }
+
         foreach (self::valueSources($value) as $source) {
             if (self::mayReadUntypedNull($source, $scope)) {
                 return true;
@@ -77,6 +82,45 @@ final class RuleFixSupport
         $receiverType = $read instanceof Expr\NullsafePropertyFetch ? TypeCombinator::removeNull($receiverType) : $receiverType;
 
         return !$receiverType->isObject()->yes();
+    }
+
+    /**
+     * PHPStan leaves out the type of a branch if it takes the condition for always true or always false. At runtime the
+     * condition may read one of these nulls, too, so that the branch is taken.
+     */
+    private static function mayTakeIgnoredBranch(Expr $value, Scope $scope): bool
+    {
+        // without a fix there is nothing to decide, and in PHPStan 2.1 a filtered scope can change what other rules see
+        if (!self::isAvailable()) {
+            return false;
+        }
+
+        $branches = [];
+        if ($value instanceof Expr\Ternary) {
+            // a value that passed `?:` is not null
+            if ($value->if !== null) {
+                $branches[] = [$value->if, $scope->filterByTruthyValue($value->cond)];
+            }
+            $branches[] = [$value->else, $scope->filterByFalseyValue($value->cond)];
+        } elseif ($value instanceof Expr\Match_) {
+            foreach ($value->arms as $arm) {
+                $branches[] = [$arm->body, $scope];
+            }
+        }
+
+        // `new Foo()` and `$this` have a narrower type than Foo, but every Foo has the same typed properties
+        $type = $scope->getNativeType($value);
+        foreach ($type->getObjectClassNames() as $className) {
+            $type = TypeCombinator::union($type, new ObjectType($className));
+        }
+
+        foreach ($branches as [$branch, $branchScope]) {
+            if (!$type->isSuperTypeOf($branchScope->getNativeType($branch))->yes()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

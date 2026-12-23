@@ -1,0 +1,22 @@
+{
+    "contract_revision": 1,
+    "contract_sha256": "sha256:d43f70bdf615be12cc9248b753a1d2d8a86ce2495012d1684f88b67686100183",
+    "implementation_snapshot": "sha256:11b4b1bc1d303ae0a3a774051e5ebaba6a2ffdbdd46da5495ca6318192a19654",
+    "kind": "run_verification_receipt",
+    "obligations": [
+        {
+            "command": "php vendor/bin/phpunit -c phpunit.xml",
+            "duration_ms": 3737,
+            "executed_at": "2026-12-23T18:39:49+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        }
+    ],
+    "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+    "schema_version": "1.1",
+    "source_session_id": "2026-12-23-quick-20261223-183940-5b4c-r1-c3dfe660",
+    "task_id": "QUICK-20261223-183940-5b4c",
+    "verdict": "satisfied",
+    "verified_at": "2026-12-23T18:39:49+00:00"
+}

@@ -1,0 +1,14 @@
+{
+    "contract_revision": 1,
+    "contract_source": {
+        "path": ".agent-loop/contracts/QUICK-20261223-183940-5b4c/contract.json",
+        "sha256": "sha256:d43f70bdf615be12cc9248b753a1d2d8a86ce2495012d1684f88b67686100183"
+    },
+    "kind": "governed_run",
+    "learning_root": ".agent-loop/learning",
+    "prepared_at": "2026-12-23T18:39:40+00:00",
+    "run_id": "run:QUICK-20261223-183940-5b4c:ad52e24a0fab2db1",
+    "schema_version": "1.0",
+    "session_id": "2026-12-23-quick-20261223-183940-5b4c-r1-c3dfe660",
+    "task_id": "QUICK-20261223-183940-5b4c"
+}

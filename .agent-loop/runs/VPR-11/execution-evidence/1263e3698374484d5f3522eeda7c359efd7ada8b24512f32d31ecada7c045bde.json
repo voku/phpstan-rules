@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:90e1896d47411f12b1b3c05f4f136906cfa7617f:cebe16e18d0855bfad55f00071cc8a0fefb0f592",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:a4b847eeee68d66b1a3d61ebb8d49b4cc8c82d4363a12f35ca94d83cc7da9184",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T17:53:15+00:00",
+    "reference": "execution-evidence:sha256:1263e3698374484d5f3522eeda7c359efd7ada8b24512f32d31ecada7c045bde",
+    "run_id": "run:VPR-11:03a4d8f77b32b144",
+    "schema_version": "1.0",
+    "source_digest": "sha256:590008ddeec6c67ba3e239d857a033f782ee2a4761a3da96def1a024e3382575",
+    "source_reference": "workspace-file:tests/fixtures/UnsafeCastFixFixtures80.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-11"
+}

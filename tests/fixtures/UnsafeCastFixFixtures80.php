@@ -45,4 +45,33 @@ final class UnsafeCastFixFixtures80
             (int) $entityOrId->next->views,
         ];
     }
+
+    /**
+     * PHPStan takes this condition for constant and ignores the other arm, but `$parent` may be null.
+     */
+    public function armThatPhpStanIgnores(?MagicGetPublicEntity $parent, MagicGetPublicEntity $entity): int
+    {
+        return (int) (match ($parent->next !== null) { true => $entity, false => $entity->optional })->views;
+    }
+
+    /**
+     * No branch can be null here.
+     *
+     * @return list<int>
+     */
+    public function safeBranches(?MagicGetPublicEntity $parent, MagicGetPublicEntity $entity, bool $flag): array
+    {
+        return [
+            (int) ($parent->next ?: $entity)->views,
+            (int) ($entity->optional ?: $entity)->views,
+            (int) ($entity->optional ?: $entity->next->optional ?: $entity)->views,
+            (int) (($entity->optional ?? $entity->next->optional) ?: $entity)->views,
+            (int) ($parent !== null ? $parent : $entity)->views,
+            (int) ($parent->next ? $entity : new MagicGetPublicEntity())->views,
+            (int) ($parent->next ? new MagicGetPublicEntity() : $entity)->views,
+            (int) ($parent ?: throw new \LogicException())->views,
+            (int) (match ($flag) { true => $entity, false => $entity->next })->views,
+            (int) (match (true) { $parent !== null => $parent, default => $entity })->views,
+        ];
+    }
 }

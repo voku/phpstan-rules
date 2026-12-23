@@ -44,7 +44,8 @@ On PHPStan 2.3.5+ these findings can be fixed with `phpstan analyse --fix`:
 The first three are offered **only** under these conditions:
 
 - A **native** type has to prove the array or the scalar. A parameter that is an array only according to its PHPDoc
-  can still be `null` at runtime, and `count(null)` throws a `TypeError`. For the inline `@var` it is enough that the
+  can still be `null` at runtime, and `count(null)` throws a `TypeError`. An inline `@var` on the assignment hides the
+  native type, so that array gets no fix, either. To remove a redundant inline `@var`, it is enough that the
   property (`mixed` counts) and the object it is read from have a native type, because removing a comment never
   changes runtime behaviour.
 - The code must not be written directly in a trait. PHPStan checks a trait once per using class, but a fix changes
@@ -53,16 +54,37 @@ The first three are offered **only** under these conditions:
   `$http_response_header`, which are undefined without an active session or a successful connection). Conditions and
   casts with comments on the expression remain unchanged.
 - A property behind a removed cast has to be accessible, otherwise `__get()` may answer with another type. It must not
-  be read from a variable that may be undefined, nor from a property of a value that may be something else than an
-  object, e.g. `null` or `false`.
+  be read from something that may be `null` at runtime although PHPStan does not say so:
+  - a variable that may be undefined
+  - a property of a value that may be something else than an object, e.g. `null` or `false`
+  - an offset of a value that may be neither an array nor an `ArrayAccess` object, e.g. `null`
+  - the result of a directly called `function () { ... }` without a return type
+  - a ternary or `match` with a branch that PHPStan ignores, because it takes the condition for always true or always
+    false. In `($user->address ?: $fallback)->zip` with `?User $user` it ignores `$fallback`, but `$user` may be `null`.
+    The cast then stays unless `$fallback` is always an object of the same class or a subclass.
 
 What PHPStan itself takes for a native type is trusted. It can be wrong if you use `@phpstan-assert` on a function
 that does not really check, if you use `assert()` while assertions are disabled at runtime, if a variable is changed
 by `include`, `extract()` or through a reference, if you read a property or array offset that does not exist, or if
 a variable (also in the `use` of a closure) is a copy of `$_SESSION` or of another variable that may be undefined.
-The same applies to a variable that holds a property of something that may not be an object: after
-`$tags = $user->tags;` with `?User $user`, `$tags` may be `null`. PHPStan reports that read for `User|false` only from
-level 7 and for `?User` only from level 8.
+
+PHPStan also remembers a property or the result of a method that you checked. If a later call changes the property, or if
+the method returns something else the next time, the type is wrong and PHPStan does not report it at any level, e.g.
+`if ($queue->shift() !== null) { return (int) $queue->shift()->zip; }`.
+
+PHPStan can also be wrong in what it concludes from a variable that may be undefined or from a property of something that
+may not be an object. With `?User $user` it takes `$user->address` for an `Address`, but it may be `null`. The array and
+the cast fix can then break the code, for example for:
+
+- a variable, property or array that holds it or depends on it, e.g. after `$address = $user->address;` or
+  `if (!$user->address) { $address = $fallback; }`
+- the result of a closure in a variable, e.g. after `$load = fn () => $user->address;`
+- a value that a condition compares or combines with it, e.g. `$fallback` after `if ($fallback === $user->address)` or in
+  `$fallback || !$user->address ? $fallback : $address`
+- the right side of `??` if PHPStan takes the left side for never `null`, e.g. `(@$user->address) ?? $fallback`
+
+PHPStan reports the read `$user->address` for `User|false` only from level 7 and for `?User` only from level 8. Fix these
+findings before you run `--fix`.
 
 In all other cases the finding is still reported, just without a fix. That includes unions and known non-empty
 arrays. `InlineVarWrongDelimiterRule` does not fix types that contain spaces, e.g.
@@ -145,7 +167,7 @@ parameters:
 
 Duplicate suppression follows PHPStan's own `treatPhpDocTypesAsCertain` and `reportAlwaysTrueInLastCondition` parameters. If PHPStan would not publish the native finding under the active configuration, this extension keeps its diagnostic instead of guessing.
 
-There is one exception: a last `elseif` without an `else`, or a last `match (true)` arm, that is always true makes an exhaustive check readable, so PHPStan does not report it by default. An `else` that only throws does not count, and a comparison in an `if` that is followed only by a `throw` at the end of a function, method or block (but not of a closure) is treated the same way. A variable alone in such an `if` is still reported.
+There is one exception: a last `elseif` without an `else`, or a comparison that is the last condition in the last arm of a `match`, that is always true makes an exhaustive check readable, so PHPStan does not report it by default. An `else` that only throws does not count, and a comparison in an `if` that is followed only by a `throw` at the end of a function, method or block (but not of a closure) is treated the same way. A variable alone in such an `if` is still reported.
 
 This extension then hides its own messages that state this result, even if they contain advice as well:
 
