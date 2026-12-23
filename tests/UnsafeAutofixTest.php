@@ -8,6 +8,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
 use voku\PHPStan\Rules\ElseIfConditionBasicRule;
 use voku\PHPStan\Rules\IfConditionBasicRule;
+use voku\PHPStan\Rules\InlineVarWrongDelimiterRule;
 use voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule;
 use voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule;
 
@@ -116,6 +117,33 @@ final class UnsafeAutofixTest extends RuleTestCase
         static::assertSame(\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode'), $fixable[19]);
     }
 
+    /**
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public function provideFixedFixtures(): array
+    {
+        return [
+            'array in if' => ['IfConditionBasicRule', 'IfArrayTruthinessFixFixtures'],
+            'array in elseif' => ['ElseIfConditionBasicRule', 'ElseIfArrayTruthinessFixFixtures'],
+            'comment delimiter' => ['InlineVarWrongDelimiterRule', 'InlineVarFixtures'],
+        ];
+    }
+
+    /**
+     * @dataProvider provideFixedFixtures
+     */
+    public function testAutofixIsIdempotent(string $ruleName, string $fixture): void
+    {
+        if (!\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode')) {
+            static::markTestSkipped('PHPStan before 2.3.5 cannot execute rule fixes.');
+        }
+
+        $this->ruleUnderTest = $this->createRule($ruleName);
+
+        // the fixed output is a fixed point: a second fix pass must not change it
+        $this->fix(__DIR__ . '/fixtures/' . $fixture . '.php.fixed', __DIR__ . '/fixtures/' . $fixture . '.php.fixed');
+    }
+
     private function createRule(string $ruleName): Rule
     {
         switch ($ruleName) {
@@ -123,6 +151,8 @@ final class UnsafeAutofixTest extends RuleTestCase
                 return new IfConditionBasicRule([]);
             case 'ElseIfConditionBasicRule':
                 return new ElseIfConditionBasicRule([]);
+            case 'InlineVarWrongDelimiterRule':
+                return new InlineVarWrongDelimiterRule();
             case 'NoRedundantScalarCastOnTypedPropertyRule':
                 return new NoRedundantScalarCastOnTypedPropertyRule();
             case 'NoRedundantInlineVarOnTypedPropertyRule':
