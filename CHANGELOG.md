@@ -1,6 +1,6 @@
 # Changelog
 
-### Unreleased
+### 3.9.0 (2026-12-23)
 - do not offer the array-truthiness, scalar cast and inline `@var` autofixes inside a trait or when only PHPDoc proves the type, because `--fix` could turn working code into a `TypeError`; the findings themselves are still reported
 - do not offer the array-truthiness autofix for `$_SESSION` and `$http_response_header`, and the scalar cast autofix for a property that `__get()` may answer for or that is read from an undefined variable, from a property of `null`, `false` or anything else that is not an object, from an offset of anything that is neither an array nor an `ArrayAccess` object, or from a directly called `function () { ... }` without a return type
 - do not offer the scalar cast autofix behind a ternary or `match` if PHPStan ignores a branch that may be `null`, e.g. `(int) ($user->address ?: $fallback)->zip` with `?User $user` and `?Address $fallback`
