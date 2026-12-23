@@ -140,7 +140,13 @@ final class IfConditionHelper
 
         // -----------------------------------------------------------------------------------------
 
-        self::processCheckOnArray($type_1, $cond, $errors, $origNode, $scope);
+        // `match` and `switch` compare the array with an arm, which only checks its truth value for `$array == $boolOrNull`
+        if (
+            !$origNode instanceof Node\Expr\Match_
+            && (!$origNode instanceof Node\Stmt\Switch_ || self::isBooleanOrNull($type_2))
+        ) {
+            self::processCheckOnArray($type_1, $cond, $errors, $origNode, $scope);
+        }
 
         // -----------------------------------------------------------------------------------------
 
@@ -1158,6 +1164,12 @@ final class IfConditionHelper
         $nullTypeClassName = \PHPStan\Type\NullType::class;
 
         return $type instanceof $nullTypeClassName;
+    }
+
+    private static function isBooleanOrNull(?\PHPStan\Type\Type $type): bool
+    {
+        return $type !== null
+            && (new \PHPStan\Type\UnionType([new \PHPStan\Type\BooleanType(), new \PHPStan\Type\NullType()]))->isSuperTypeOf($type)->yes();
     }
 
     private static function extractSingleConstantStringType(?\PHPStan\Type\Type $type): ?\PHPStan\Type\Constant\ConstantStringType

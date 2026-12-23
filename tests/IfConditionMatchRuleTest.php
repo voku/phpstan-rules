@@ -140,6 +140,10 @@ final class IfConditionMatchRuleTest extends RuleTestCase
                 'Match_: Insane comparison between true and false.',
                 261,
             ],
+            [
+                'Match_: Insane comparison between false and false.',
+                325,
+            ],
         ];
     }
 }
