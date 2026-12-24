@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T13:16:32+00:00",
+    "reference": "execution-evidence:sha256:fff62c17fc6fc52019fb3f7e160fcefa0c29077dad2231ce231b08ea3862e163",
+    "run_id": "run:VPR-17:8488d8f7ea72e320",
+    "schema_version": "1.0",
+    "source_digest": "sha256:ef44fb4856a0b91a3092f8624c8d5f3db8400835ece0da21ec2c842eb3fb1ec4",
+    "source_reference": "workspace-file:tests/IfConditionRuleTest.php",
+    "stage_id": "build",
+    "task_id": "VPR-17"
+}

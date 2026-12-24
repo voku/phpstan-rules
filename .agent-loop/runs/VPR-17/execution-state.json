@@ -1,0 +1,273 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+    "history": [
+        {
+            "accepted_at": "2026-12-24T12:34:02+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T12:34:02+00:00",
+                "artifact_references": [],
+                "candidate_revision": "8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9",
+                "context_id": "vpr17-investigate-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "outcome": "completed",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:d4b8d906",
+                "summary": "Both mistakes are in IfConditionHelper::getLooseEqualResultForConstantArray(): isIterableAtLeastOnce() is used as yes/no although it can be maybe, and two arrays end in return false. Callers: processConstantArrayLooseComparison() and hasDeterministicConstantArrayLooseComparison(). 1,146 always-claims checked against PHP values: 207 wrong on the current code, 0 in a try-out.",
+                "task_id": "VPR-17",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-24T13:16:32+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T13:16:32+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:f151e2e0bbfeeedbdc596489c56b1b7d70ecf998755dd3e46f1be3331252b4ec",
+                    "execution-evidence:sha256:9f212007c565bbfbadb45fe2a1ef2beb7465396785cb468ac3353ccfb0f2be44",
+                    "execution-evidence:sha256:fff62c17fc6fc52019fb3f7e160fcefa0c29077dad2231ce231b08ea3862e163",
+                    "execution-evidence:sha256:198295ebe9fac70b9de92a1d43ed14258129a16d46027510fe32e5a8a2487aaf",
+                    "execution-evidence:sha256:412754e571e1c99edd32c0915a0f8a632d77554a3f6071a0b25ce3fac0e5ed05"
+                ],
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:f151e2e0bbfeeedbdc596489c56b1b7d70ecf998755dd3e46f1be3331252b4ec",
+                    "execution-evidence:sha256:9f212007c565bbfbadb45fe2a1ef2beb7465396785cb468ac3353ccfb0f2be44",
+                    "execution-evidence:sha256:fff62c17fc6fc52019fb3f7e160fcefa0c29077dad2231ce231b08ea3862e163",
+                    "execution-evidence:sha256:198295ebe9fac70b9de92a1d43ed14258129a16d46027510fe32e5a8a2487aaf",
+                    "execution-evidence:sha256:412754e571e1c99edd32c0915a0f8a632d77554a3f6071a0b25ce3fac0e5ed05"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "context_id": "vpr17-build-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "outcome": "completed",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:1c3cca93",
+                "summary": "A loose comparison with an array shape is called always true or always false only if that is so for every value: a shape that can be empty and two arrays that can be equal have no such message any more, a shape known to be non-empty has the right one. The whole type decides instead of the extracted constant array. New fixtures and expectations, CHANGELOG with old and new texts. Checked against real PHP results on PHPStan 2.4.1 and 2.1.56, with and without bleeding edge; suite and self-analysis pass on both; 12 of 12 mutations are noticed.",
+                "task_id": "VPR-17",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-24T13:16:48+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T13:16:48+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:9ca47be8a7a99483ba5f31bada64eefa400c16cbedb61c811e828935170b93f9",
+                    "execution-evidence:sha256:d723a5c47a0786c045ab61e1d11755c6f261b98eecb68a76010b9b8e93905a59"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "outcome": "pass",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:71e9cff7db9cb24927525d60983a6ac8868d025a7c7ec625a1128d336ce4973c",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-17",
+                "validation_references": [
+                    "execution-evidence:sha256:9ca47be8a7a99483ba5f31bada64eefa400c16cbedb61c811e828935170b93f9",
+                    "execution-evidence:sha256:d723a5c47a0786c045ab61e1d11755c6f261b98eecb68a76010b9b8e93905a59"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-24T13:16:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T13:16:51+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:433fd55d0b2d3942e4923b858852c9c94724f8b29bbd47daf54fd7318418c080",
+                    "execution-evidence:sha256:2404823313580bf6dbb7e053eb29a5fccb861dbb979e319ed6c02a2c598ed82e",
+                    "execution-evidence:sha256:7f76c76d54b875aa3d716228b15a300b009fa20bf39b310a65f86d96c132047a",
+                    "execution-evidence:sha256:94395a4dd46cfe7f7f8baebac75d3bf1fde5cf77aa3ecd3d7b16d06c7f94928e",
+                    "execution-evidence:sha256:11625316c8a9643d9caae87495c914bad91f47def14c017f90adeabaa24e6b68"
+                ],
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:433fd55d0b2d3942e4923b858852c9c94724f8b29bbd47daf54fd7318418c080",
+                    "execution-evidence:sha256:2404823313580bf6dbb7e053eb29a5fccb861dbb979e319ed6c02a2c598ed82e",
+                    "execution-evidence:sha256:7f76c76d54b875aa3d716228b15a300b009fa20bf39b310a65f86d96c132047a",
+                    "execution-evidence:sha256:94395a4dd46cfe7f7f8baebac75d3bf1fde5cf77aa3ecd3d7b16d06c7f94928e",
+                    "execution-evidence:sha256:11625316c8a9643d9caae87495c914bad91f47def14c017f90adeabaa24e6b68"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "context_id": "a889ab544704d128e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "observations": [
+                    "Right 'always false' claims are lost for a shape against a general array, e.g. list<string> == ['a' => 'x'], and PHPStan does not report them either (0 of 348 in the matrix). Covered by the contract's non-goal and named in the CHANGELOG.",
+                    "[] == $callable loses a right 'always false' (a callable is never an empty array). Named in contract and CHANGELOG; PHPStan 2.4.1 reports it itself, 2.1.56 does not.",
+                    "src/voku/PHPStan/Rules/IfConditionHelper.php:1401: the comment says 'without bleeding edge'; on 2.1.56 the order of the two checks also matters with bleeding edge. The comment is not wrong, only narrower than the facts.",
+                    "Existed before this change: On PHPStan 2.1.56 array{...} is read as array{}, so 184 matrix comparisons with it have wrong always-messages; the same messages exist in HEAD.",
+                    "Existed before this change: For an operand narrowed to never, 'array (...) in combination with non-array (*NEVER*) is not allowed.' is still reported, as in HEAD."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:a7620944",
+                "summary": "Final candidate confirmed: all five files match final17.sha; IfConditionHelper.php has identical tokens apart from comments; tests and fixtures equal the state I passed. The whole matrix (14,592 comparisons against real PHP results) with bleeding edge on 2.4.1 and 2.1.56 has exactly the same always-claims as without it: 0 wrong on 2.4.1, 184 on 2.1.56, all from array{...}, which that version reads as array{} (same in HEAD). None newly wrong compared with HEAD. Operands narrowed to never, templates and mixed subtypes give the same findings in both modes. The longer comment and the new CHANGELOG sentence about traits are true, checked by samples on both versions. Suite and self-analysis green on both. PHP 7.4 not run.",
+                "task_id": "VPR-17",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-24T13:16:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T13:16:51+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ba15c24d23fcc3250cd72a29947a71efc8644766d457febad5890c77805bee5b",
+                    "execution-evidence:sha256:aae18cf699d0f92977d3fb60fb2c5910548f0bf1cba89fded3c157f8542dae60",
+                    "execution-evidence:sha256:6024af0b0ca53fc7dcb21853177f9103ede454af22c42d8ae1ad4923834e4c71",
+                    "execution-evidence:sha256:2eb34f7685b7416b19314491dd967466b4ac151e98ad36a3229f1058b89e7c0b",
+                    "execution-evidence:sha256:db51183e1091c3e2306a1757538d6f7069bdc7e88428c785ca7f24efa51bce4d"
+                ],
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ba15c24d23fcc3250cd72a29947a71efc8644766d457febad5890c77805bee5b",
+                    "execution-evidence:sha256:aae18cf699d0f92977d3fb60fb2c5910548f0bf1cba89fded3c157f8542dae60",
+                    "execution-evidence:sha256:6024af0b0ca53fc7dcb21853177f9103ede454af22c42d8ae1ad4923834e4c71",
+                    "execution-evidence:sha256:2eb34f7685b7416b19314491dd967466b4ac151e98ad36a3229f1058b89e7c0b",
+                    "execution-evidence:sha256:db51183e1091c3e2306a1757538d6f7069bdc7e88428c785ca7f24efa51bce4d"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "context_id": "ab24c7ec29b065929",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "observations": [
+                    "src/voku/PHPStan/Rules/IfConditionHelper.php:1401-1402: 'without bleeding edge `array{}` accepts a non-empty shape with only optional keys' is true on both versions, but on PHPStan 2.1.56 array{} accepts it with bleeding edge, too. Only 2.4.1 with bleeding edge says no. The code is right in all four cases; only the comment is incomplete.",
+                    "The left-out expectation for a non-empty shape against [] would protect the order of the checks: with accepts() in front of the array check it fails on 2.1.56 (one of the two messages is lost) and passes only on 2.4.1. CI runs the suite on 2.1.56, too. Optional.",
+                    "Existed before this change: For a non-empty shape the message prints 'array{a?: string, b?: int} and true is always true' without 'non-empty', so it looks like the wrong message that this change removes. Same type text as in 3.10.1.",
+                    "[] == $callable is always false, and the extension no longer says so. Contract and CHANGELOG name callable; PHPStan 2.4.1 reports it from level 4, 2.1.56 does not.",
+                    "Existed before this change: PHPStan 2.1.56 reads array{...} as array{}, so array{a: string} == array{...} still says 'always false' there, as before; 2.4.1 is right (seen in the earlier rounds, not repeated)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:21f7480b",
+                "summary": "Checksums match; without comments and whitespace the code is token-identical to the state I passed, and tests and fixtures are identical, so the full suite was not repeated. The new CHANGELOG sentence is true on both versions. With bleeding edge the whole matrix (30 outer types x 66 operands x 5 forms) has the same findings per line and the same 'always' results as without it on PHPStan 2.4.1 and 2.1.56, none wrong against real PHP results (enum, static, never had no values); only type names differ on 2.4.1. The never samples equal 3.10.1 with bleeding edge, too. Not blocking: the new comment is incomplete for 2.1.56, where array{} accepts a non-empty shape with only optional keys also with bleeding edge, so the left-out expectation would protect the order of the checks there. Not run on real PHP 7.4 or 8.6.",
+                "task_id": "VPR-17",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-24T13:16:55+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-24T13:16:55+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "schema_version": "1.0",
+                "task_id": "VPR-17",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:c3e3919c2e266cf542ef89d1cfeed4c21deab7003330d370610f89476d396278",
+                    "execution-evidence:sha256:acc58d3f2e9c24fbd197de9521601d98ec133c6b24c8b128922527133d13d2e4"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+                "consistency_references": [
+                    "execution-evidence:sha256:585b7e724ba89fa90bdfa57c889172ebd32fcabd26c349d6c999a0ab9f282cf3"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+                "outcome": "pass",
+                "run_id": "run:VPR-17:8488d8f7ea72e320",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:b5800db984755d4f9716a099c7770f0f482cacbdfcde8413b6b399d918b5556d",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task VPR-17: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/phpstan-rules/.agent-loop/tasks\n[OK] board: task VPR-17 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:VPR-17:8488d8f7ea72e320 binds active Session 2026-12-24-vpr-17-r1-e8b2afc8 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phpstan-rules/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: VPR-17 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] php vendor/bin/phpunit -c phpunit.xml (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:ef21c6a04b6ebc9a85919707adbaf5a3ffb68610b6df2c43d9211347cf48a891)\n\n[REUSED] php vendor/bin/phpstan analyse (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:1db19cd4a8c8383d2eeff40de7039338f6174a60b10c8ae117f1e86c63f164df)",
+                "task_id": "VPR-17",
+                "validation_references": [
+                    "execution-evidence:sha256:c3e3919c2e266cf542ef89d1cfeed4c21deab7003330d370610f89476d396278",
+                    "execution-evidence:sha256:acc58d3f2e9c24fbd197de9521601d98ec133c6b24c8b128922527133d13d2e4"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:VPR-17:8488d8f7ea72e320",
+    "schema_version": "1.0",
+    "task_id": "VPR-17"
+}

@@ -1,0 +1,57 @@
+{
+    "acceptance_criteria": [
+        "A shape that can be empty, e.g. array{a?: string}, compared with false, true or null by == or != (in both orders) or as the subject of a switch: no message says \"always true\" or \"always false\" any more, because [] == false is true and [\"a\" => \"x\"] == false is not. The messages are the same as for array<string, string>, e.g. \"Condition between false and array{a?: string} are falsy, please do not mix types.\".",
+        "Two arrays that can be equal, e.g. $x == [\"a\" => \"x\"] for array{a: string} $x, are no longer reported with \"is always false, please do not mix types.\". The same holds if the other side only may be an array, such as callable. The message stays if one side is always empty and the other one never, e.g. $x == [].",
+        "The right messages stay: array{} and array{a: string} compared with false, true and null, and every shape compared with a number, a string or an object. No existing expectation of the test suite changes.",
+        "Each new expectation fails on the current code, on PHPStan 2.4.1 and on 2.1.56. The CHANGELOG names the messages that are gone and the ones that replace them, because baselines, ignoreErrors entries and @phpstan-ignore comments for them have to be updated."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-24T12:33:01+00:00",
+    "approved_by": "Lars Moelleken",
+    "approved_contract_sha256": "sha256:6acc7d00cb84613dd2a95622449d5fb79b88c658d872f4496f26ff4a028de971",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9",
+    "behavior_anchors": [],
+    "created_at": "2026-12-24T12:20:56+00:00",
+    "explanation_digest": "sha256:67abb1f3d00c9ff0c969906d4efc56d130f576dba37d634ec7c5c553e41316f4",
+    "goal": "The condition rules say that a loose comparison with an array shape is always true or always false only if that is so for every value of the two types.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Report two arrays that can never be equal although neither is empty, e.g. array{a: string} and [\"b\" => \"x\"]. The rule loses this message, because \"do not mix types\" is no reason for two arrays; PHPStan reports such comparisons itself from level 4 (equal.alwaysFalse).",
+        "Point 2 of the card: an array hint for an arm that is itself a comparison, e.g. switch ($items) { case $a == \"a\": }. No message is wrong there, one is only missing, and the code is very unusual.",
+        "Point 3 of the card: class and trait names with bytes that are not valid UTF-8.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "recorded_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/IfConditionHelper.php",
+        "tests/IfConditionRuleTest.php",
+        "tests/fixtures/IfConditionsRegressionFixtures.php",
+        "tests/fixtures/ArrayShapeComparisonFixtures.php",
+        "tests/IfConditionSwitchCaseRuleTest.php",
+        "tests/fixtures/IfConditionSwitchCaseRuleFixtures.php",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "approved",
+    "tags": [
+        "phpstan-2.4",
+        "regression"
+    ],
+    "task_id": "VPR-17",
+    "updated_at": "2026-12-24T12:33:01+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}

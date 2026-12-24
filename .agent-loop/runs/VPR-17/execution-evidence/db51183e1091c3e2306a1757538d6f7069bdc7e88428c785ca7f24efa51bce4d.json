@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9:73e45e6dd84e3ef78f67a2125375124b75ab02e3",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T13:16:51+00:00",
+    "reference": "execution-evidence:sha256:db51183e1091c3e2306a1757538d6f7069bdc7e88428c785ca7f24efa51bce4d",
+    "run_id": "run:VPR-17:8488d8f7ea72e320",
+    "schema_version": "1.0",
+    "source_digest": "sha256:5bd1a8f4bace84559498708aa02cc87452bad914bb48870cc7343018abe8d0e0",
+    "source_reference": "workspace-file:tests/fixtures/ArrayShapeComparisonFixtures.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-17"
+}

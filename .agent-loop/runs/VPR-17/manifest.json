@@ -1,0 +1,217 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-24T12:33:01+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "content_binding": {
+                "contract_sha256": "sha256:6acc7d00cb84613dd2a95622449d5fb79b88c658d872f4496f26ff4a028de971",
+                "status": "verified"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Code",
+            "source": {
+                "path": ".agent-loop/contracts/VPR-17/contract.json",
+                "sha256": "sha256:78c326394ccf246541b9bbc667aa97bcd242c0ebfa31fc7c78f0b8bccd130d8e"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "VPR-17",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:4f5eb2e4a6d692aee2eee1e64f8086b69756d26a7192a1d4b6490a3bc2321951"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan VPR-17 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:80c5c81617d17c54381cc48b18017b1462b6ff3c8a18f878446e52cd662f4eae",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-17:8488d8f7ea72e320",
+            "source": {
+                "path": ".agent-loop/runs/VPR-17/verification.json",
+                "sha256": "sha256:119a741daac674ce8d808f4ae1b0472271da7094e24614e7662aad22d8adde32"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "A shape that can be empty, e.g. array{a?: string}, compared with false, true or null by == or != (in both orders) or as the subject of a switch: no message says \"always true\" or \"always false\" any more, because [] == false is true and [\"a\" => \"x\"] == false is not. The messages are the same as for array<string, string>, e.g. \"Condition between false and array{a?: string} are falsy, please do not mix types.\".",
+                "Two arrays that can be equal, e.g. $x == [\"a\" => \"x\"] for array{a: string} $x, are no longer reported with \"is always false, please do not mix types.\". The same holds if the other side only may be an array, such as callable. The message stays if one side is always empty and the other one never, e.g. $x == [].",
+                "The right messages stay: array{} and array{a: string} compared with false, true and null, and every shape compared with a number, a string or an object. No existing expectation of the test suite changes.",
+                "Each new expectation fails on the current code, on PHPStan 2.4.1 and on 2.1.56. The CHANGELOG names the messages that are gone and the ones that replace them, because baselines, ignoreErrors entries and @phpstan-ignore comments for them have to be updated."
+            ],
+            "content_sha256": "sha256:6acc7d00cb84613dd2a95622449d5fb79b88c658d872f4496f26ff4a028de971",
+            "goal": "The condition rules say that a loose comparison with an array shape is always true or always false only if that is so for every value of the two types.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/VPR-17/contract.json",
+                "sha256": "sha256:78c326394ccf246541b9bbc667aa97bcd242c0ebfa31fc7c78f0b8bccd130d8e"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/VPR-17/contract.json",
+                "sha256": "sha256:78c326394ccf246541b9bbc667aa97bcd242c0ebfa31fc7c78f0b8bccd130d8e"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:77f5fc995dbc39d4717e4916835923d75b563248b32be0a5ffa45c42b529baf9",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/VPR-17/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-24T13:17:32+00:00",
+            "decided_by": "Claude Code",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-17:8488d8f7ea72e320",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/f1e09f3040cd4c42bd32ac665e33d92b3750fc230ffe4563193f2cf6aa3ccddb.json",
+                "sha256": "sha256:1d9a7ae423b53e88567457024b0dda11df578a0e2950ec056770213db329d972"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:60973e6c55826f899707602c800fe0119e551aa753e6c682f6f113975ba8e970",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:7cc96e1481d42620aa56997ae287e32425f65a881881f05ca5d6f71a2e842c0c"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/voku/PHPStan/Rules/IfConditionHelper.php",
+                    "reason": "hash"
+                },
+                {
+                    "path": "tests/IfConditionRuleTest.php",
+                    "reason": "hash"
+                },
+                {
+                    "path": "tests/fixtures/IfConditionSwitchCaseRuleFixtures.php",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 3,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-17:8488d8f7ea72e320",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "f7ac2641bd65e1915474ba3af6ef7f483bb95bcaea92e566e4553d3b8968ef0c",
+            "compilation_id": "compilation.VPR-17.2026-12-24-123303.83792c03",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "15d97c38facc314d35f845e3c29f2a0278d94eed265a608022ba888c2ced51e0",
+            "source": {
+                "path": ".agent-loop/recall/VPR-17/meta.json",
+                "sha256": "sha256:8870b144eb8b176db5a2adfa3547b13d77805084498078d74864044efee721ed"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/VPR-17/reviews/VPR-17.blindspots.json",
+                "sha256": "sha256:ab9cb40e2d746d4c53fb7499cd17db44d7a8e4e6b0ba85aa6ae400d7befe2f54"
+            },
+            "state": "ok"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "8ab23314b08c5de2524a4c1f923e0dc7f93dcbd9",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-24-vpr-17-r1-e8b2afc8",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-24-vpr-17-r1-e8b2afc8/session.json",
+                "sha256": "sha256:d263d75a387b5333148965639f3bfca42318f8cab7de18fc8d0999461bea8c68"
+            },
+            "state": "done",
+            "task_id": "VPR-17"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:80c5c81617d17c54381cc48b18017b1462b6ff3c8a18f878446e52cd662f4eae",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-17:8488d8f7ea72e320",
+            "source": {
+                "path": ".agent-loop/runs/VPR-17/verification.json",
+                "sha256": "sha256:119a741daac674ce8d808f4ae1b0472271da7094e24614e7662aad22d8adde32"
+            },
+            "source_session_id": "2026-12-24-vpr-17-r1-e8b2afc8",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:VPR-17:8488d8f7ea72e320",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "VPR-17"
+}
