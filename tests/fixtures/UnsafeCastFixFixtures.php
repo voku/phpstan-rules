@@ -124,4 +124,16 @@ final class UnsafeCastFixFixtures
             (int) (($flag ? $parent->next : $entity) ?: $entity->optional)->views,
         ];
     }
+
+    /**
+     * PHPStan takes `$row` for defined behind the first condition.
+     */
+    public function undefinedInANestedBranch(bool $flag, int $number, MagicGetPublicEntity $entity, MagicGetPublicEntity $other): int
+    {
+        if ($flag) {
+            $row = $entity;
+        }
+
+        return (int) ($row === $other ? ($number > 1 ? $entity : $row) : $entity)->views;
+    }
 }

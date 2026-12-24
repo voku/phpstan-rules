@@ -101,6 +101,22 @@ final class IfConditionMatchRuleTest extends RuleTestCase
                     'Match_: Insane comparison between true and false.',
                     247,
                 ],
+                [
+                    'Match_: Condition between 0 and bool are falsy, please do not mix types.',
+                    341,
+                ],
+                [
+                    'Match_: Do not compare objects directly, DateTimeImmutable and string found.',
+                    352,
+                ],
+                [
+                    'Match_: Do not compare objects directly, stdClass and string found.',
+                    357,
+                ],
+                [
+                    'Match_: Use a method to check the condition e.g. `$foo->value()` instead of `$foo`.',
+                    357,
+                ],
             ], self::looseComparisonFoldingErrors())
         );
     }

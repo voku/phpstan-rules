@@ -145,7 +145,7 @@ final class IfConditionHelper
             !$origNode instanceof Node\Expr\Match_
             && (!$origNode instanceof Node\Stmt\Switch_ || self::isBooleanOrNull($type_2))
         ) {
-            self::processCheckOnArray($type_1, $cond, $errors, $origNode, $scope);
+            self::processCheckOnArray($type_1, $type_2, $cond, $errors, $origNode, $scope);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -343,6 +343,8 @@ final class IfConditionHelper
         }
 
         if (
+            !self::isArm($origNode)
+            &&
             (
                 self::hasConstantStringValue($type_1, '')
                 ||
@@ -458,8 +460,6 @@ final class IfConditionHelper
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\NotIdentical
             ||
-            $cond instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
-            ||
             self::isCoalesceOfTheOperands($cond, $origNode)
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\BooleanAnd
@@ -501,6 +501,8 @@ final class IfConditionHelper
             &&
             (
                 !($cond instanceof BinaryOp)
+                ||
+                $cond instanceof BinaryOp\Coalesce // one of two values, only checked as an arm
                 ||
                 $cond instanceof BinaryOp\Pipe // a call that returns an enum
             )
@@ -892,11 +894,13 @@ final class IfConditionHelper
 
     /**
      * @param \PHPStan\Type\Type|null $type_1
+     * @param \PHPStan\Type\Type|null $type_2
      * @param Node $cond
      * @param array<int, \PHPStan\Rules\RuleError> $errors
      */
     private static function processCheckOnArray(
         ?\PHPStan\Type\Type $type_1,
+        ?\PHPStan\Type\Type $type_2,
         Node                $cond,
         array               &$errors,
         Node $origNode,
@@ -944,13 +948,13 @@ final class IfConditionHelper
         $arrayTypes = $type_1->getArrays();
         if ($arrayTypes !== []) {
             foreach ($arrayTypes as $type_1_inner) {
-                $errors = self::checkOnArrayInner($type_1_inner, $origNode, $cond, $errors, $fixableArray);
+                $errors = self::checkOnArrayInner($type_1_inner, $type_2, $origNode, $cond, $errors, $fixableArray);
             }
 
             return;
         }
 
-        $errors = self::checkOnArrayInner($type_1, $origNode, $cond, $errors, $fixableArray);
+        $errors = self::checkOnArrayInner($type_1, $type_2, $origNode, $cond, $errors, $fixableArray);
     }
 
     /**
@@ -1044,7 +1048,7 @@ final class IfConditionHelper
         Node                $origNode
     ): void
     {
-        if ($cond instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce) {
+        if ($cond instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce && !self::isArm($origNode)) {
             return;
         }
 
@@ -1234,6 +1238,14 @@ final class IfConditionHelper
             return;
         }
 
+        // `match` compares with `===`, so nothing here is loosely equal
+        if ($origNode instanceof Node\Expr\Match_) {
+            return;
+        }
+
+        // `switch` compares with `==`, also if the arm itself contains `!=`
+        $isEqual = $cond instanceof \PhpParser\Node\Expr\BinaryOp\Equal || $origNode instanceof Node\Stmt\Switch_;
+
         $type_1ConstantArray = self::extractSingleConstantArrayType($type_1);
         if ($type_1ConstantArray === null) {
             return;
@@ -1250,14 +1262,14 @@ final class IfConditionHelper
                 ? self::buildDeterministicConstantArrayLooseBoolOrNullComparisonMessage(
                     $type_1ConstantArray,
                     $type_2,
-                    $cond instanceof \PhpParser\Node\Expr\BinaryOp\Equal,
+                    $isEqual,
                     $equalResult
                 )
                 : sprintf(
                     'Condition between %s and %s is always %s, please do not mix types.',
                     $type_1ConstantArray->describe(VerbosityLevel::value()),
                     $type_2 !== null ? $type_2->describe(VerbosityLevel::value()) : 'null',
-                    $cond instanceof \PhpParser\Node\Expr\BinaryOp\Equal
+                    $isEqual
                         ? ($equalResult ? 'true' : 'false')
                         : ($equalResult ? 'false' : 'true')
                 ),
@@ -1438,12 +1450,13 @@ final class IfConditionHelper
 
     /**
      * @param \PHPStan\Type\Type|null $type_1
+     * @param \PHPStan\Type\Type|null $type_2
      * @param Node $origNode
      * @param Node $cond
      * @param array<int, \PHPStan\Rules\RuleError> $errors
      * @return array<int, \PHPStan\Rules\RuleError>
      */
-    private static function checkOnArrayInner(?\PHPStan\Type\Type $type_1, Node $origNode, Node $cond, array $errors, bool $fixableArray = false): array
+    private static function checkOnArrayInner(?\PHPStan\Type\Type $type_1, ?\PHPStan\Type\Type $type_2, Node $origNode, Node $cond, array $errors, bool $fixableArray = false): array
     {
         if (!$type_1) {
             return $errors;
@@ -1452,24 +1465,31 @@ final class IfConditionHelper
         if ($type_1->isArray()->yes()) {
             if ($type_1->isIterableAtLeastOnce()->yes()) {
                 $errors[] = self::buildErrorMessage($origNode, 'Non-empty array is never empty.', $cond->getAttribute('startLine'));
-            } elseif ($cond instanceof Node\Expr\BooleanNot) {
-                $errors[] = self::buildArrayTruthinessError(
-                    $origNode,
-                    $cond,
-                    'Use a function e.g. `count($foo) === 0` instead of `!$foo`.',
-                    $fixableArray
-                );
             } else {
                 $errors[] = self::buildArrayTruthinessError(
                     $origNode,
                     $cond,
-                    'Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    self::arrayTruthinessMessage($type_2, $origNode, $cond),
                     $fixableArray
                 );
             }
         }
 
         return $errors;
+    }
+
+    private static function arrayTruthinessMessage(?\PHPStan\Type\Type $type_2, Node $origNode, Node $cond): string
+    {
+        // `switch` compares the array with the arm: `case !$flag` does not negate it, and `case null` stands for an empty one
+        if ($origNode instanceof Node\Stmt\Switch_) {
+            return $type_2 !== null && $type_2->toBoolean()->isFalse()->yes()
+                ? sprintf('Use a function e.g. `count($foo) === 0` instead of `$foo == %s`.', $type_2->isNull()->yes() ? 'null' : 'false')
+                : 'Use a function e.g. `count($foo) > 0` instead of `$foo`.';
+        }
+
+        return $cond instanceof Node\Expr\BooleanNot
+            ? 'Use a function e.g. `count($foo) === 0` instead of `!$foo`.'
+            : 'Use a function e.g. `count($foo) > 0` instead of `$foo`.';
     }
 
     /**
@@ -1528,8 +1548,15 @@ final class IfConditionHelper
     private static function isCoalesceOfTheOperands(Node $cond, Node $origNode): bool
     {
         return ($cond instanceof BinaryOp\Coalesce || $cond instanceof Node\Expr\AssignOp\Coalesce)
-            && !$origNode instanceof Node\Stmt\Switch_
-            && !$origNode instanceof Node\Expr\Match_;
+            && !self::isArm($origNode);
+    }
+
+    /**
+     * An arm is compared with the subject, so an operator in the arm does not say how.
+     */
+    private static function isArm(Node $origNode): bool
+    {
+        return $origNode instanceof Node\Stmt\Switch_ || $origNode instanceof Node\Expr\Match_;
     }
 
     /**

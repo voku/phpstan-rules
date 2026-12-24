@@ -325,3 +325,37 @@ $result = match (false) {
     $customer == false => 'Condition not met',
     default => null,
 };
+
+// `$subject === $arm` compares the value of the arm, whatever operator the arm contains
+/** @return array<int, int> */
+function matchOperatorInAnArm(string $name, ?string $label, \DateTimeImmutable $date, \stdClass $object): array
+{
+    return [
+        // OK: the arm is a comparison of its own
+        match (false) {
+            $name != 'a' => 1,
+            default => 2,
+        },
+        // Error, but not because of a double negation
+        match (0) {
+            $name != 'a' => 1,
+            default => 2,
+        },
+        // OK: an array is never identical to a bool, and no loose comparison is involved
+        match (['foo']) {
+            1 == 1 => 1,
+            1 != 1 => 2,
+            default => 3,
+        },
+        // Error: the arm is `$label` or 'x'
+        match ($date) {
+            $label ?? 'x' => 1,
+            default => 2,
+        },
+        // Error: the object has a method for this
+        match ($object) {
+            $label ?? 'x' => 1,
+            default => 2,
+        },
+    ];
+}

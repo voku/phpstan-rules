@@ -100,7 +100,7 @@ final class IfConditionSwitchCaseRuleTest extends RuleTestCase
                     406,
                 ],
                 [
-                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    'Switch_: Use a function e.g. `count($foo) === 0` instead of `$foo == null`.',
                     412,
                 ],
                 [
@@ -108,8 +108,40 @@ final class IfConditionSwitchCaseRuleTest extends RuleTestCase
                     418,
                 ],
                 [
-                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    'Switch_: Use a function e.g. `count($foo) === 0` instead of `$foo == false`.',
                     424,
+                ],
+                [
+                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    441,
+                ],
+                [
+                    'Switch_: Use a function e.g. `count($foo) === 0` instead of `$foo == false`.',
+                    447,
+                ],
+                [
+                    'Switch_: Condition between 0 and bool are falsy, please do not mix types.',
+                    459,
+                ],
+                [
+                    'Switch_: Condition between array{\'foo\'} and false is always false, because only empty arrays are loosely equal to false. Use a function e.g. `count($foo) === 0` instead of `$foo == false`.',
+                    465,
+                ],
+                [
+                    'Switch_: Do not compare objects directly, DateTimeImmutable and string found.',
+                    471,
+                ],
+                [
+                    'Switch_: Do not compare objects directly, stdClass and string found.',
+                    477,
+                ],
+                [
+                    'Switch_: Use a method to check the condition e.g. `$foo->value()` instead of `$foo`.',
+                    477,
+                ],
+                [
+                    'Switch_: Condition between array{} and false is always true, because empty arrays are loosely equal to false. Use a function e.g. `count($foo) === 0` instead of `$foo == false`.',
+                    483,
                 ],
             ], self::looseComparisonFoldingErrors())
         );

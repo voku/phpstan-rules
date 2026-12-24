@@ -55,7 +55,7 @@ final class UnsafeAutofixTest extends RuleTestCase
             'cast of a property behind __get(), of a variable that may be undefined, of a non-object or of an ignored branch' => [
                 'NoRedundantScalarCastOnTypedPropertyRule',
                 [__DIR__ . '/fixtures/UnsafeCastFixFixtures.php'],
-                [14, 22, 31, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 61, 69, 86, 96, 106, 117, 118, 119, 120, 121, 122, 123, 124],
+                [14, 22, 31, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 61, 69, 86, 96, 106, 117, 118, 119, 120, 121, 122, 123, 124, 137],
             ],
             'inline @var on a PHPDoc-only receiver' => ['NoRedundantInlineVarOnTypedPropertyRule', $phpDocOnly, [68]],
         ];

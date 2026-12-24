@@ -26,6 +26,15 @@ trait EnumsOfUsingClasses
     {
         return self::STATUS == 1;
     }
+
+    // no error: `match` compares two enums, although only `??` tells which one
+    public function caseOrDefault(?EnumsOfUsingClassesStatus $status): int
+    {
+        return match (self::DEFAULT_STATUS) {
+            $status ?? EnumsOfUsingClassesStatus::Active => 1,
+            default => 2,
+        };
+    }
 }
 
 enum EnumsOfUsingClassesStatus

@@ -355,7 +355,8 @@ final class TraitContextComparisonCollector implements Collector
 
     /**
      * Two constants and whether they are equal, or null if at least one side is no constant. They are not taken from the
-     * message, because PHPStan shortens long constants there.
+     * message, because PHPStan shortens long constants there. As a hash, because the worker processes of PHPStan send this
+     * as JSON without the bytes that are not valid UTF-8.
      *
      * @return Constants
      */
@@ -372,7 +373,7 @@ final class TraitContextComparisonCollector implements Collector
 
         $comparison = $isStrict ? new Expr\BinaryOp\Identical($left, $right) : new Expr\BinaryOp\Equal($left, $right);
 
-        return [$leftValue . ' ' . $rightValue, self::isAlways(true, $comparison, $scope)];
+        return [\md5($leftValue . ' ' . $rightValue), self::isAlways(true, $comparison, $scope)];
     }
 
     private static function constantValue(Type $type): ?string
