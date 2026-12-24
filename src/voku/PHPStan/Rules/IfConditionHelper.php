@@ -1247,11 +1247,11 @@ final class IfConditionHelper
         $isEqual = $cond instanceof \PhpParser\Node\Expr\BinaryOp\Equal || $origNode instanceof Node\Stmt\Switch_;
 
         $type_1ConstantArray = self::extractSingleConstantArrayType($type_1);
-        if ($type_1ConstantArray === null) {
+        if ($type_1 === null || $type_1ConstantArray === null) {
             return;
         }
 
-        $equalResult = self::getLooseEqualResultForConstantArray($type_1ConstantArray, $type_2);
+        $equalResult = self::getLooseEqualResultForConstantArray($type_1, $type_2);
         if ($equalResult === null) {
             return;
         }
@@ -1282,12 +1282,17 @@ final class IfConditionHelper
         ?\PHPStan\Type\Type $otherType
     ): bool
     {
-        $constantArrayType = self::extractSingleConstantArrayType($arrayType);
-        if ($constantArrayType === null || !self::isDeterministicConstantArrayLooseBoolOrNullComparison($otherType)) {
+        if (
+            $arrayType === null
+            ||
+            self::extractSingleConstantArrayType($arrayType) === null
+            ||
+            !self::isDeterministicConstantArrayLooseBoolOrNullComparison($otherType)
+        ) {
             return false;
         }
 
-        return self::getLooseEqualResultForConstantArray($constantArrayType, $otherType) !== null;
+        return self::getLooseEqualResultForConstantArray($arrayType, $otherType) !== null;
     }
 
     private static function isDeterministicConstantArrayLooseBoolOrNullComparison(?\PHPStan\Type\Type $type): bool
@@ -1351,8 +1356,11 @@ final class IfConditionHelper
         return $isEqualComparison ? 'count($foo) === 0' : 'count($foo) > 0';
     }
 
+    /**
+     * @param \PHPStan\Type\Type $arrayType the whole type of the constant array, because only this one says if it is known to be non-empty
+     */
     private static function getLooseEqualResultForConstantArray(
-        \PHPStan\Type\Constant\ConstantArrayType $constantArrayType,
+        \PHPStan\Type\Type $arrayType,
         ?\PHPStan\Type\Type $type
     ): ?bool
     {
@@ -1364,7 +1372,7 @@ final class IfConditionHelper
             $result = null;
 
             foreach ($type->getTypes() as $innerType) {
-                $innerResult = self::getLooseEqualResultForConstantArray($constantArrayType, $innerType);
+                $innerResult = self::getLooseEqualResultForConstantArray($arrayType, $innerType);
                 if ($innerResult === null) {
                     return null;
                 }
@@ -1383,16 +1391,25 @@ final class IfConditionHelper
             return $result;
         }
 
-        if ($type->accepts($constantArrayType, true)->yes()) {
+        $isNonEmpty = $arrayType->isIterableAtLeastOnce();
+
+        // two arrays can be equal, unless one is always empty and the other one never
+        if (!$type->isArray()->no()) {
+            return !$isNonEmpty->maybe() && $isNonEmpty->equals($type->isIterableAtLeastOnce()->negate()) ? false : null;
+        }
+
+        // e.g. `never`, which accepts everything: PHPStan takes the code for unreachable; only for non-arrays,
+        // because without bleeding edge `array{}` accepts a non-empty shape with only optional keys
+        if ($type->accepts($arrayType, true)->yes()) {
             return null;
         }
 
         if (self::isNullType($type) || $type->isFalse()->yes()) {
-            return $constantArrayType->isIterableAtLeastOnce()->no();
+            return $isNonEmpty->maybe() ? null : $isNonEmpty->no();
         }
 
         if ($type->isTrue()->yes()) {
-            return $constantArrayType->isIterableAtLeastOnce()->yes();
+            return $isNonEmpty->maybe() ? null : $isNonEmpty->yes();
         }
 
         if ($type->isBoolean()->yes()) {

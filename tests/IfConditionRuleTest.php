@@ -620,6 +620,53 @@ final class IfConditionRuleTest extends RuleTestCase
         );
     }
 
+    public function testArrayShapesThatMayBeEmptyOrEqual(): void
+    {
+        $this->analyse(
+            [
+                __DIR__ . '/fixtures/ArrayShapeComparisonFixtures.php',
+            ],
+            [
+                [
+                    'Equal: Condition between false and array{a?: string} are falsy, please do not mix types.',
+                    19,
+                ],
+                [
+                    'Equal: Use a function e.g. `count($foo) === 0` instead of `$foo == false`.',
+                    19,
+                ],
+                [
+                    'Equal: Condition between true and array{a?: string} are falsy, please do not mix types.',
+                    31,
+                ],
+                [
+                    'Equal: Use a function e.g. `count($foo) > 0` instead of `$foo == true`.',
+                    31,
+                ],
+                [
+                    'Equal: Yoda condition is not allowed here.',
+                    31,
+                ],
+                [
+                    'NotEqual: Condition between null and array{a?: string, b?: int} are falsy, please do not mix types.',
+                    43,
+                ],
+                [
+                    'NotEqual: Possible insane comparison between null and array{a?: string, b?: int}.',
+                    43,
+                ],
+                [
+                    'Equal: Condition between array{a?: string, b?: int} and true is always true, because non-empty arrays are loosely equal to true. Use a function e.g. `count($foo) > 0` instead of `$foo == true`.',
+                    107,
+                ],
+                [
+                    'Equal: Do not compare boolean and non-empty-array.',
+                    107,
+                ],
+            ]
+        );
+    }
+
     /**
      * @requires PHP 8.1
      */
