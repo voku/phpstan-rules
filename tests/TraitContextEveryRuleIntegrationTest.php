@@ -7,7 +7,9 @@ namespace voku\PHPStan\Rules\Test;
 use PHPStan\Analyser\Analyser;
 use PHPStan\Analyser\AnalyserResultFinalizer;
 use PHPStan\Analyser\Error;
+use PHPStan\Analyser\NodeScopeResolver;
 use PHPStan\File\FileHelper;
+use PHPStan\Php\PhpVersion;
 use PHPStan\Testing\PHPStanTestCase;
 
 /**
@@ -191,15 +193,21 @@ final class TraitContextEveryRuleIntegrationTest extends PHPStanTestCase
 
     public function testAMagicClassStillReachesTheCodeBehindIsset(): void
     {
-        static::assertSame([
+        /** @var PhpVersion $phpVersion */
+        $phpVersion = self::getContainer()->getByType(PhpVersion::class);
+        // `0 == 'foo'` is true in PHP 7, so the whole condition is not always false there
+        $wholeCondition = $phpVersion->getVersionId() < 80000 ? [] : [
             // PHPStan takes `&&` for always false in the magic class, too
             '31 voku.BooleanAnd BooleanAnd: Condition between bool and false are always false. Reported in context of class CodeBehindIssetMagic.',
             '31 voku.BooleanAnd BooleanAnd: Condition between true and false are always false. Reported in context of class CodeBehindIssetDeclared.',
             '31 voku.BooleanAndNode BooleanAndNode: Condition between bool and false are always false. Reported in context of class CodeBehindIssetMagic.',
             '31 voku.BooleanAndNode BooleanAndNode: Condition between true and false are always false. Reported in context of class CodeBehindIssetDeclared.',
+        ];
+
+        static::assertSame(\array_merge($wholeCondition, [
             "51 voku.Equal Equal: Condition between 'foo' and int are falsy, please do not mix types.",
             "51 voku.Equal Equal: Possible insane comparison between 'foo' and int.",
-        ], $this->findings('CodeBehindIsset'));
+        ]), $this->findings('CodeBehindIsset'));
     }
 
     public function testTextsAboutATruthValueAreOfOneKind(): void
@@ -218,7 +226,7 @@ final class TraitContextEveryRuleIntegrationTest extends PHPStanTestCase
 
     public function testOnlyTheConstantsThatDecideMustBeTheSame(): void
     {
-        static::assertSame([
+        static::assertSame(\array_merge([
             '15 voku.BooleanAnd',
             '15 voku.BooleanAndNode',
             '21 voku.BooleanAnd',
@@ -229,10 +237,9 @@ final class TraitContextEveryRuleIntegrationTest extends PHPStanTestCase
             '30 voku.NotIdentical',
             '38 voku.Equal',
             '38 voku.Switch',
-            '50 voku.BooleanAnd',
-            '50 voku.BooleanAndNode',
+        ], $this->knowsTheOperandBefore() ? ['50 voku.BooleanAnd', '50 voku.BooleanAndNode'] : [], [
             '50 voku.Identical',
-        ], $this->linesAndIdentifiers('DecidingOperands'));
+        ]), $this->linesAndIdentifiers('DecidingOperands'));
     }
 
     /**
@@ -420,6 +427,19 @@ final class TraitContextEveryRuleIntegrationTest extends PHPStanTestCase
             '72 voku.Concat Concat: Do not compare objects directly, stdClass and string found.',
             '72 voku.Concat Concat: string (string) in combination with non-string (stdClass) is not allowed.',
         ];
+    }
+
+    /**
+     * PHPStan 2.1.56 needs fibers, i.e. PHP 8.1, to give a rule for `$number === 1 && $number === 2` the type that
+     * `$number` has in the second operand. Without them the rule has no finding for an `int`, not even outside of a trait.
+     * PHPStan 2.4.1 has no such class any more and always knows the type.
+     */
+    private function knowsTheOperandBefore(): bool
+    {
+        $fiberResolver = 'PHPStan\Analyser\Fiber\FiberNodeScopeResolver';
+
+        return !\class_exists($fiberResolver)
+            || \is_a(self::getContainer()->getByType(NodeScopeResolver::class), $fiberResolver);
     }
 
     /**
