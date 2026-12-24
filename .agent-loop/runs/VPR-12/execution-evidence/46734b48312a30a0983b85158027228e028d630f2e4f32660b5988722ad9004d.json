@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:b87d3f8f37231fe1f0c6ac0520b6d2d588e15027",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1c40f9494c91326073cacae718f6c5d8c027bb8717eb7ff007cbaf7abc5cba87",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T01:48:34+00:00",
+    "reference": "execution-evidence:sha256:46734b48312a30a0983b85158027228e028d630f2e4f32660b5988722ad9004d",
+    "run_id": "run:VPR-12:18684b2147bf6102",
+    "schema_version": "1.0",
+    "source_digest": "sha256:6eb436a8d50b76211b7c077626493318f4e4a9f3927f32747a18287aca57951e",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/ExtendedAssignOpRule.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-12"
+}

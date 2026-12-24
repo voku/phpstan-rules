@@ -140,7 +140,13 @@ final class IfConditionHelper
 
         // -----------------------------------------------------------------------------------------
 
-        self::processCheckOnArray($type_1, $cond, $errors, $origNode, $scope);
+        // `match` and `switch` compare the array with an arm, which only checks its truth value for `$array == $boolOrNull`
+        if (
+            !$origNode instanceof Node\Expr\Match_
+            && (!$origNode instanceof Node\Stmt\Switch_ || self::isBooleanOrNull($type_2))
+        ) {
+            self::processCheckOnArray($type_1, $cond, $errors, $origNode, $scope);
+        }
 
         // -----------------------------------------------------------------------------------------
 
@@ -176,11 +182,13 @@ final class IfConditionHelper
     }
 
     /**
+     * The object checks for every comparison in an arm of `match` or `switch`.
+     *
      * @param array<int, class-string> $classesNotInIfConditions
      *
-     * @return array<int, \PHPStan\Rules\RuleError>
+     * @return list<array{BinaryOp, array<int, \PHPStan\Rules\RuleError>}>
      */
-    public static function processNestedObjectComparisons(
+    public static function nestedObjectComparisons(
         Node                $cond,
         Scope               $scope,
         array               $classesNotInIfConditions,
@@ -193,12 +201,13 @@ final class IfConditionHelper
             $nodeFinder = new NodeFinder();
         }
 
-        $errors = [];
+        $comparisons = [];
 
         /** @var array<int, BinaryOp> $binaryOps */
         $binaryOps = $nodeFinder->findInstanceOf($cond, BinaryOp::class);
 
         foreach ($binaryOps as $binaryOp) {
+            $errors = [];
             $leftType = $scope->getType($binaryOp->left);
             $rightType = $scope->getType($binaryOp->right);
 
@@ -211,25 +220,21 @@ final class IfConditionHelper
             ) {
                 self::processObjectMethodUsageForComparison($leftType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
                 self::processObjectMethodUsageForComparison($rightType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
-
-                continue;
-            }
-
-            if (
-                $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
-                ||
-                $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Concat
-                ||
-                $binaryOp instanceof BinaryOp\Pipe
+            } elseif (
+                !$binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
+                &&
+                !$binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Concat
+                &&
+                !$binaryOp instanceof BinaryOp\Pipe
             ) {
-                continue;
+                self::processObjectComparison($leftType, $rightType, $binaryOp, $errors, $origNode, $reflectionProvider);
+                self::processObjectComparison($rightType, $leftType, $binaryOp, $errors, $origNode, $reflectionProvider);
             }
 
-            self::processObjectComparison($leftType, $rightType, $binaryOp, $errors, $origNode, $reflectionProvider);
-            self::processObjectComparison($rightType, $leftType, $binaryOp, $errors, $origNode, $reflectionProvider);
+            $comparisons[] = [$binaryOp, $errors];
         }
 
-        return self::deduplicateErrors($errors);
+        return $comparisons;
     }
 
     /**
@@ -398,7 +403,7 @@ final class IfConditionHelper
         Node                $origNode
     ): void
     {
-        if (!$type_1 || self::isWordOperator($cond)) {
+        if (!$type_1 || self::isWordOperator($cond) || self::isCoalesceOfTheOperands($cond, $origNode)) {
             return;
         }
 
@@ -454,6 +459,8 @@ final class IfConditionHelper
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\NotIdentical
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
+            ||
+            self::isCoalesceOfTheOperands($cond, $origNode)
             ||
             $cond instanceof \PhpParser\Node\Expr\BinaryOp\BooleanAnd
             ||
@@ -1160,6 +1167,12 @@ final class IfConditionHelper
         return $type instanceof $nullTypeClassName;
     }
 
+    private static function isBooleanOrNull(?\PHPStan\Type\Type $type): bool
+    {
+        return $type !== null
+            && (new \PHPStan\Type\UnionType([new \PHPStan\Type\BooleanType(), new \PHPStan\Type\NullType()]))->isSuperTypeOf($type)->yes();
+    }
+
     private static function extractSingleConstantStringType(?\PHPStan\Type\Type $type): ?\PHPStan\Type\Constant\ConstantStringType
     {
         if ($type === null) {
@@ -1506,6 +1519,17 @@ final class IfConditionHelper
                 }
             )
             ->build();
+    }
+
+    /**
+     * `$a ?? $b` and `$a ??= $b` choose a value, they do not compare the two. In `switch` and `match` they are only the
+     * arm, which is compared with the subject.
+     */
+    private static function isCoalesceOfTheOperands(Node $cond, Node $origNode): bool
+    {
+        return ($cond instanceof BinaryOp\Coalesce || $cond instanceof Node\Expr\AssignOp\Coalesce)
+            && !$origNode instanceof Node\Stmt\Switch_
+            && !$origNode instanceof Node\Expr\Match_;
     }
 
     /**

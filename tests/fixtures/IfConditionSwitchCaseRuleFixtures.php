@@ -370,3 +370,60 @@ switch (true) {
         // ...
         break;
 }
+
+/**
+ * Only `$items == $boolOrNull` checks the truth value of an array subject.
+ *
+ * @param array<int, string>           $items
+ * @param non-empty-array<int, string> $nonEmpty
+ */
+function switchArraySubject(array $items, array $nonEmpty, bool $flag, ?bool $maybe, string $name, ?string $label): int
+{
+    // OK
+    switch ($items) {
+        case []:
+            return 1;
+        case ['foo']:
+            return 2;
+        case $name:
+            return 9;
+        case $label:
+            return 10;
+        default:
+            break;
+    }
+
+    // OK
+    switch ($nonEmpty) {
+        case ['foo']:
+            return 3;
+        default:
+            break;
+    }
+
+    // Error
+    switch ($items) {
+        case $flag:
+            return 4;
+    }
+
+    // Error
+    switch ($items) {
+        case null:
+            return 5;
+    }
+
+    // Error
+    switch ($items) {
+        case $maybe:
+            return 6;
+    }
+
+    // Error
+    switch ($nonEmpty) {
+        case false:
+            return 7;
+    }
+
+    return 8;
+}

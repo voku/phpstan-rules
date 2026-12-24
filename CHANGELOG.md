@@ -1,5 +1,19 @@
 # Changelog
 
+### 3.10.0 (2026-12-24)
+- do not report an array that `match` or `switch` compares with an arm as if it was used as a truth value, e.g. `match ($items) { [] => ... }`; `switch` keeps the hint for an arm of type `bool` or `null`, because `$items == true` checks the truth value
+- do not report `??` and `??=` as comparisons any more, e.g. "Coalesce: Do not compare objects directly" for `$this->logger ??= new Logger()` or "Do not compare boolean and string." for `$options['debug'] ?? 'default'`; `@phpstan-ignore` comments and baseline entries for these messages have to be removed
+  - an arm of `switch` or `match` is still compared with the subject, e.g. `case $a ?? 'x':`
+  - the message was wrong for `"\0" === $key[0] ?? ''`, too, but this code means `("\0" === $key[0]) ?? ''`; PHPStan reports such a left side from level 4
+- do not offer the scalar cast autofix in more expressions that may read `null` although PHPStan does not say so: the right side of `??` and `??=`, a directly called choice between closures, a branch that has only a part of an intersection type, `?->` on a value that is only according to PHPDoc not `null`, and an array literal that is read directly
+- report a finding of the ternary, `match`, `switch`, boolean and basic `if` / `elseif` rules in a trait only once, and only if every using class has a finding of this kind, as it was already the case for binary and assignment operators
+  - the finding now belongs to the file of the trait: **regenerate your baseline** if it has such findings, and use the path of the trait instead of the using class in `ignoreErrors`; a `@phpstan-ignore` comment in the trait needs the identifier once per message
+  - findings are no longer lost if the messages of the using classes differ only in their types, or if one using class cannot reach the code because of `$this instanceof Foo`; if the types differ, the tip of the message names a using class; only the advice about double negative conditions, which names a cast, still has to be the same everywhere
+  - two compared constants, e.g. `self::TYPE === 1`, have to be the same in every using class, or a message that names their values is not reported
+  - if you register single rules without `rules.neon`, replace your entry of `TraitContextComparisonCollector` with the one from there (its arguments changed), and add the one of `TraitContextComparisonRule`; `TraitContextAssignOpCollector` is no longer used and deprecated
+  - for own rules that use the helper: `IfConditionHelper::processNestedObjectComparisons()` is now `nestedObjectComparisons()` and returns the findings of each comparison
+- fix the internal error "File ... does not exist" in `TraitContextComparisonRule` if PHPStan reuses its result cache after the project was moved to another directory
+
 ### 3.9.0 (2026-12-23)
 - do not offer the array-truthiness, scalar cast and inline `@var` autofixes inside a trait or when only PHPDoc proves the type, because `--fix` could turn working code into a `TypeError`; the findings themselves are still reported
 - do not offer the array-truthiness autofix for `$_SESSION` and `$http_response_header`, and the scalar cast autofix for a property that `__get()` may answer for or that is read from an undefined variable, from a property of `null`, `false` or anything else that is not an object, from an offset of anything that is neither an array nor an `ArrayAccess` object, or from a directly called `function () { ... }` without a return type

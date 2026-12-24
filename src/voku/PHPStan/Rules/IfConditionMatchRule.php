@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<Node\Expr\Match_>
+ * @implements TraitContextArmsRule<Node\Expr\Match_>
  */
-final class IfConditionMatchRule implements Rule
+final class IfConditionMatchRule implements TraitContextArmsRule
 {
     /**
      * @var array<int, class-string>
@@ -66,53 +65,68 @@ final class IfConditionMatchRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
-        $errors = [];
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
+
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
+        return IfConditionHelper::deduplicateErrors(
+            \array_merge([], ...\array_column($this->findErrorsOfComparisons($node, $scope, $withHiddenErrors), 2))
+        );
+    }
+
+    public function findErrorsOfComparisons(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
+        $comparisons = [];
 
         foreach ($node->arms as $arm) {
-            if ($arm->conds === null) {
-                continue;
-            }
-
-            foreach ($arm->conds as $case) {
-                $caseErrors = IfConditionHelper::processNodeHelper(
-                    $scope->getType($node->cond),
-                    $scope->getType($case),
+            foreach ($arm->conds ?? [] as $case) {
+                $comparisonsOfCase = [[
                     $case,
-                    [],
-                    $this->classesNotInIfConditions,
-                    $node,
-                    $this->reflectionProvider,
-                    $this->checkForAssignments,
-                    $this->checkYodaConditions
-                );
+                    true,
+                    IfConditionHelper::processNodeHelper(
+                        $scope->getType($node->cond),
+                        $scope->getType($case),
+                        $case,
+                        [],
+                        $this->classesNotInIfConditions,
+                        $node,
+                        $this->reflectionProvider,
+                        $this->checkForAssignments,
+                        $this->checkYodaConditions
+                    ),
+                ]];
 
-                $caseErrors = array_merge(
-                    $caseErrors,
-                    IfConditionHelper::processNestedObjectComparisons(
+                foreach (
+                    IfConditionHelper::nestedObjectComparisons(
                         $case,
                         $scope,
                         $this->classesNotInIfConditions,
                         $node,
                         $this->reflectionProvider
-                    )
-                );
-
-                if ($case instanceof Node\Expr\BinaryOp) {
-                    $caseErrors = IfConditionDiagnosticPolicy::filterBinaryComparison(
-                        $case,
-                        $scope,
-                        $caseErrors,
-                        $this->reportDuplicateNativeComparisons,
-                        $this->reportAlwaysTrueInLastCondition,
-                        $this->treatPhpDocTypesAsCertain,
-                        $scope->getType($node->cond)->isTrue()->yes()
-                    );
+                    ) as [$comparison, $errors]
+                ) {
+                    $comparisonsOfCase[] = [$comparison, false, $errors];
                 }
 
-                $errors = array_merge($errors, $caseErrors);
+                foreach ($comparisonsOfCase as [$comparison, $isArm, $errors]) {
+                    if (!$withHiddenErrors && $case instanceof Node\Expr\BinaryOp) {
+                        $errors = IfConditionDiagnosticPolicy::filterBinaryComparison(
+                            $case,
+                            $scope,
+                            $errors,
+                            $this->reportDuplicateNativeComparisons,
+                            $this->reportAlwaysTrueInLastCondition,
+                            $this->treatPhpDocTypesAsCertain,
+                            $scope->getType($node->cond)->isTrue()->yes()
+                        );
+                    }
+
+                    $comparisons[] = [$comparison, $isArm, $errors];
+                }
             }
         }
 
-        return IfConditionHelper::deduplicateErrors($errors);
+        return $comparisons;
     }
 }

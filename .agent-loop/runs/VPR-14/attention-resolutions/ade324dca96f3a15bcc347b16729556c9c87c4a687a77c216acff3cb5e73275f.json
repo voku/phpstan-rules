@@ -1,0 +1,14 @@
+{
+    "actor": "Lars Moelleken",
+    "attempt": 3,
+    "attention_id": "attention:7161d9863863f058",
+    "contract_revision": 1,
+    "execution_plan_digest": "sha256:c4fb1bc9cafb3238ba0b1797491f216ef28e7f8f4c613e6fcbd1e8ac4a0ad599",
+    "kind": "execution_attention_resolution",
+    "resolved_at": "2026-12-24T00:53:44+00:00",
+    "response": "yes, resolve the VPR-14 stop and continue the rework",
+    "run_id": "run:VPR-14:54162ce5bf43ecb3",
+    "schema_version": "1.0",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-14"
+}

@@ -6,12 +6,11 @@ namespace voku\PHPStan\Rules;
 
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<Node\Expr>
+ * @implements TraitContextRule<Node\Expr\BinaryOp>
  */
-class ExtendedBinaryOpRule implements Rule
+class ExtendedBinaryOpRule implements TraitContextRule
 {
     private ?ExtendedBinaryOpRuleDiagnostics $diagnostics = null;
 
@@ -27,10 +26,11 @@ class ExtendedBinaryOpRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
-        if ($scope->isInTrait()) {
-            return [];
-        }
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
 
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
         return $this->getDiagnostics()->processNode($node, $scope);
     }
 

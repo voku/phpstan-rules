@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<Node\Stmt\Switch_>
+ * @implements TraitContextArmsRule<Node\Stmt\Switch_>
  */
-final class IfConditionSwitchCaseRule implements Rule
+final class IfConditionSwitchCaseRule implements TraitContextArmsRule
 {
     /**
      * @var array<int, class-string>
@@ -66,49 +65,67 @@ final class IfConditionSwitchCaseRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
-        $errors = [];
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
+
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
+        return IfConditionHelper::deduplicateErrors(
+            \array_merge([], ...\array_column($this->findErrorsOfComparisons($node, $scope, $withHiddenErrors), 2))
+        );
+    }
+
+    public function findErrorsOfComparisons(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
+        $comparisons = [];
 
         foreach ($node->cases as $case) {
-            $condition = $case->cond === null ? $node->cond : $case->cond;
-            $caseErrors = IfConditionHelper::processNodeHelper(
-                $scope->getType($node->cond),
-                $case->cond === null ? null : $scope->getType($case->cond),
-                $condition,
-                [],
-                $this->classesNotInIfConditions,
-                $node,
-                $this->reflectionProvider,
-                $this->checkForAssignments,
-                $this->checkYodaConditions
-            );
+            $comparisonsOfCase = [[
+                $case->cond ?? $node->cond,
+                true,
+                IfConditionHelper::processNodeHelper(
+                    $scope->getType($node->cond),
+                    $case->cond === null ? null : $scope->getType($case->cond),
+                    $case->cond ?? $node->cond,
+                    [],
+                    $this->classesNotInIfConditions,
+                    $node,
+                    $this->reflectionProvider,
+                    $this->checkForAssignments,
+                    $this->checkYodaConditions
+                ),
+            ]];
 
             if ($case->cond !== null) {
-                $caseErrors = array_merge(
-                    $caseErrors,
-                    IfConditionHelper::processNestedObjectComparisons(
+                foreach (
+                    IfConditionHelper::nestedObjectComparisons(
                         $case->cond,
                         $scope,
                         $this->classesNotInIfConditions,
                         $node,
                         $this->reflectionProvider
-                    )
-                );
+                    ) as [$comparison, $errors]
+                ) {
+                    $comparisonsOfCase[] = [$comparison, false, $errors];
+                }
+            }
 
-                if ($case->cond instanceof Node\Expr\BinaryOp) {
-                    $caseErrors = IfConditionDiagnosticPolicy::filterBinaryComparison(
+            foreach ($comparisonsOfCase as [$comparison, $isArm, $errors]) {
+                if (!$withHiddenErrors && $case->cond instanceof Node\Expr\BinaryOp) {
+                    $errors = IfConditionDiagnosticPolicy::filterBinaryComparison(
                         $case->cond,
                         $scope,
-                        $caseErrors,
+                        $errors,
                         $this->reportDuplicateNativeComparisons,
                         $this->reportAlwaysTrueInLastCondition,
                         $this->treatPhpDocTypesAsCertain
                     );
                 }
-            }
 
-            $errors = array_merge($errors, $caseErrors);
+                $comparisons[] = [$comparison, $isArm, $errors];
+            }
         }
 
-        return IfConditionHelper::deduplicateErrors($errors);
+        return $comparisons;
     }
 }

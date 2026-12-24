@@ -8,6 +8,7 @@ use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\MixedType;
+use PHPStan\Type\NeverType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
@@ -35,8 +36,18 @@ final class RuleFixSupport
      */
     public static function mayReadUntypedNull(Expr $value, Scope $scope): bool
     {
+        // without a fix there is nothing to decide
+        return !self::isAvailable() || self::mayHandNullOn($value, $scope, $scope);
+    }
+
+    /**
+     * @param Scope $scope     the scope of the value, i.e. behind the condition of a ternary or `match (true)`
+     * @param Scope $castScope the scope before these conditions, because PHPStan takes every variable in them for defined
+     */
+    private static function mayHandNullOn(Expr $value, Scope $scope, Scope $castScope): bool
+    {
         if ($value instanceof Expr\Variable) {
-            return \is_string($value->name) && !$scope->hasVariableType($value->name)->yes();
+            return \is_string($value->name) && !$castScope->hasVariableType($value->name)->yes();
         }
 
         if (
@@ -50,12 +61,29 @@ final class RuleFixSupport
             return $value->returnType === null;
         }
 
-        if (self::mayTakeIgnoredBranch($value, $scope)) {
+        // PHPStan forgets that `?->` hands null on if only PHPDoc says that there is no null, e.g. in `$this->find($id)?->address`
+        // with `@return ($id is null ? null : User)`
+        if (
+            ($value instanceof Expr\NullsafePropertyFetch || $value instanceof Expr\NullsafeMethodCall)
+            && !$scope->hasExpressionType($value)->yes()
+            && TypeCombinator::containsNull($scope->getNativeType($value->var))
+        ) {
             return true;
         }
 
+        $branches = self::branches($value, $scope);
+        if (self::mayTakeIgnoredBranch($value, $branches, $scope)) {
+            return true;
+        }
+
+        foreach ($branches as [$branch, $branchScope]) {
+            if (self::mayHandNullOn($branch, $branchScope, $castScope)) {
+                return true;
+            }
+        }
+
         foreach (self::valueSources($value) as $source) {
-            if (self::mayReadUntypedNull($source, $scope)) {
+            if (self::mayHandNullOn($source, $scope, $castScope)) {
                 return true;
             }
         }
@@ -85,37 +113,102 @@ final class RuleFixSupport
     }
 
     /**
-     * PHPStan leaves out the type of a branch if it takes the condition for always true or always false. At runtime the
-     * condition may read one of these nulls, too, so that the branch is taken.
+     * Every branch with the scope in which it runs, because its condition can check the value of the branch.
+     *
+     * @return list<array{Expr, Scope}>
      */
-    private static function mayTakeIgnoredBranch(Expr $value, Scope $scope): bool
+    private static function branches(Expr $value, Scope $scope): array
     {
-        // without a fix there is nothing to decide, and in PHPStan 2.1 a filtered scope can change what other rules see
-        if (!self::isAvailable()) {
-            return false;
+        if ($value instanceof Expr\Ternary) {
+            $else = [$value->else, $scope->filterByFalseyValue($value->cond)];
+
+            // a value that passed `?:` is not null
+            return $value->if === null ? [$else] : [[$value->if, $scope->filterByTruthyValue($value->cond)], $else];
+        }
+
+        if ($value instanceof Expr\BinaryOp\Coalesce) {
+            return [[$value->right, $scope]];
+        }
+
+        if ($value instanceof Expr\AssignOp\Coalesce) {
+            return [[$value->expr, $scope]];
+        }
+
+        if (!$value instanceof Expr\Match_) {
+            return [];
         }
 
         $branches = [];
-        if ($value instanceof Expr\Ternary) {
-            // a value that passed `?:` is not null
-            if ($value->if !== null) {
-                $branches[] = [$value->if, $scope->filterByTruthyValue($value->cond)];
-            }
-            $branches[] = [$value->else, $scope->filterByFalseyValue($value->cond)];
-        } elseif ($value instanceof Expr\Match_) {
-            foreach ($value->arms as $arm) {
-                $branches[] = [$arm->body, $scope];
+        // PHPStan can also take another subject for always true, although it may be false at runtime
+        $isMatchTrue = $value->cond instanceof Expr\ConstFetch && $value->cond->name->toLowerString() === 'true';
+        foreach ($value->arms as $arm) {
+            $conditions = $isMatchTrue ? $arm->conds ?? [] : [];
+            $branches[] = [$arm->body, \count($conditions) === 1 ? $scope->filterByTruthyValue($conditions[0]) : $scope];
+            foreach ($conditions as $condition) {
+                $scope = $scope->filterByFalseyValue($condition);
             }
         }
 
-        // `new Foo()` and `$this` have a narrower type than Foo, but every Foo has the same typed properties
-        $type = $scope->getNativeType($value);
-        foreach ($type->getObjectClassNames() as $className) {
-            $type = TypeCombinator::union($type, new ObjectType($className));
-        }
+        return $branches;
+    }
+
+    /**
+     * PHPStan leaves out the type of a branch if it takes the condition for always true or always false. At runtime the
+     * condition may read one of these nulls, too, so that the branch is taken.
+     *
+     * @param list<array{Expr, Scope}> $branches
+     */
+    private static function mayTakeIgnoredBranch(Expr $value, array $branches, Scope $scope): bool
+    {
+        // an earlier check of the whole expression can hide the type of the right side, so ask for one that nobody checked
+        $chosen = $value instanceof Expr\BinaryOp\Coalesce && $scope->hasExpressionType($value)->yes()
+            ? new Expr\BinaryOp\Coalesce($value->left, new Expr\ErrorSuppress($value->right))
+            : $value;
+        $nativeType = self::withWholeClass($scope->getNativeType($chosen));
+        // `is_null($user->address)` is only constant together with PHPDoc, then the native type has every branch
+        $type = self::withWholeClass($scope->getType($chosen));
 
         foreach ($branches as [$branch, $branchScope]) {
-            if (!$type->isSuperTypeOf($branchScope->getNativeType($branch))->yes()) {
+            if (
+                !$nativeType->isSuperTypeOf($branchScope->getNativeType($branch))->yes()
+                || !$type->isSuperTypeOf($branchScope->getType($branch))->yes()
+                || self::isImpossible($branchScope->getType($branch), $scope)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * `new Foo()` and `$this` have a narrower type than Foo, but every Foo has the same typed properties. Two closures can
+     * return different types, and a part of an intersection type has fewer properties.
+     */
+    private static function withWholeClass(Type $type): Type
+    {
+        $classNames = $type->getObjectClassNames();
+
+        return \count($classNames) === 1 && $classNames[0] !== \Closure::class
+            ? TypeCombinator::union($type, new ObjectType($classNames[0]))
+            : $type;
+    }
+
+    /**
+     * PHPStan can also give the ignored branch, or the result of a closure in it, the type never. `throw` has an explicit
+     * never.
+     */
+    private static function isImpossible(Type $branchType, Scope $scope): bool
+    {
+        $types = [$branchType];
+        if ($branchType->getObjectClassNames() === [\Closure::class]) {
+            foreach ($branchType->getCallableParametersAcceptors($scope) as $acceptor) {
+                $types[] = $acceptor->getReturnType();
+            }
+        }
+
+        foreach ($types as $type) {
+            if ($type instanceof NeverType && !$type->isExplicit()) {
                 return true;
             }
         }
@@ -142,19 +235,10 @@ final class RuleFixSupport
         if (
             $value instanceof Expr\Assign
             || $value instanceof Expr\AssignRef
-            || $value instanceof Expr\AssignOp\Coalesce
             || $value instanceof Expr\ErrorSuppress
             || ($value instanceof Expr\ArrowFunction && $value->returnType === null)
         ) {
             return [$value->expr];
-        }
-
-        if ($value instanceof Expr\BinaryOp\Coalesce) {
-            return [$value->right];
-        }
-
-        if ($value instanceof Expr\Ternary) {
-            return $value->if === null ? [$value->else] : [$value->if, $value->else];
         }
 
         if ($value instanceof Expr\FuncCall && $value->name instanceof Expr) {
@@ -162,9 +246,9 @@ final class RuleFixSupport
         }
 
         $sources = [];
-        if ($value instanceof Expr\Match_) {
-            foreach ($value->arms as $arm) {
-                $sources[] = $arm->body;
+        if ($value instanceof Expr\Array_) {
+            foreach ($value->items as $item) {
+                $sources[] = $item->value;
             }
         }
 

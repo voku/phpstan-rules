@@ -284,3 +284,44 @@ $result3 = match ($str) {
     'foo' => 'is foo',
     default => 'not foo',
 };
+
+// OK: an array subject is compared with every arm by identity, not used as a truth value
+/** @param array<int, string> $items */
+function matchArraySubject(array $items, bool $flag): int
+{
+    return match ($items) {
+        [] => 0,
+        ['foo'] => 1,
+        $flag ? ['bar'] : [] => 2,
+        default => 3,
+    };
+}
+
+/** @param non-empty-array<int, string> $items */
+function matchNonEmptyArraySubject(array $items, bool $flag): int
+{
+    return match ($items) {
+        ['foo'] => 1,
+        !$flag => 2,
+        default => 3,
+    };
+}
+
+function matchConstantArraySubject(bool $flag): int
+{
+    $items = ['foo', 'bar'];
+
+    return match ($items) {
+        ['foo'] => 1,
+        !$flag => 2,
+        default => 3,
+    };
+}
+
+// Error: here the array is an operand of the arm
+/** @phpstan-var non-empty-list<1> $customer */
+$customer = [1, 1, 1];
+$result = match (false) {
+    $customer == false => 'Condition not met',
+    default => null,
+};

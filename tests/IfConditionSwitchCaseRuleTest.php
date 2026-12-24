@@ -97,7 +97,19 @@ final class IfConditionSwitchCaseRuleTest extends RuleTestCase
                 ],
                 [
                     'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
-                    290,
+                    406,
+                ],
+                [
+                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    412,
+                ],
+                [
+                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    418,
+                ],
+                [
+                    'Switch_: Use a function e.g. `count($foo) > 0` instead of `$foo`.',
+                    424,
                 ],
             ], self::looseComparisonFoldingErrors())
         );

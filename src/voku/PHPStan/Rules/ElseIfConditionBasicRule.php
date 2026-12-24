@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<\PhpParser\Node\Stmt\ElseIf_>
+ * @implements TraitContextRule<\PhpParser\Node\Stmt\ElseIf_>
  */
-final class ElseIfConditionBasicRule implements Rule
+final class ElseIfConditionBasicRule implements TraitContextRule
 {
 
     /**
@@ -62,6 +61,11 @@ final class ElseIfConditionBasicRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
+
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
         if (
             $node->cond instanceof Node\Expr\BooleanNot
             &&
@@ -85,21 +89,27 @@ final class ElseIfConditionBasicRule implements Rule
             return [];
         }
 
+        $errors = IfConditionHelper::processNodeHelper(
+            $scope->getType($node->cond),
+            null,
+            $node->cond,
+            [],
+            $this->classesNotInIfConditions,
+            $node,
+            $this->reflectionProvider,
+            $this->checkForAssignments,
+            $this->checkYodaConditions,
+            $scope
+        );
+
+        if ($withHiddenErrors) {
+            return $errors;
+        }
+
         return IfConditionDiagnosticPolicy::filterBareVariable(
             $node->cond,
             $scope,
-            IfConditionHelper::processNodeHelper(
-                $scope->getType($node->cond),
-                null,
-                $node->cond,
-                [],
-                $this->classesNotInIfConditions,
-                $node,
-                $this->reflectionProvider,
-                $this->checkForAssignments,
-                $this->checkYodaConditions,
-                $scope
-            ),
+            $errors,
             $this->reportAlwaysTrueInLastCondition
         );
     }

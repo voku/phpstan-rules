@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:7772d65303660b556e7885ef8391831623605f0b",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T21:54:40+00:00",
+    "reference": "execution-evidence:sha256:a26248e92e5dc2ffad49f704750d3dc4cef16a7a0ea08cd60548ebc934030d13",
+    "run_id": "run:VPR-15:6131d61837502d66",
+    "schema_version": "1.0",
+    "source_digest": "sha256:87870ad5ff7a94e2ea53c04ddaa003bd8631c4db83543a133e0b80bb33abb1ba",
+    "source_reference": "workspace-file:tests/CoalesceIsNoComparisonTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-15"
+}

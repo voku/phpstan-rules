@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:b87d3f8f37231fe1f0c6ac0520b6d2d588e15027",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1c40f9494c91326073cacae718f6c5d8c027bb8717eb7ff007cbaf7abc5cba87",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T01:48:46+00:00",
+    "reference": "execution-evidence:sha256:800098ddc946ea54e9b6d0d78d43a8e98fa97f725b03252855d5de9195e2599b",
+    "run_id": "run:VPR-12:18684b2147bf6102",
+    "schema_version": "1.0",
+    "source_digest": "sha256:db4d007d95c55a0e82e1a6f01d1736698defd6363d1bfc49cd692136b7d1c7f9",
+    "source_reference": "excluded-file:src/voku/PHPStan/Rules/ExtendedAssignOpRuleDiagnostics.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-12"
+}

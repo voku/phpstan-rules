@@ -59,29 +59,47 @@ The first three are offered **only** under these conditions:
   - a property of a value that may be something else than an object, e.g. `null` or `false`
   - an offset of a value that may be neither an array nor an `ArrayAccess` object, e.g. `null`
   - the result of a directly called `function () { ... }` without a return type
-  - a ternary or `match` with a branch that PHPStan ignores, because it takes the condition for always true or always
-    false. In `($user->address ?: $fallback)->zip` with `?User $user` it ignores `$fallback`, but `$user` may be `null`.
-    The cast then stays unless `$fallback` is always an object of the same class or a subclass.
+  - a ternary, `match`, `??` or `??=` with a branch that PHPStan ignores, because it takes the condition for always true
+    or always false, or the left side of `??` for never `null`. In `($user->address ?: $fallback)->zip` with
+    `?User $user` it ignores `$fallback`, but `$user` may be `null`. The cast then stays unless `$fallback` is always an
+    object of the same class or a subclass; closures and intersection types have to match completely.
+  - `?->` on such a value, or on one that only PHPDoc or an earlier check of several values proves to be no `null`, e.g.
+    `$this->find($id)?->address->zip` with `@return ($id is null ? null : User)`, or `($address ?? $user?->address)->zip`
+    after `if ($address === null && $user === null) { return 0; }`; with `->` instead of `?->` they get no fix, either
+  - an array literal that is read directly, if one of its items may be `null`, e.g. `[$user->address][0]->zip`
 
 What PHPStan itself takes for a native type is trusted. It can be wrong if you use `@phpstan-assert` on a function
 that does not really check, if you use `assert()` while assertions are disabled at runtime, if a variable is changed
 by `include`, `extract()` or through a reference, if you read a property or array offset that does not exist, or if
 a variable (also in the `use` of a closure) is a copy of `$_SESSION` or of another variable that may be undefined.
+It can also be wrong after a check of a value that only PHPDoc proves to be no `null`: after
+`if ($this->find($id)?->name === 'admin') { return 1; }` PHPStan takes `$this->find($id)` for never `null`, so that the cast
+in `$this->find($id)?->address->zip` is removed.
 
-PHPStan also remembers a property or the result of a method that you checked. If a later call changes the property, or if
-the method returns something else the next time, the type is wrong and PHPStan does not report it at any level, e.g.
-`if ($queue->shift() !== null) { return (int) $queue->shift()->zip; }`.
+PHPStan also remembers a property or the result of a method that you checked. It forgets them after a call that is made
+on the same object or gets it as an argument, if it knows that the call changes something, e.g. because it returns
+nothing (`void`), is marked as `@phpstan-impure` or is a method of PHP like `XMLReader::read()`. After most other calls
+it still remembers them. If such a call changes the property, or if the method returns something else the next time, the
+type is wrong and PHPStan does not report it at any level, e.g.
+`if ($queue->shift() !== null) { return (int) $queue->shift()->zip; }`. PHPStan does not report either that `$user` may
+be `null` in an array offset inside `??` or `isset()`, e.g. in
+`$user->labels[strtolower((string) $user->name)] ?? 'none'` with `?User $user`.
 
 PHPStan can also be wrong in what it concludes from a variable that may be undefined or from a property of something that
 may not be an object. With `?User $user` it takes `$user->address` for an `Address`, but it may be `null`. The array and
 the cast fix can then break the code, for example for:
 
-- a variable, property or array that holds it or depends on it, e.g. after `$address = $user->address;` or
+- a variable, property or stored array that holds it or depends on it, e.g. after `$address = $user->address;` or
   `if (!$user->address) { $address = $fallback; }`
+- a variable that may be undefined, after a condition compared it, e.g. `$address` after
+  `if ($address instanceof BusinessAddress) { return 0; }`
 - the result of a closure in a variable, e.g. after `$load = fn () => $user->address;`
 - a value that a condition compares or combines with it, e.g. `$fallback` after `if ($fallback === $user->address)` or in
   `$fallback || !$user->address ? $fallback : $address`
-- the right side of `??` if PHPStan takes the left side for never `null`, e.g. `(@$user->address) ?? $fallback`
+- an ignored branch of another class that `?:`, `??` or `clone` hands on, e.g.
+  `(($user->address ? $address : $other) ?: $address)->zip`
+- an array offset, a class or the name of a property or method that depends on it, e.g.
+  `[$address, $fallback][$user->address ? 0 : 1]->zip` or `($user->address ? $address : $other)::create()->zip`
 
 PHPStan reports the read `$user->address` for `User|false` only from level 7 and for `?User` only from level 8. Fix these
 findings before you run `--fix`.
@@ -177,7 +195,15 @@ This extension then hides its own messages that state this result, even if they 
 
 All other messages stay, e.g. "Use a function e.g. `count($foo) > 0` instead of `$foo`.", and conditions that are always false are not affected. Set PHPStan's `reportAlwaysTrueInLastCondition: true` to see everything.
 
-PHPStan checks a trait once per using class. Findings on binary and assignment operators in a trait are only reported when all using classes agree. The ternary, `match`, `switch`, boolean and basic `if` / `elseif` rules still report once per using class. With `reportDuplicateNativeComparisons: false` the ternary, `match`, `switch` and boolean rules can hide a finding in a trait that PHPStan does not report either, because the using classes disagree.
+PHPStan checks a trait once per using class. The condition and operator rules report a finding in a trait once, in the file of the trait, and only if every using class has a finding of this kind there. If the types in the message differ, e.g. `int` and `int|null`, each message is reported, and its tip names a using class. Messages that differ only in the name of the using class are reported once. An `@phpstan-ignore voku.Equal` comment in the trait then needs the identifier once per message, as usual.
+
+- Two constants that are compared, e.g. `self::TYPE === 1`, have to be the same in every using class. Otherwise the comparison can be true in one using class and false in another, and a message that names the values is not reported. A message that is right for every value, e.g. "Do not compare boolean and string.", still is. The same applies to other values that PHPStan knows exactly, e.g. a property of type `null`. In `&&` and `||` only the operands that decide the result matter.
+- The advice about double negative conditions names a cast, e.g. `(int)$foo`, so it is only reported if the cast is the same in every using class.
+- A class does not count if it overrides the method, or if its `$this` cannot reach the code, e.g. because of `$this instanceof Foo`. If only its child classes can be a `Foo`, e.g. because `Foo` is an interface, it counts only if no using class is a `Foo` itself. A condition without `$this`, e.g. `if (self::HAS_LIST) { ... }`, does not exclude a class from its branch. Only code that PHPStan does not check at all, e.g. after `if (!self::HAS_LIST) { return; }`, does not count.
+- With `reportDuplicateNativeComparisons: false`, a finding in a trait can be hidden although PHPStan does not report it either. PHPStan also looks at the classes that do not count here, and it reports nothing if their results differ.
+- Code of an anonymous class inside a trait is still reported once per using class.
+- In `ignoreErrors`, use the path of the trait, not the path of the using class. If you update from 3.9 or older and your baseline has such findings, regenerate it.
+- If you register single rules instead of including `rules.neon`, replace your entry of `TraitContextComparisonCollector` with the one from there, and add the one of `TraitContextComparisonRule`. With the old entry PHPStan stops with an error, and without the new ones these rules report nothing in traits.
 
 ### ExtendedBinaryOpRule
 

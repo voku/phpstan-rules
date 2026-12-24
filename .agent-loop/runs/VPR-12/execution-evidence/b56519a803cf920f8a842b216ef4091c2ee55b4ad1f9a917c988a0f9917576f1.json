@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:b87d3f8f37231fe1f0c6ac0520b6d2d588e15027",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1c40f9494c91326073cacae718f6c5d8c027bb8717eb7ff007cbaf7abc5cba87",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T01:48:46+00:00",
+    "reference": "execution-evidence:sha256:b56519a803cf920f8a842b216ef4091c2ee55b4ad1f9a917c988a0f9917576f1",
+    "run_id": "run:VPR-12:18684b2147bf6102",
+    "schema_version": "1.0",
+    "source_digest": "sha256:c915477d91d8444c7994c58890af58fdd0ed5e9e26993b324c8f72c691bebb07",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/CodeOfAChildClass.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-12"
+}

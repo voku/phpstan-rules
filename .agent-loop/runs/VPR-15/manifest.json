@@ -1,0 +1,218 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-23T21:19:43+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Code",
+            "source": {
+                "path": ".agent-loop/contracts/VPR-15/contract.json",
+                "sha256": "sha256:f9f71fac096f1c141ec97a5003948c33249c99336d5df4c9e4737d270b9c8316"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "VPR-15",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:4f5eb2e4a6d692aee2eee1e64f8086b69756d26a7192a1d4b6490a3bc2321951"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "1be5c584827656c9817e155bebffacd14167f30da5761f58fbe1a9620354b538",
+            "source": {
+                "path": ".agent-loop/todo/cards/VPR-15.md",
+                "sha256": "sha256:1be5c584827656c9817e155bebffacd14167f30da5761f58fbe1a9620354b538"
+            },
+            "state": "linked",
+            "status": "open"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan VPR-15 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:3d68d93f9d4fe6bbd81b36d778df8890e43d48157b768b3aeeb76278e515595a",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-15:6131d61837502d66",
+            "source": {
+                "path": ".agent-loop/runs/VPR-15/verification.json",
+                "sha256": "sha256:b91bb2db0e6a20c026a475e86b59c7cd043401a8135b6cde9ca4ef5d1dc3e422"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "??= with objects, strings, arrays, booleans and integers has no \"Coalesce:\" finding, and ?? has none for boolean and string or integer. The new test lines fail on the current code.",
+                "Checks for assignments and Yoda conditions inside the operands stay, and an arm like case $a ?? 'x' of switch and match is still compared with the subject.",
+                "The two @phpstan-ignore comments for this message in tests/fixtures/special/AFoo.php are removed and the self-analysis stays clean."
+            ],
+            "goal": "?? and ??= are no longer reported as comparisons. $logger ??= new Logger() gives \"Coalesce: Do not compare objects directly\" today; in ten public packages 169 of 1915 findings come from ??= and all of them are wrong.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/VPR-15/contract.json",
+                "sha256": "sha256:f9f71fac096f1c141ec97a5003948c33249c99336d5df4c9e4737d270b9c8316"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/VPR-15/contract.json",
+                "sha256": "sha256:f9f71fac096f1c141ec97a5003948c33249c99336d5df4c9e4737d270b9c8316"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:5eab5fa0f54abc422dba0ec1fc5474af4d73a52916119b6758eea521a700ecf7",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/VPR-15/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-23T22:23:17+00:00",
+            "decided_by": "Claude Code",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-15:6131d61837502d66",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/385758845f6ae840e18876b06d5f88d0869ac0d35f691187d978c27ceee07416.json",
+                "sha256": "sha256:f312922daee7b6e6debe37ceeb31b03d8de230c3efca6d8b2ec23c93a2dc59b2"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:ade2a849cefcf9562df19fc4b7c4e23e4f1afdcdf9113dd596693a3f3b110ed6",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:ff42ff4a9a63fb51ac919b0cc141e33bcf73727ac37c298b703fa8154be5e5f6"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/voku/PHPStan/Rules/ExtendedAssignOpRuleDiagnostics.php",
+                    "reason": "hash"
+                },
+                {
+                    "path": "src/voku/PHPStan/Rules/IfConditionHelper.php",
+                    "reason": "hash"
+                },
+                {
+                    "path": "tests/fixtures/special/AFoo.php",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 3,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-15:6131d61837502d66",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "9940547b50d322a45fe93c0a771a505934d0fb8053dbd201f3f9f9607845644d",
+            "compilation_id": "compilation.VPR-15.2026-12-23-213510.49fa14de",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "a03bf528988d941c8a852edb20754563496d71ccdba427704129cfd018339b50",
+            "source": {
+                "path": ".agent-loop/recall/VPR-15/meta.json",
+                "sha256": "sha256:dac07a2f486706ef7d53df48c35616dc4dbb9039460783e381f6fc0a547376fa"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/VPR-15/reviews/VPR-15.blindspots.json",
+                "sha256": "sha256:5be459de6fa159a1a8519802e2d2831b708e57b7640fdc65d42c959602147c1b"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-23-vpr-15-r1-9c5f7590",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-23-vpr-15-r1-9c5f7590/session.json",
+                "sha256": "sha256:61d37716ea0800974e6bc4a525ceb2d365fe294c8cf776046175478e5b1c917a"
+            },
+            "state": "done",
+            "task_id": "VPR-15"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:3d68d93f9d4fe6bbd81b36d778df8890e43d48157b768b3aeeb76278e515595a",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-15:6131d61837502d66",
+            "source": {
+                "path": ".agent-loop/runs/VPR-15/verification.json",
+                "sha256": "sha256:b91bb2db0e6a20c026a475e86b59c7cd043401a8135b6cde9ca4ef5d1dc3e422"
+            },
+            "source_session_id": "2026-12-23-vpr-15-r1-9c5f7590",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:VPR-15:6131d61837502d66",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "VPR-15"
+}

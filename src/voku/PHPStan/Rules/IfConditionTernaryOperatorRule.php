@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<\PhpParser\Node\Expr\Ternary>
+ * @implements TraitContextRule<\PhpParser\Node\Expr\Ternary>
  */
-final class IfConditionTernaryOperatorRule implements Rule
+final class IfConditionTernaryOperatorRule implements TraitContextRule
 {
     /**
      * @var array<int, class-string>
@@ -64,6 +63,11 @@ final class IfConditionTernaryOperatorRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
+
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
         if (
             $node->cond instanceof Node\Expr\BooleanNot &&
             $node->cond->expr instanceof Node\Expr\Variable
@@ -93,7 +97,7 @@ final class IfConditionTernaryOperatorRule implements Rule
             $this->checkYodaConditions
         );
 
-        if (!$node->cond instanceof Node\Expr\BinaryOp) {
+        if ($withHiddenErrors || !$node->cond instanceof Node\Expr\BinaryOp) {
             return $errors;
         }
 

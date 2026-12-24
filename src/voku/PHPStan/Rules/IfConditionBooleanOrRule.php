@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<\PHPStan\Node\BooleanOrNode>
+ * @implements TraitContextRule<\PHPStan\Node\BooleanOrNode>
  */
-final class IfConditionBooleanOrRule implements Rule
+final class IfConditionBooleanOrRule implements TraitContextRule
 {
     /**
      * @var array<int, class-string>
@@ -64,6 +63,11 @@ final class IfConditionBooleanOrRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
+
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
         $condition = $node->getOriginalNode();
         $errors = IfConditionHelper::processBooleanNodeHelper(
             $condition,
@@ -74,6 +78,10 @@ final class IfConditionBooleanOrRule implements Rule
             $this->checkForAssignments,
             $this->checkYodaConditions
         );
+
+        if ($withHiddenErrors) {
+            return $errors;
+        }
 
         return IfConditionDiagnosticPolicy::filterBinaryComparison(
             $condition,
