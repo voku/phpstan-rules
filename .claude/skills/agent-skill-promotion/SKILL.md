@@ -48,7 +48,9 @@ vendor/bin/agent-learning prepare \
 
 Use the generated consolidation input as the Learning-owned evidence envelope. Do not reconstruct Finding JSON, proposal history, or active guidance from private storage.
 
-This skill handles only Findings whose current Learning classification is `UPDATE_SKILL` or `CREATE_SKILL`. If the prepared evidence is unclassified, classified differently, materially contradictory, or spans unrelated patterns, return `SKILL_PROMOTION_BLOCKED`. Do not change the classification silently.
+`prepare` prints the next step for the selection (`--format=json` returns it as `next_action`). Continue here only when its kind is `author_consolidation_result` with `required_skill: agent-skill-promotion`. For any other kind (classify first, split the selection, LearningNote owner), follow that step instead of this skill. Its `commands` run as printed; its `command_templates` name every `{PLACEHOLDER}` you must fill.
+
+This skill handles only Findings whose current Learning classification is `UPDATE_SKILL` or `CREATE_SKILL`. If the prepared evidence is unclassified, classified differently, materially contradictory, or spans unrelated patterns, return `SKILL_PROMOTION_BLOCKED` naming the step `prepare` printed. Do not change the classification silently.
 
 Preserve the owner-backed:
 
@@ -68,6 +70,8 @@ For `UPDATE_SKILL`, identify the existing skill that owns the behavior and the e
 For `CREATE_SKILL`, preserve Learning's existing overlap gate. A new skill is justified only when no inspected skill already owns the behavior within the allowed overlap threshold.
 
 Do not duplicate guidance whose correctness depends on another tool's CLI, schema, storage, generated artifacts, or lifecycle. That guidance belongs with the tool owner.
+
+When the target is a project overlay of a package skill, the overlay keeps only project facts (paths, commands, local conventions) and points to the package skill for the rest. Do not restate package guidance there; when the package drops or changes a rule the overlay restated, the local restatement goes too.
 
 If the evidence instead supports an objectively detectable invariant better owned by a test, static rule, schema, type, or CI gate, return `SKILL_PROMOTION_REDIRECT`. Do not silently rewrite the Learning classification or activate a Constraint.
 
@@ -103,7 +107,7 @@ Each routed detail should be directly discoverable from the entry point, and its
 
 ## 6. Author the existing consolidation-result contract
 
-Write one temporary JSON result outside Learning-private proposal storage. Use only fields accepted by the existing consolidation-result validator.
+Write one temporary JSON result outside Learning-private proposal storage. The prepared input's "Required result schema" section is the authoritative field list; it is rendered from the validator's own definitions.
 
 For a skill proposal this normally includes:
 
@@ -142,6 +146,7 @@ Follow the owner rules rather than the example mechanically:
 - Do not supply Proposal lifecycle fields such as ID, status, timestamps, proposer, or approver.
 - Do not widen scope beyond source evidence without an explicit justification supported by current evidence.
 - Keep `new` wording limited to the promoted guidance. Do not smuggle unrelated cleanup into the proposal.
+- Before import, re-read every new or reworded line adversarially. A validator proves the result is well-formed, not that the advice is safe. Rewrite absolute wording that came from a single incident as a conditional, proof-first instruction.
 
 ## 7. Import through the owner
 

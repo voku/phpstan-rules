@@ -64,7 +64,7 @@ tools/agent-loop/vendor/bin/agent-loop workflow contract TASK-1 \
 
 ## Review and Outcome Flow
 
-1. **Review:** `tools/agent-loop/vendor/bin/agent-loop review code <task-id>` followed by `tools/agent-loop/vendor/bin/agent-loop review blindspots <task-id>`.
+1. **Review:** `tools/agent-loop/vendor/bin/agent-loop review code <task-id>` followed by `tools/agent-loop/vendor/bin/agent-loop review blindspots <task-id>`. Skip both when every pipeline review stage passed on the accepted candidate; `finish` prepares the blind-spot report itself.
 2. **Outcome:** Append truthful execution record (selected guidance != useful guidance):
    ```bash
    tools/agent-loop/vendor/bin/agent-loop recall log-outcome \

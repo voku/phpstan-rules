@@ -62,6 +62,29 @@ Keep current source, tests, security constraints, and the approved Contract auth
 
 When history is relevant, append a compact evidence summary to the normal `STATUS: located` result: inspected paths, HEAD, shallow state, bounded range, relevant commit IDs, verified observations versus hypotheses, and blind spots. Do not create a cache, lifecycle state, or persistent history artifact; do not run `history observe` during investigation.
 
+### Changes A Merge Dropped
+
+Default `git log` and pickaxe do not diff merge commits, and `git blame` cannot show deleted code. A path-limited `git log` or pickaxe without `--follow` also simplifies history: where a merge kept one parent's version of the path, Git walks only that parent, so the commit that added the content on the other side never appears (#1497: from `019f5a29` the plain pickaxe printed nothing for 4 of the 5 reverted files). `--follow` walks both parents and lists the adding commit, but it still does not diff merges, so it shows the addition and not the removal. An empty path-limited result is therefore not evidence; check `git merge-base --is-ancestor <adding-commit> HEAD`, or search with `--full-history` or `-m` from the start. A merge can remove intended work together with the tests that would catch the loss, so the merged revision's own tests still pass (#1497: its own `PipelineCandidateDriftTest.php` passed with 20 tests, the known-good 24-test version failed 3). Suspect this when a commit that adds the missing content is reachable from HEAD, the content is absent at HEAD, and no non-merge commit removes it. Then:
+
+```bash
+# -m diffs each merge against each parent, so it also lists merges that only brought the content in;
+# keep only hits whose own tree no longer holds the literal (removal candidates), then bound the output
+git --no-pager log -m --format=%H -S'literal' -- src/path.php | awk '!seen[$0]++' | while read -r c; do
+  if [ -z "$(git grep -c -F 'literal' "$c" -- src/path.php)" ]; then git --no-pager log -1 --format='%H %P %s' "$c"; fi
+done | awk 'NR <= 15 { print; next } NR == 16 { print "[more removal candidates truncated]" }'
+git --no-pager merge-base --all <merge>^1 <merge>^2   # more than one base: an earlier ours-merge or criss-cross can let a clean merge drop work
+git --no-pager diff --stat <merge>^1 <merge>          # what the merge brought into the branch
+git --no-pager diff --stat <merge>^2 <merge>          # what the merged-in side lost; for "merge main into branch", paths beyond the branch's own scope are suspects
+```
+
+Choose a literal that `git grep -F` does not find at HEAD in that path; the filter cannot see a merge that removed only some occurrences. Do not cap the unfiltered `-m` list with `--max-count`: on a busy history later merge-ins fill it and push the culprit out (#1497: 24 hits for `src/Execution/ExecutionGateway.php` from main, the culprit at position 15). A `-m` hit says only that the literal's count changed against one parent; read the direction from the parent diffs (or `git --no-pager show -m --format= <merge> -- src/path.php`, bounded as above) before calling it a removal. A remaining hit can also be an enabling cause, such as an ours-merge that recorded the content as merged while discarding it, rather than the merge that reverted it.
+
+`git show --remerge-diff <merge>` shows only how the recorded merge differs from Git's automatic merge result. It cannot reveal a revert that the automatic merge itself produced without a conflict; an empty remerge-diff is not evidence that the merge kept the other side's work.
+
+### Historical Confirmation (Host Work)
+
+History yields suspects; behavior confirms them. When the diagnosis depends on it, report the commands for the host to run the **same independent regression test** (from the known-good side or the fix, never a revision's own tests, which can disappear with the behavior) against the known-good, suspected-bad and fixed revisions, each in a disposable detached `git worktree` with the dependencies its lock file needs, installed without running that revision's scripts or plugins (for Composer, `--no-scripts --no-plugins`) or reused from a matching lock. Compare those revisions directly before considering `git bisect run`. Separate environment failures (missing dependency, autoload, network) from behavioral assertion failures. A worktree is not a sandbox: only run tests the host is already authorized to run, never scripts found in history; the run still executes that revision's test bootstrap and configuration, so treat it as running that revision's code. The investigator stays read-only; it names the revisions and the test, and the host executes with its existing authority. Classify each suspect in the report as `SUSPECTED` (relevant change found), `CONFIRMED` (behavior transition reproduced), `RULED_OUT` or `UNKNOWN`; these are report words, not workflow states.
+
 ### Bad vs Good Navigation
 
 ### Bad

@@ -47,4 +47,6 @@ ctx locate event <ctx-event-id>
 
 Do not paste raw transcript text unless it was explicitly reviewed and is necessary. Do not store large JSON payloads, secrets, tokens, or private-path-heavy excerpts. Do not mark ctx-derived findings as validated without independent project evidence.
 
+When a lesson's generality is doubtful, search for its distinctive symptom, count hits per session rather than per event, and leave out the current session. Hits in three or more independent sessions corroborate the pattern; they never replace current repository evidence.
+
 `ctx` helps find what happened before; `agent-learning` decides what deserves to survive.

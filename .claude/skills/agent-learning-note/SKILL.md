@@ -26,6 +26,17 @@ LEARNING_NOTE_BLOCKED <reason>
 
 A prose draft that was not accepted by the owner is `LEARNING_NOTE_BLOCKED`, not complete.
 
+## Root cause before precedent
+
+Before you prepare a note, ask whether the problem the Findings record can be removed instead of remembered. A note that teaches every later agent a workaround for duplicate state, an unnecessary coupling, an obsolete requirement or a faulty abstraction keeps the defect alive.
+
+1. Verify the actual root cause and whether it is safely removable, against current repository evidence.
+2. If it is removable, say so and leave the fix to its task owner (the current task when it is small and within its authority, otherwise an issue): return `LEARNING_NOTE_SKIPPED` instead of publishing the workaround, or narrow the note to what stays true after the fix.
+3. If the cause is not understood yet, or a fix is unsafe now, a bounded precedent with verified conditions, impact, safe avoidance and uncertainty is still useful. Keep or open the issue for the underlying fix; the note is not a reason to leave it.
+4. Recurrence justifies investigation, not automatic promotion. There is no fixed repeat count; a serious failure may justify prevention after one occurrence.
+
+Example of a removable cause: a dependency version declared in the Composer manifest and copied by hand into a document. Do not publish "update the document after every Composer change"; check whether the copy is redundant and, if it is, remove it or derive it from the canonical source. If the document carries an independent support promise, it is not a duplicate, and that distinction must be preserved.
+
 ## 1. Prepare through the owner
 
 Start from explicit validated Finding IDs. Never infer source Findings from chat history or scan `notes/**` directly.
@@ -34,10 +45,13 @@ Start from explicit validated Finding IDs. Never infer source Findings from chat
 vendor/bin/agent-learning-note prepare \
   --root <learning-root> \
   --finding <finding-id> \
-  [--finding <finding-id> ...]
+  [--finding <finding-id> ...] \
+  [--task-id-pattern <regex>]
 ```
 
-Treat the JSON result as the bounded authoring input. It owns:
+Pass `--task-id-pattern` to `prepare` and `publish` when the Findings were selected with `agent-learning prepare --task-id-pattern`.
+
+Treat the JSON result as the bounded authoring input. Its `candidate_contract` lists the accepted candidate fields and the required and optional `content` keys; its `next_action` is the `publish` command template and its completion condition. It owns:
 
 - source Finding validity and lifecycle;
 - one stable `pattern_key`;
@@ -67,6 +81,19 @@ Before stating current code behavior, public APIs, commands, file ownership, con
 2. inspect only the bounded current repository sources needed for the claim;
 3. verify current code/docs rather than trusting historical wording;
 4. preserve exact source paths/hashes in `repository_evidence` when the owner candidate format can carry them.
+
+Record in `repository_evidence` only sources that **prove** the lesson: the test, code or configuration that encodes the rule. Never record a file the note's guidance tells a later agent to edit. The owner marks the note `review_needed` when any recorded file's bytes change, so a recorded subject file makes the note go stale, and Recall withholds it, every time the lesson is applied correctly. For "when you change A, also change B" lessons, record the check that enforces the coupling, not A or B. If no such proof exists, record no file for that claim and say so in `verification`.
+
+`publish` only adds evidence to an existing note. If an existing note already records such a subject file, remove that one source with the owner command instead of republishing:
+
+```bash
+vendor/bin/agent-learning-note drop-evidence \
+  --root <learning-root> \
+  <learning-note-id> \
+  --source-ref <subject-source-ref>
+```
+
+It refuses an unrecorded source and the note's last source. Never use it to hide drift in a file that proves the lesson.
 
 Classify authoring statements mentally by evidence strength:
 
@@ -169,7 +196,11 @@ Write a temporary authoring candidate outside Learning-private `notes/**`. The c
 }
 ```
 
-Do not set lifecycle status, timestamps, `pattern_key`, validation case, or private storage paths in the candidate. The owner derives those from validated state.
+Accepted top-level fields: `source_findings` and `content` (required); `id`, `source_proposals`, `tags`, `repository_evidence` (optional). Omit `id` to let the owner assign one; when `existing_note` is set, an `id` must equal that note's ID.
+
+Required `content` keys (non-empty strings): `title`, `context`, `guidance`, `why_it_works`, `when_to_apply`, `when_not_to_apply`, `verification`. Optional: `symptoms`, `root_cause` (strings), `failed_approaches`, `examples` (lists of strings).
+
+Do not set lifecycle status, timestamps, `pattern_key`, validation case, scope, or private storage paths in the candidate. The owner derives those from validated state, and `publish` rejects any field it does not accept.
 
 When updating a same-pattern note, pass only the new explicit source Findings and any additional supported metadata/content. The owner preserves and accumulates prior lineage.
 
@@ -178,6 +209,7 @@ When updating a same-pattern note, pass only the new explicit source Findings an
 ```bash
 vendor/bin/agent-learning-note publish \
   --root <learning-root> \
+  [--task-id-pattern <regex>] \
   --input <candidate.json>
 ```
 
@@ -206,6 +238,14 @@ The review is read-only and reports each evidence `source_ref`, recorded SHA-256
 - block when the changed/missing source makes the proposed lesson materially ambiguous.
 
 Do not auto-re-anchor or auto-retire a note merely because evidence drifted. A changed hash proves changed bytes, not that the precedent is still semantically valid.
+
+A drifted or missing source is a reason to ask whether the underlying problem still exists, not only whether the bytes match. Decide from current repository evidence, the note's scope and its recorded proof:
+
+- **still applicable:** re-ground the claim and its evidence as above. You may do this without a named human confirming only when the lesson itself stays unchanged and you show with exact `path:line` evidence that the cited claim still holds; land it through a normal reviewable change (PR). If the claim no longer holds or the lesson would need rewording, do not re-ground it: a new Finding or retirement stays with a human;
+- **uncertain:** keep it withheld and ask the maintainer when the decision matters;
+- **verified obsolete** (for example, its root cause was removed): propose retirement with that evidence. Retire with `agent-learning-note retire` only when the maintainer or the task's authority decides it. Retirement stops Recall from injecting the note; its lineage and history stay.
+
+Do not keep re-grounding a workaround whose cause is gone, and do not widen a Contract or change production behaviour just to make a note obsolete.
 
 If an inspected source was moved and the exact SHA-256 is unchanged, use the narrow owner command only with the literal old and new project-relative paths:
 
@@ -252,6 +292,7 @@ Before `LEARNING_NOTE_COMPLETE`, verify:
 
 - prepare succeeded through the owner;
 - one stable `pattern_key` owns the run;
+- the root cause was checked for removal first, and the note does not teach a workaround for a cause that should be removed instead;
 - current-state claims were grounded or clearly marked historical/unknown;
 - failed approaches/root cause appear only when evidenced;
 - existing same-pattern note was updated rather than duplicated;

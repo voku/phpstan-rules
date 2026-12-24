@@ -40,7 +40,9 @@ tools/agent-loop/vendor/bin/agent-loop edit '<Class>::<method>' \
 
 No new abstraction, dependency, configuration switch, compatibility layer, cleanup, or unrelated refactor unless the request or validation requires it.
 
-If the correct fix needs 3+ files, a new architectural seam, an irreversible/risk decision, or unresolved product intent, stop the surgical role. Broader work belongs in the normal governed workflow.
+Keep the safety floor: never delete input validation, request-forgery protection, output escaping, audit logging or tests to make the diff smaller.
+
+If the correct fix needs 3+ files, a new architectural seam, a schema migration, a change that breaks backward compatibility, a change across a security or privacy boundary, an irreversible/risk decision, or unresolved product intent, stop the surgical role. Broader work belongs in the normal governed workflow.
 
 ## Terminal Result Contract
 

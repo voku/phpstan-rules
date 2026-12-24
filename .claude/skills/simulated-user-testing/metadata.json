@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "skill": {
+    "name": "simulated-user-testing",
+    "version": "1.0.0",
+    "description": "Advisory, goal-based usability testing with an LLM-simulated user who sees only public interfaces and no implementation knowledge.",
+    "author": "agent-skills",
+    "license": "MIT"
+  },
+  "name": "simulated-user-testing",
+  "description": "Can someone discover, understand and complete a real goal through the public interfaces? Results are LLM-simulated, not evidence of human usability.",
+  "license": "MIT",
+  "categories": [
+    {"id":"sim-information-asymmetry","name":"Brief and Information Asymmetry","priority":"high","rule_count":1},
+    {"id":"sim-interaction-record","name":"Interaction Record and Outcome Classes","priority":"high","rule_count":1}
+  ],
+  "references": [],
+  "meta": {
+    "created": "2026-12-06",
+    "last_updated": "2026-12-06",
+    "rule_count": 2,
+    "structure_version": "2.0",
+    "canonical_sources": ["SKILL.md", "rules/"],
+    "compatibility": {"platforms":["GitHub Copilot","Codex","Claude Code","Cursor","Gemini CLI"]}
+  }
+}

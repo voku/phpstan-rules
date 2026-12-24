@@ -7,7 +7,7 @@ metadata:
 
 # Agent Loop Task Start
 
-**Trigger Anchor:** Starting a task or defining durable Contract intent -> recover reversible bootstrap, route through `enter`, define durable scope and validation, obtain named human approval before mutating code.
+**Trigger Anchor:** Starting a task or defining durable Contract intent -> recover reversible bootstrap, route through `enter`, define durable scope and validation, obtain the Contract approval the lifecycle asks for before mutating code.
 
 ## Pre-Lifecycle Workspace Bootstrap
 
@@ -26,14 +26,32 @@ tools/agent-loop/vendor/bin/agent-loop enter <task-id> --format=json
 
 For a new task, the kernel returns a `command_template` PLAN command. Fill missing Contract inputs from the request and repository evidence, execute without extra human confirmation, then call `enter` again and obey the structured `next_action_kind` / `next_action`.
 
-Approval records authority for the exact Contract revision; Run, Session and Recall preparation happens deterministically behind `enter`. Never fabricate an approval actor or self-approve. When you record a named human's explicit decision for them, keep their name in `--by` and pass `--recorded-by <your agent name>`; both are self-asserted attribution, not authenticated identity.
+Approval records authority for the exact Contract revision; Run, Session and Recall preparation happens deterministically behind `enter`. Never fabricate an approval actor. Approve a Contract yourself only when the lifecycle returns `workflow approve ... --delegated` as a `command_template`; use your own agent name in `--by`, never a person's, and never add `--delegated` to a `decision_required` approval. After a delegated approval, do not select another profile or reviewers unless the developer asked; the one exception is a committed `prose_review_profile` for a confirmed pure-prose task (see below). When you record a named human's explicit decision for them, keep their name in `--by` and pass `--recorded-by <your agent name>`; both are self-asserted attribution, not authenticated identity.
+
+For one small fix, `tools/agent-loop/vendor/bin/agent-loop quick "<goal>" --file=<path>` replaces plan, approval and pipeline. It approves its own Contract and has no independent review, so use it only when the developer asked for exactly this change in this conversation and all of this holds: at most two existing files and 60 changed lines, nothing left to decide, and no change to a public interface, a dependency, persisted data or what a safeguard enforces. Leave `--actor` out, so the record names no person who approved nothing. When one point is missing or unclear, or `quick` refuses, use `workflow plan`.
+
+When you present a Contract for approval, propose an execution profile with its reason. Select one (`workflow execution-profile`, before the first `enter`) only on the developer's word. Choose by what the change can break, not by its size:
+
+- `surgical` (one fresh review): a localized correction or addition with a regression test, such as one condition, one output field or a wording fix.
+- `standard` (independent correctness and blindspot reviews; the default): work across several components, and every change to what a safeguard enforces (review prompts and reviewer instructions, approval, commit authority, evidence acceptance). Such a change keeps two independent reviews.
+- `hardened` (adds architecture review, a hardening stage and independent verification): when the developer asks for it, or when a failure of the change would be hard to notice or to undo.
+
+When `enter` returned `references.project_planning`, the project committed planning choices. Use them for this proposal:
+
+- `prose_review_profile`: for a task whose actual changes are confirmed pure prose, propose this profile with its reason in the approval message (it can be `manual`, which runs no review), then select it after approval and before the next `enter`. The developer's approval of the message that names the profile is the word to select it. Under delegated approval the committed value counts as the developer's word for a confirmed pure-prose task and for nothing else. If the finished diff is no longer pure prose, supersede the Contract and use the normal profile.
+- `blindspot_policy: when_evidence`: for any other task, propose the correctness review alone (`--profile standard --reviewers correctness`; `--reviewers` replaces a configured `review.reviewers` list, so name its other reviewers too) unless concrete evidence (a concrete risk, a cross-component effect, a recurrence, a relevant finding) calls for the blind-spot reviewer too. `hardened` still applies where the list above calls for it.
+- `project_default`: propose nothing because of this setting.
+
+Keep the normal choice above when the classification is uncertain, or when the change touches templates, commands, agent instructions or what a safeguard enforces. Required reviewers always stay.
+
+When `enter` returned `references.external_ci`, the project's external CI runs those checks and a task finishes without waiting for them. Leave them out of `--validation` and list the focused commands that prove this change; list such a check only when the task needs its result before it finishes. When the reference names `prepare` commands, list the needed one before a command from a Git-ignored path such as `vendor/bin`. Never report it as passed: Loop did not verify it.
 
 ## Contract Intent & Scope
 
 A PLAN must carry enough durable intent that future agents do not need the chat context:
 - **Task ID:** Reuse a supplied stable external identifier (e.g. `ISSUE-123`). For an explicitly requested new local card without one, follow `agent-loop-workflow` to obtain the Kanban owner's generated card ID and reuse it unchanged. Never derive an ID by incrementing a branch-local maximum.
 - **Scope (`--file` / `--scope`):** Smallest stable boundary containing the change (single file or cohesive component directory plus tests; never the entire repo root).
-Before requesting Contract approval, identify the behavior being changed and inspect existing tests that assert it, including CLI inputs, persisted fields, outputs and error cases. Include affected test files in the proposed scope. Treat filename matches and search hits as leads, not proof of affected behavior.
+Before requesting Contract approval, identify the behavior being changed and inspect existing tests that assert it, including CLI inputs, persisted fields, outputs and error cases. Include affected test files and directly required companion files, such as the translation catalog for changed user-facing text, in the proposed scope. Inspect the owning integration rather than waiting for a test failure to reveal an obvious companion. Treat filename matches and search hits as leads, not proof of affected behavior.
 
 With `enter TASK --request '<task description>' --format=json`, inspect the available ranked Map candidates, bounded structural slices and blind spots before proposing scope. When the *separate, optional developer tool* `itp-context-source-hints` is installed, run it against relevant exact PHP files from those Map results (for example `vendor/bin/itp-context-source-hints --root=. --file=src/Ui/View.php`). It returns bounded, syntax-only `#[Rule]` identifiers and source digests, without loading project rule definitions. Do not infer absent dependencies from unavailable or stale Map evidence, absent ITP tooling, or a rule-free file.
 
@@ -43,7 +61,13 @@ Once you can name the changed symbol, list its structural readers from the curre
 For a required **scope-only** expansion after approval, batch paths with
 `workflow plan TASK --by ACTOR --supersede --add-scope PATH` (repeat
 `--add-scope` for each path). This preserves the Goal, validation,
-acceptance and other Contract intent and retires any active working Session.
+acceptance and other Contract intent. A revision that needs a new approval
+drops any active working Session; a carried revision (below) keeps the Session
+of an open Run.
+When a review or a clarification shows that one acceptance criterion claims
+more than was meant, supersede with that criterion reworded and nothing else
+changed. It is a new revision that needs its own approval, never a new reading
+of the approved one.
 When every added path is a file matching the project's
 `contract.focused_test_paths` globs, as committed at the Contract base commit,
 the new revision carries the current approval only when the Run lifecycle
@@ -51,17 +75,21 @@ allows it: the approved revision uses the `standard` execution profile and its
 Run was not retired or closed. Decide from the `workflow plan` result, not
 from the file names. A carried revision reports `approval.state: "carried"`
 with `approval.carried_from_revision` (text: "approval carried from revision N")
-and routes to `enter`, with no new human approval recorded. Any other result
+and routes to `enter`, with no new human approval recorded; `enter` then
+continues the open Run at its current stage (`"run_transition": "continued"`).
+A Run whose Session is done or dropped is replaced instead. Any other result
 routes to `decision_required`: it is an unapproved revision, so present the
 revised scope for named human approval before resuming. A `[WARN]` line names
-the reason when owner state could not be read or the committed
-`focused_test_paths` config has a problem; a retired or closed Run, a
+the reason when owner state could not be read, the committed
+`focused_test_paths` config has a problem, or the current Run refuses the carry
+(for example a recorded Learning decision or an unapplied Attention resolution);
+a retired or closed Run, a
 non-standard profile or a path that does not match is refused without one.
 Never exempt scripts, documentation or tests from scope authority
 automatically.
 
 - **Validation (`--validation`):** Real executable command (`composer ci` or focused test), one command per flag. `finish` needs passing evidence for each entry on its own, so a `;`, `&&` or `||` chain is a single all-or-nothing obligation that tends to fail late and force a new Contract revision with a new approval; `workflow plan` warns about it.
-- **Acceptance:** Specific outcome criteria that must hold.
+- **Acceptance:** Specific outcome criteria that must hold. With the PLAN template, `enter` returns Recall's `acceptance-criteria` recipe under `references.acceptance_criteria_prompt` (text output prints it): apply it to every criterion before `workflow plan`.
 
 ### Bad vs Good Contract Plan
 
@@ -119,8 +147,11 @@ Recall owns the recipe semantics. Do not restate RED/GREEN/REFACTOR here; the se
 
 ## After PLAN
 
+When the PLAN output carries `learning_precedents` (in text: "Learning precedent"), weigh them before you return to `enter`: each entry of `learning_precedents.precedents[]` is a LearningNote whose earlier case matched this candidate's files or tags. When its `status` is `blocked` or `unavailable`, the list is empty: relay its `message` with the approval request instead. Read each note's guidance and root cause, then check against the current repository whether that root cause applies to this change, for example whether a file the guidance couples with yours exists and would have to change. Revise the candidate with `workflow plan --supersede` (`--add-scope`) only where that evidence justifies it, and leave the scope as it is when the precedent does not apply. This needs no human and is no acknowledgement step: nothing is recorded per note, and an unrelated precedent costs one look. After a `--supersede`, a note already weighed for this candidate needs no second look; weigh only the new ones.
+
 Return to:
 ```bash
 tools/agent-loop/vendor/bin/agent-loop enter <task-id> --format=json
 ```
+For `decision_required`, follow the decision presentation guidance in `agent-loop-workflow`.
 Obey the canonical next step from `next_action`. Lower-level tools (`map`, `session`, `recall`) are diagnostics/recovery tools, not mandatory startup choreography.

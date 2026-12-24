@@ -1,0 +1,90 @@
+{
+  "version": "2.1.0",
+  "skill": {
+    "name": "code-review-simplicity",
+    "version": "2.1.0",
+    "description": "Simplicity-focused review lens for identifying unnecessary complexity, dead logic, unclear naming, duplicated behavior, and maintainability drag during code review.",
+    "author": "Agent Skills Team",
+    "license": "MIT",
+    "keywords": [
+      "code-clarity",
+      "code-review",
+      "code-review-simplicity",
+      "maintainability-review",
+      "readability-review",
+      "reduce-complexity",
+      "review-lens",
+      "simplicity-review"
+    ]
+  },
+  "name": "code-review-simplicity",
+  "description": "Targeted simplicity review lens for readability, cognitive load, premature abstraction, dead logic, naming, and bounds clarity.",
+  "license": "MIT",
+  "author": {
+    "name": "Agent Skills Team",
+    "url": "https://github.com/AsyrafHussin/agent-skills"
+  },
+  "categories": [
+    {
+      "id": "simp-premature-abstraction",
+      "name": "Premature Abstraction",
+      "priority": "high",
+      "rule_count": 1
+    },
+    {
+      "id": "simp-shallow-control-flow",
+      "name": "Control Flow",
+      "priority": "high",
+      "rule_count": 1
+    },
+    {
+      "id": "simp-bounds-range-clarity",
+      "name": "Bounds & Range",
+      "priority": "critical",
+      "rule_count": 1
+    },
+    {
+      "id": "simp-intention-revealing-naming",
+      "name": "Naming & Clarity",
+      "priority": "medium",
+      "rule_count": 1
+    },
+    {
+      "id": "simp-dead-code-elimination",
+      "name": "Dead Code & Symmetry",
+      "priority": "high",
+      "rule_count": 1
+    }
+  ],
+  "references": [
+    {
+      "title": "Pi Ensemble simplicity lens",
+      "url": "https://raw.githubusercontent.com/randomm/pi-ensemble/main/skill/code-review-simplicity/SKILL.md",
+      "type": "source"
+    },
+    {
+      "title": "A Philosophy of Software Design",
+      "url": "https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design",
+      "type": "reference"
+    }
+  ],
+  "meta": {
+    "created": "2026-05-26",
+    "last_updated": "2026-12-14",
+    "rule_count": 5,
+    "structure_version": "2.0",
+    "canonical_sources": [
+      "SKILL.md",
+      "rules/"
+    ],
+    "compatibility": {
+      "platforms": [
+        "GitHub Copilot",
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ]
+    }
+  }
+}

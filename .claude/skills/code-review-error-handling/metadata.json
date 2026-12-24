@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "skill": {
+    "name": "code-review-error-handling",
+    "version": "2.0.0",
+    "description": "Error-handling and resilience review lens for catching swallowed failures, unbounded I/O, missing timeouts, retry hazards, and partial-failure bugs during code review.",
+    "author": "Agent Skills Team",
+    "license": "MIT",
+    "keywords": [
+      "code-review",
+      "code-review-error-handling",
+      "error-handling-review",
+      "partial-failure",
+      "resilience-review",
+      "retry-logic",
+      "review-lens",
+      "timeout-discipline"
+    ]
+  },
+  "name": "code-review-error-handling",
+  "description": "Targeted resilience review lens for signalling, propagation, timeouts, retries, cleanup, and observable failure behavior.",
+  "license": "MIT",
+  "author": {
+    "name": "Agent Skills Team",
+    "url": "https://github.com/AsyrafHussin/agent-skills"
+  },
+  "categories": [
+    {"id":"err-signalling-hygiene","name":"Signalling","priority":"critical","rule_count":1},
+    {"id":"err-outcome-batch-discipline","name":"Outcome Messaging","priority":"high","rule_count":1},
+    {"id":"err-timeouts-cancellation","name":"Timeouts & Limits","priority":"critical","rule_count":1},
+    {"id":"err-retry-idempotency","name":"Retries & Idempotency","priority":"high","rule_count":1},
+    {"id":"err-cleanup-observability","name":"Cleanup & Logging","priority":"high","rule_count":1}
+  ],
+  "references": [
+    {"title":"Pi Ensemble error-handling lens","url":"https://raw.githubusercontent.com/randomm/pi-ensemble/main/skill/code-review-error-handling/SKILL.md","type":"source"},
+    {"title":"Release It! patterns","url":"https://pragprog.com/titles/mnee2/release-it-second-edition/","type":"reference"}
+  ],
+  "meta": {
+    "created": "2026-05-26",
+    "last_updated": "2026-09-14",
+    "rule_count": 5,
+    "structure_version": "2.0",
+    "canonical_sources": ["SKILL.md", "rules/"],
+    "compatibility": {
+      "platforms": ["GitHub Copilot", "Codex", "Claude Code", "Cursor", "Gemini CLI"]
+    }
+  }
+}

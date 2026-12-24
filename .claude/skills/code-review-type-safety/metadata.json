@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "skill": {
+    "name": "code-review-type-safety",
+    "version": "2.0.0",
+    "description": "Type-safety review lens for catching schema mismatches, unsafe coercions, missing annotations, and weak contracts during code review.",
+    "author": "Agent Skills Team",
+    "license": "MIT"
+  },
+  "name": "code-review-type-safety",
+  "description": "Targeted type-safety review lens for honest contracts, native types, shape validation, symmetric rigor, and truthful nullability.",
+  "license": "MIT",
+  "categories": [
+    {"id":"type-strict-native-declarations","name":"Native Declarations","priority":"critical","rule_count":1},
+    {"id":"type-shape-validation-boundaries","name":"Shape Validation","priority":"critical","rule_count":1},
+    {"id":"type-symmetric-rigor","name":"Symmetric Rigor","priority":"high","rule_count":1},
+    {"id":"type-nullability-truthfulness","name":"Honest Nullability","priority":"high","rule_count":1}
+  ],
+  "references": [
+    {"title":"Pi Ensemble type-safety lens","url":"https://raw.githubusercontent.com/randomm/pi-ensemble/main/skill/code-review-type-safety/SKILL.md","type":"source"},
+    {"title":"PHPStan Documentation","url":"https://phpstan.org/user-guide/getting-started","type":"reference"}
+  ],
+  "meta": {
+    "created": "2026-05-26",
+    "last_updated": "2026-09-14",
+    "rule_count": 4,
+    "structure_version": "2.0",
+    "canonical_sources": ["SKILL.md", "rules/"],
+    "compatibility": {"platforms":["GitHub Copilot","Codex","Claude Code","Cursor","Gemini CLI"]}
+  }
+}
