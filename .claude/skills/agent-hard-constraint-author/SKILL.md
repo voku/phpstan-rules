@@ -17,21 +17,21 @@ Use this skill when repeated learning should become an executable check. The poi
 
 ```bash
 vendor/bin/agent-learning constraint-export \
-  --root infra/doc/agent-learning \
   --proposal proposal.2026-06-15.001
 ```
+
+   The export prints the next step and appends it to the exported generation prompt: the command, its preconditions and the manifest it produces.
 
 4. Inspect the mode in specification.json and the exported examples.json:
    - `generate`: inspect the exported examples.json before coding. Use the examples as structural precedent (rule/fixer interface, error identifiers, configuration), semantic-neighbor precedent (similar AST nodes, token traversal, type checks), and validation precedent (fixture structure). Implement the rule in the consuming project, not in this package, unless the rule is package-generic. Include valid, invalid, boundary, and false-positive fixtures where the engine supports fixtures, then register the rule in the consuming project's analyzer configuration.
    - `adopt_existing`: the configured target rule and registration files already exist. Do **not** generate duplicate enforcement or synthetic fixtures merely to satisfy the promotion path. Validate the existing enforcement against the approved constraint semantics and historical bad/good states using the exported validation commands.
 5. Validate both directions appropriate to the selected mode. For generated rules, the invalid fixture must fail with the intended rule identifier and the valid fixture plus real target files must pass. For adopted enforcement, prove the historical bad state is rejected and a valid good state remains accepted by the existing target.
-6. Record validation evidence and content hashes before marking the proposal applied.
-7. Activate the manifest only after implementation/adoption and validation:
+6. Record validation evidence in a JSON report before marking the proposal applied. `apply` rejects it unless it has non-empty arrays `generated_files`, `tests`, `content_hashes`, non-empty strings `registration_file`, `commit`, and a non-empty object `validation_result`.
+7. Activate the manifest only after implementation/adoption and validation. `constraint-loop` refuses a candidate Proposal: a named human approves it first with `proposal-approve <id> --by <name>`, or passes `--approve-candidate` with their own name in `--by`. An agent never picks the approver or adds `--approve-candidate` on its own. For an already applied Proposal, run `constraint-activate --proposal <id>` instead. The step is complete when the command prints `Activated constraint manifest: <path>` and that manifest is `active`.
 
 ```bash
 : "${VALIDATION_JSON:?Set VALIDATION_JSON to an existing reviewed validation report}"
 vendor/bin/agent-learning constraint-loop \
-  --root infra/doc/agent-learning \
   proposal.2026-06-15.001 \
   --by agent \
   --commit working-tree \

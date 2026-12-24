@@ -31,4 +31,53 @@ For a governed task, read the `prompting` projection from `agent-loop workflow c
    - Observability & secrecy: are failure paths actionable for operators without logging credentials, tokens, or personal data?
    - User feedback: does every reachable branch (including failure/early return) provide explicit user feedback?
    - Backward compatibility: does the change break existing callers, database schemas, serialized formats, or public API contracts?
+   - Irreversible external writes: a write to another system (a directory service, a mail or remote API, files outside the transaction) is not undone by a local database rollback. Check the order of the steps and what remains when the local part fails after the external write.
+   - Audit trail: is an irreversible or security-relevant write recorded before it happens, so that a failure in between still leaves evidence?
+   - Abstraction justification: a new helper, enum, interface or layer needs evidence of repeated pain at its call sites; without it, prefer the local change.
 4. **Actionable Mitigations**: identify the single dominant hidden trade-off and name the smallest constructive next action.
+
+## Triage Before Blocking
+
+In a governed pipeline review stage, the stage prompt states the triage rule and the result format. Use those and skip the rest of this section and the next one.
+
+For any other review, read [references/triage.md](references/triage.md) before you decide whether a finding blocks. A blocking finding is a blind spot that must be fixed before approval; report every other finding as non-blocking.
+
+## Verdict and Resolution Outside a Governed Stage
+
+A prompt that `review blindspots` generated names its own result headings: use those. For any other review outside a governed stage, end with exactly one verdict and exactly one resolution:
+
+- Verdict: `REJECT`, `ACCEPT WITH CONSTRAINTS`, `MINIMAL PATCH FIRST`, `DEFER` or `GATHER EVIDENCE FIRST`, with a one-sentence justification.
+- Resolution: the single next action, or one sharp question with a recommended default.
+- Hand off to at most one specialist skill, or none.
+
+```markdown
+### BLIND SPOT: <target>
+
+#### Evidence Analysis
+- Observed: <facts verified in code or command output>
+- Inferred: <structural consequences>
+- Unknown: <what needs runtime evidence or a maintainer answer>
+
+#### Repo Pattern Check
+<where the change follows or drifts from the repository's established patterns>
+
+#### Core Structural Defect
+<the hidden trade-off, unsafe assumption or premature abstraction>
+
+#### Trade-off Calculus
+- Easier now: <why the shortcut is tempting>
+- Breaks later: <how it fails under scale, concurrency or maintenance>
+
+### VERDICT: <REJECT | ACCEPT WITH CONSTRAINTS | MINIMAL PATCH FIRST | DEFER | GATHER EVIDENCE FIRST>
+<one-sentence justification>
+
+### Resolution Node
+<one next action, or one sharp question with a recommended default>
+
+### Recommended Next Specialist
+<skill name or none>
+```
+
+## Project Overlays
+
+A project keeps its own seams, architecture records and specialist map in a thin overlay skill that tells the agent to follow this skill first and lists only what is specific to the project. Keep the generic review rules here, so there is one place to maintain them.

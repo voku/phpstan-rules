@@ -1,0 +1,14 @@
+{
+    "contract_revision": 1,
+    "contract_source": {
+        "path": ".agent-loop/contracts/VPR-16/contract.json",
+        "sha256": "sha256:96e872050f58ab5fd035926dbb85e7b6152fd190486a8a6c525921bb91b4325c"
+    },
+    "kind": "governed_run",
+    "learning_root": ".agent-loop/learning",
+    "prepared_at": "2026-12-24T11:37:27+00:00",
+    "run_id": "run:VPR-16:31485d5a4cb1e5d0",
+    "schema_version": "1.0",
+    "session_id": "2026-12-24-vpr-16-r1-91c3f74a",
+    "task_id": "VPR-16"
+}

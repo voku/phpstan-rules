@@ -11,10 +11,10 @@ Use this skill when a project wants to run `voku/agent-learning` locally. The go
 
 ## Fast Path
 
-1. Locate or create the learning root, commonly `infra/doc/agent-learning`, `.agent-learning`, `docs/agent-learning`, or `agent-learning`.
+1. Use the one learning root of the project. Without `--root` the commands take the learning root that the agent-loop settings of the project name, else `.agent-loop/learning`, looking from the current directory upwards; pass `--root <path>` only for a project that keeps it elsewhere. Look for an existing root before you create `.agent-loop/learning`, and never create a second one.
 2. Add config.json when the project layout is not obvious or generated constraints need project-relative paths. Use the [maintained configuration example](https://github.com/voku/agent-learning/blob/main/examples/agent-learning/config.json) as the source of truth; adapt `project_root` and other paths to the actual consuming repository. Do not copy example defaults blindly.
 
-3. Capture raw experience as findings first. Create validated Findings through the typed `FindingCreator` owner API from PHP hosts, or `finding-create` from the standalone CLI, instead of hand-writing the package storage schema.
+3. Capture raw experience as a candidate Finding with `finding-capture`. A candidate becomes valid through a human: ask them to confirm the conclusion, then record it with `finding-transition <id> validated --by <human> --conclusion "<what they confirmed>"`. Never validate your own Finding. Add `--session <id>` when a host binds Findings to its run. When a human has already confirmed the conclusion, `finding-create` (or the typed `FindingCreator` owner API from PHP hosts) writes the validated Finding in one step. Never hand-write the package storage schema.
 4. Classify reusable learning explicitly:
    - `ADD_LEARNING_NOTE` is the default for a useful solved case that should remain precedent rather than active guidance. Author it through the package-owned `agent-learning-note` skill and `agent-learning-note prepare/publish` owner boundary; never write `notes/**` directly.
    - `NO_DURABLE_LEARNING` preserves a real reusable `pattern_key` + `validation_case` lineage when deterministic enforcement or another existing durable owner already owns the lesson; it must not make a LearningNote or Memory promotion-ready merely because more evidence arrived.
@@ -28,11 +28,32 @@ Use this skill when a project wants to run `voku/agent-learning` locally. The go
 9. Use `guidance-evaluate` only with immutable recall-selection and per-guidance outcome events from `voku/agent-recall-compiler`; it may write candidate proposals, never approved/applied guidance.
 10. Run validation before handing off the output.
 
+## When to record, measure and repair
+
+- **Skip Learning** for routine low-risk work, one-off noise and transient state. When the developer asks to change a skill or doc directly, use that guidance's owning workflow; do not create Learning evidence first. A new reusable manifestation of a lesson that a test or another owner already covers is not skipped: record it as `NO_DURABLE_LEARNING` with its `pattern_key` and `validation_case`, as above.
+- **Measure before you promote.** A Finding mined from session history records what a past session believed, not what the repository does today. Before it becomes a rule, a gate or a guidance line, back its claim with a count, a date range and one real example from the repository or recorded data. Word or identifier overlap is not evidence that a lesson is covered or resolved; read the matched lines. A scope path that no longer exists shows that the scope needs maintenance: find the code's current location, then judge separately whether the lesson still holds.
+- **Cover the backlog.** A distillation pass covers the whole validated backlog, not only the current session. End with the backlog clear, or name every deferred Finding and its reason; handling only the newest Findings is recency bias.
+- **Keep reproductions inert.** Do not store live source code below the learning root, where project analysis or test discovery may pick it up. Exercise a reproduction in a scratch location or the owning package and keep examples as inert text files.
+- **Concurrent writes and package defects.** A "modified since read" error under the learning root is a real concurrent write: re-read, take the next free id and confirm the record you wrote. On a command failure, read the failing package source to tell invalid local data from a package defect. Never hand-edit installed dependencies or weaken local data to make a command pass; repair a reproduced defect in the owning package with a regression test.
+
 ## Commands
 
 ```bash
+# A lesson nobody has confirmed yet: a candidate, then the decision of a human.
+vendor/bin/agent-learning finding-capture \
+  --task PROJECT-123 \
+  --by agent \
+  --scope src/ \
+  --observation "Observed behavior." \
+  --hypothesis "Possible reusable explanation." \
+  --evidence "Where it was observed."
+
+vendor/bin/agent-learning finding-transition finding.2026-06-15.001 validated \
+  --by <human> \
+  --conclusion "What the human confirmed."
+
+# A conclusion a human has already confirmed: one step.
 vendor/bin/agent-learning finding-create \
-  --root infra/doc/agent-learning \
   --task PROJECT-123 \
   --session session_PROJECT-123 \
   --by agent \
@@ -47,27 +68,26 @@ vendor/bin/agent-learning finding-create \
 vendor/bin/agent-learning finding-classify \
   finding.2026-06-15.001 \
   NO_DURABLE_LEARNING \
-  --root infra/doc/agent-learning \
   --pattern-key phpstan.rule.fixtures.stay.out.of.process \
   --given "The pattern is already owned by deterministic enforcement." \
   --when "A new validated manifestation strengthens the same pattern." \
   --then "Preserve lineage without creating new soft guidance."
 
-vendor/bin/agent-learning validate --root infra/doc/agent-learning
-vendor/bin/agent-learning prepare --root infra/doc/agent-learning --task PROJECT-123
-vendor/bin/agent-learning proposal-validate --root infra/doc/agent-learning --proposal proposal.2026-06-15.001.json
+vendor/bin/agent-learning validate
+vendor/bin/agent-learning prepare --task PROJECT-123
+vendor/bin/agent-learning proposal-validate --proposal proposal.2026-06-15.001.json
 : "${RECALL_SELECTION_HISTORY:?Set RECALL_SELECTION_HISTORY to the immutable recall-selection history path}"
 : "${GUIDANCE_OUTCOME_HISTORY:?Set GUIDANCE_OUTCOME_HISTORY to the immutable per-guidance outcome history path}"
-vendor/bin/agent-learning guidance-evaluate --root infra/doc/agent-learning --selection-history "$RECALL_SELECTION_HISTORY" --outcome-history "$GUIDANCE_OUTCOME_HISTORY"
+vendor/bin/agent-learning guidance-evaluate --selection-history "$RECALL_SELECTION_HISTORY" --outcome-history "$GUIDANCE_OUTCOME_HISTORY"
 ```
 
 ## From validated Finding to applied memory or skill guidance
 
 Never write a lesson straight into MEMORY.md, a skill or a doc. That leaves no evidence, no overlap check, no named approver and no proof that the wording landed. The path below produces all four, and each step fails closed when the one before it was skipped.
 
-1. `finding-create` with real text: observation, hypothesis, conclusion, scope, evidence. The tools write immutable records, so never run it with placeholder arguments just to learn the syntax.
-2. `validate`, then `prepare --finding <id>`. `prepare` only writes a consolidation prompt; it does not produce the result.
-3. The agent authors one consolidation result JSON (shape: README "Example Proposal" and "Proposal Validation", or copy the nearest existing result for the same `target_type`). Set `boundary` and `remaining_uncertainty` honestly: a single measured manifestation stays low-authority precedent. Put the exact guidance text in `new`.
+1. A validated Finding (Fast Path step 3) with real text: observation, hypothesis, conclusion, scope, evidence. The tools write immutable records, so never run them with placeholder arguments just to learn the syntax.
+2. `validate`, then `prepare --finding <id>` (`--format=json` for hosts). `prepare` writes the consolidation prompt and prints the next step for the Findings' classification: classify first, split a mixed selection, author a LearningNote through `agent-learning-note`, or author a result with `agent-skill-promotion` and import it. Follow that step; it does not produce the result itself.
+3. The agent authors one consolidation result JSON from the prompt's "Required result schema" section; do not reconstruct the format from older Proposal files or the validator source. Set `boundary` and `remaining_uncertainty` honestly: a single measured manifestation stays low-authority precedent. Put the exact guidance text in `new`.
 4. `proposal-import --input <result>` runs the memory overlap check, then `proposal-validate`.
 5. Stop. A named human runs `proposal-approve --by <name>`. An agent recommends and never picks the approver.
 6. Before editing the target, inspect every applied proof that pins it and compare its reviewed guidance with the intended final wording. If any guidance will change or disappear, create and validate the corresponding reviewed REPLACE proposal(s), then have a named human approve them. Record each `<drifted-id>=<replacement-id>` mapping. Do not edit the target until all required replacement approvals are in place.
@@ -91,7 +111,6 @@ vendor/bin/agent-learning proposal-reanchor MEMORY.md --auto
 
 # Or with explicit actor and reason:
 vendor/bin/agent-learning proposal-reanchor MEMORY.md \
-  --root infra/doc/agent-learning \
   --by maintainer \
   --reason 'The shared guidance file changed legitimately outside this proposal.'
 ```
@@ -102,8 +121,7 @@ When consolidation already recorded the triage on a candidate Proposal (`learnin
 
 ```bash
 vendor/bin/agent-learning finding-classify finding.2026-06-15.001 \
-  --from-proposal proposal.2026-06-16.001 \
-  --root infra/doc/agent-learning
+  --from-proposal proposal.2026-06-16.001
 ```
 
 It requires a candidate Proposal that cites the Finding, refuses `--pattern-key`/`--given`/`--when`/`--then` alongside it, and checks an explicit classification argument against the Proposal. It does not approve, reject or apply the Proposal: a Memory candidate whose `learning_decision` is `ADD_LEARNING_NOTE` still needs its own named closure once the LearningNote exists. Close it with `proposal-reject`; `proposal-acknowledge` only accepts candidates whose `action` is `NO_DURABLE_LEARNING` and refuses any other action.
@@ -112,17 +130,15 @@ For a Finding already classified `ADD_LEARNING_NOTE`, the deterministic Learning
 
 ```bash
 vendor/bin/agent-learning-note prepare \
-  --root infra/doc/agent-learning \
   --finding finding.2026-06-15.001
 
 # Author one bounded candidate with the package-owned agent-learning-note skill.
 
 vendor/bin/agent-learning-note publish \
-  --root infra/doc/agent-learning \
   --input learning-note-candidate.json
 ```
 
-`finding-create` writes one `status=validated` record, allocates its ID when `--id` is omitted, and creates `findings/validated/` when needed. Repeat `--scope` and `--evidence-json` for multiple values. Scope decides where the lesson can be delivered later: a LearningNote inherits it, and Recall selects the note only for tasks touching that scope. When the lesson is about a decision whose home is wider than the incident's files, add that home as another `--scope`. A file scope matches only that file, so use the directory when the lesson must reach sibling files; add the owner class file as well only when tasks touching that file also need the note. If every entry is a single file, the output carries a non-blocking `scope_advisories` entry `scope_names_only_files`. `finding-id` remains available when an ID must be allocated before the record can be created.
+`finding-create` writes one `status=validated` record, so use it only for a conclusion a human confirmed. It allocates its ID when `--id` is omitted, and creates `findings/validated/` when needed. Repeat `--scope` and `--evidence-json` for multiple values. Scope decides where the lesson can be delivered later: a LearningNote inherits it, and Recall selects the note only for tasks touching that scope. When the lesson is about a decision whose home is wider than the incident's files, add that home as another `--scope`. A file scope matches only that file, so use the directory when the lesson must reach sibling files; add the owner class file as well only when tasks touching that file also need the note. If every entry is a single file, the output carries a non-blocking `scope_advisories` entry `scope_names_only_files`. `finding-id` remains available when an ID must be allocated before the record can be created.
 
 Use `--task-id-pattern` when the consuming project does not use the default ticket format.
 

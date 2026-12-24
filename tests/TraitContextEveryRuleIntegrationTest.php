@@ -265,6 +265,28 @@ final class TraitContextEveryRuleIntegrationTest extends PHPStanTestCase
         static::assertSame([], $this->linesAndIdentifiers('GuardedConstantsInMatch'));
     }
 
+    /**
+     * Only the worker processes of a real run drop bytes that are not valid UTF-8, because they send JSON.
+     */
+    public function testConstantsCanDifferInBytesThatAreNotValidUtf8(): void
+    {
+        \exec(\sprintf(
+            '%s %s analyse --configuration=%s --error-format=json --no-progress --memory-limit=1G 2>&1',
+            \escapeshellarg(\PHP_BINARY),
+            \escapeshellarg(\dirname(__DIR__) . '/vendor/bin/phpstan'),
+            \escapeshellarg(self::FIXTURES . 'binary-constants.neon')
+        ), $output);
+        $report = \json_decode((string) \end($output), true);
+
+        static::assertIsArray($report, \implode(\PHP_EOL, $output));
+        static::assertSame(
+            [['Identical: Insane comparison between \'\' and \'\'.', 18]],
+            \array_map(static function (array $message): array {
+                return [$message['message'], $message['line']];
+            }, \array_merge([], ...\array_column($report['files'], 'messages')))
+        );
+    }
+
     public function testUsingClassesCanHaveDifferentReasonsForAFinding(): void
     {
         $firstLineOfTheTable = 53;

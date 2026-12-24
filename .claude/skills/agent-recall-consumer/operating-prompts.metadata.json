@@ -2,6 +2,23 @@
   "schema_version": "1.0",
   "recipes": [
     {
+      "id": "acceptance-criteria",
+      "title": "Write checkable acceptance criteria",
+      "description": "Write or narrow acceptance criteria so that a reviewer can decide each one from the change and the named evidence.",
+      "purpose": "plan",
+      "arguments": [],
+      "aliases": [
+        "acceptance criteria",
+        "checkable criteria",
+        "narrow a criterion",
+        "Abnahmekriterien"
+      ],
+      "intents": [
+        "write acceptance criteria a reviewer can decide from the change",
+        "narrow one acceptance criterion after a review or clarification"
+      ]
+    },
+    {
       "id": "adversarial-review",
       "title": "Adversarial review",
       "description": "Challenge an implementation with concrete failure-mode hypotheses.",
@@ -53,7 +70,7 @@
     {
       "id": "clarify-missing-inputs",
       "title": "Clarify missing inputs",
-      "description": "Turn evidence gaps into a bounded, ordered list of questions and commands needed before work can proceed.",
+      "description": "Turn evidence gaps into a bounded, ordered list of questions and commands needed before work can proceed; a human taking part gets a turn to ask back.",
       "purpose": "start",
       "arguments": [
         {
@@ -166,6 +183,34 @@
         "simplify checkpoint state store recovery implementation by deleting redundant replay code",
         "Vereinfache den Code durch Löschen statt neue Abstraktionen",
         "prefer safe deletion before extension"
+      ]
+    },
+    {
+      "id": "developer-interview",
+      "title": "Developer interview",
+      "description": "Ask the developer, in one batch, about the business rules a task depends on that neither the code nor the project's documents state, then answer their questions back from evidence.",
+      "purpose": "start",
+      "arguments": [
+        {
+          "name": "maximum_questions",
+          "type": "integer",
+          "required": true,
+          "description": "Maximum number of interview questions to ask in the batch.",
+          "minimum": 1,
+          "examples": [
+            3,
+            5
+          ]
+        }
+      ],
+      "aliases": [
+        "developer interview",
+        "business rules interview",
+        "Entwickler-Interview"
+      ],
+      "intents": [
+        "interview the developer about business rules the code does not state",
+        "ask the developer before approving a task's scope"
       ]
     },
     {

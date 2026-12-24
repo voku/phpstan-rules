@@ -427,3 +427,62 @@ function switchArraySubject(array $items, array $nonEmpty, bool $flag, ?bool $ma
 
     return 8;
 }
+
+/**
+ * `$subject == $arm` compares the value of the arm, whatever operator the arm contains.
+ *
+ * @param array<int, string> $items
+ * @param false|null         $empty
+ */
+function switchOperatorInAnArm(array $items, $empty, bool $flag, string $name, ?string $label, \DateTimeImmutable $date, \stdClass $object): int
+{
+    // Error: the arm is negated, not the array
+    switch ($items) {
+        case !$flag:
+            return 1;
+    }
+
+    // Error
+    switch ($items) {
+        case $empty:
+            return 2;
+    }
+
+    // OK: the arm is a comparison of its own
+    switch (false) {
+        case $name != 'a':
+            return 3;
+    }
+
+    // Error, but not because of a double negation
+    switch (0) {
+        case $name != 'a':
+            return 4;
+    }
+
+    // Error: always false
+    switch (['foo']) {
+        case 1 != 1:
+            return 5;
+    }
+
+    // Error: the arm is `$label` or 'x'
+    switch ($date) {
+        case $label ?? 'x':
+            return 6;
+    }
+
+    // Error: the object has a method for this
+    switch ($object) {
+        case $label ?? 'x':
+            return 7;
+    }
+
+    // Error: always true
+    switch ([]) {
+        case 1 != 1:
+            return 8;
+    }
+
+    return 9;
+}

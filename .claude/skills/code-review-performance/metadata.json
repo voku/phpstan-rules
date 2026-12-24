@@ -1,0 +1,49 @@
+{
+  "version": "3.0.1",
+  "skill": {
+    "name": "code-review-performance",
+    "version": "3.0.1",
+    "description": "Performance-focused review lens for identifying inefficiencies, high-cost query shapes, resource waste, and worst-case scalability issues during code review.",
+    "author": "Agent Skills Team",
+    "license": "MIT",
+    "keywords": [
+      "code-review",
+      "code-review-performance",
+      "find-bottlenecks",
+      "n+1-review",
+      "performance-review",
+      "resource-usage",
+      "review-lens",
+      "scalability-review"
+    ]
+  },
+  "name": "code-review-performance",
+  "description": "Targeted performance review lens for query shape, algorithmic complexity, memory management, caching, and network I/O.",
+  "license": "MIT",
+  "author": {
+    "name": "Agent Skills Team",
+    "url": "https://github.com/AsyrafHussin/agent-skills"
+  },
+  "categories": [
+    {"id":"perf-database-nplusone","name":"Database Performance","priority":"critical","rule_count":1},
+    {"id":"perf-algorithmic-collections","name":"Algorithmic Complexity","priority":"critical","rule_count":1},
+    {"id":"perf-memory-streaming","name":"Memory Management","priority":"high","rule_count":1},
+    {"id":"perf-caching-invalidation","name":"Caching Strategy","priority":"high","rule_count":1},
+    {"id":"perf-network-batching","name":"Network I/O & Batching","priority":"high","rule_count":1},
+    {"id":"perf-empirical-scaling","name":"Empirical Scaling","priority":"high","rule_count":1}
+  ],
+  "references": [
+    {"title":"Pi Ensemble performance lens","url":"https://raw.githubusercontent.com/randomm/pi-ensemble/main/skill/code-review-performance/SKILL.md","type":"source"},
+    {"title":"High Performance MySQL","url":"https://www.oreilly.com/library/view/high-performance-mysql/9781492080503/","type":"reference"}
+  ],
+  "meta": {
+    "created": "2026-05-26",
+    "last_updated": "2026-12-16",
+    "rule_count": 6,
+    "structure_version": "2.0",
+    "canonical_sources": ["SKILL.md", "rules/"],
+    "compatibility": {
+      "platforms": ["GitHub Copilot", "Codex", "Claude Code", "Cursor", "Gemini CLI"]
+    }
+  }
+}

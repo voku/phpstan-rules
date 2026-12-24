@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "skill": {
+    "name": "code-review-architecture",
+    "version": "2.0.0",
+    "description": "Architecture-focused review lens for assessing coupling, module boundaries, abstraction quality, and rollback-safe design during code review.",
+    "author": "Agent Skills Team",
+    "license": "MIT"
+  },
+  "name": "code-review-architecture",
+  "description": "Targeted architecture review lens for design quality, coupling, cohesion, boundaries, and rollback-safe side effects.",
+  "license": "MIT",
+  "categories": [
+    {"id":"arch-transaction-side-effects","name":"Transactions & Rollback","priority":"critical","rule_count":1},
+    {"id":"arch-separation-domain-presentation","name":"Separation of Concerns","priority":"critical","rule_count":1},
+    {"id":"arch-coupling-cohesion","name":"Coupling & Cohesion","priority":"high","rule_count":1},
+    {"id":"arch-unidirectional-data-flow","name":"Data Flow","priority":"high","rule_count":1},
+    {"id":"arch-contract-rigor-extensibility","name":"Contract Rigor","priority":"medium","rule_count":1}
+  ],
+  "references": [
+    {"title":"Pi Ensemble architecture lens","url":"https://raw.githubusercontent.com/randomm/pi-ensemble/main/skill/code-review-architecture/SKILL.md","type":"source"},
+    {"title":"Clean Architecture","url":"https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html","type":"reference"}
+  ],
+  "meta": {
+    "created": "2026-05-26",
+    "last_updated": "2026-09-14",
+    "rule_count": 5,
+    "structure_version": "2.0",
+    "canonical_sources": ["SKILL.md", "rules/"],
+    "compatibility": {"platforms":["GitHub Copilot","Codex","Claude Code","Cursor","Gemini CLI"]}
+  }
+}

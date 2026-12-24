@@ -67,4 +67,4 @@ tools/agent-loop/vendor/bin/agent-loop session checkpoint TASK-1 \
 
 ## Before Review & Close
 
-Record the "Ready for review" checkpoint, then transition immediately to `agent-loop-review-close`. Do not duplicate review or close choreography here.
+Record the "Ready for review" checkpoint, then follow the current `next_action`. Use `agent-loop-review-close` when it asks for review or close-out. Do not duplicate review or close choreography here.

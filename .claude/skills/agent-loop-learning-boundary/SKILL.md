@@ -25,14 +25,14 @@ Findings are **not** durable memory. A Run learning close-out records what happe
 | Situation | Status | Command Template | Required Arguments |
 |---|---|---|---|
 | Reusable lesson discovered | `findings_recorded` | `tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> --finding <id> --by <actor>` | `--finding <id>`, `--by` |
-| One-off fix / already known, no review observations | `no_durable_learning` | `tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> --status no_durable_learning --by <actor>` | `--status`, `--by` |
+| One-off fix / already known | `no_durable_learning` | `tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> --status no_durable_learning --by <actor> [--reason <why>]` | `--status`, `--by`; `--reason` while review observations exist |
 | Out-of-scope follow-up | `follow_up_required` | `tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> --follow-up <ref> --by <actor>` | `--follow-up <ref>`, `--by` |
 
-`--finding` and `--follow-up` already state the decision. `--reason` is optional context: do not write a sentence to say nothing durable was learned.
+`--finding` and `--follow-up` already state the decision. `--reason` is optional context: do not write a sentence to say nothing durable was learned. The one exception: `no_durable_learning` while passing reviews recorded observations needs a reason that says why they need no durable Learning.
 
 ## Fast Path Sequence
 
-1. **Recall Close-out:** Log the compiled draft so Recall records the selected guidance as machine evidence. Add outcome rows only for guidance you actually judged; an untouched sparse draft is valid when nothing notable happened. A `helpful` row needs `attribution`: `seen_before_decision` is `false` when you first opened the guidance while filling the draft, and `also_prescribed_by` lists the task prompt, Contract, skill, template, Constraint, or repository docs that already prescribed the same decision (`[]` only if nothing else did). Honest `false`/non-empty answers are valid evidence; do not tune them toward attribution. If `finish` reports `learning_maintenance`, a relevant LearningNote was withheld for evidence drift in files you touched: review it with the named command and republish or retire it only through the Learning owner.
+1. **Recall Close-out:** Log the compiled draft so Recall records the selected guidance as machine evidence. Add outcome rows only for guidance you actually judged; an untouched sparse draft is valid when nothing notable happened. A `helpful` row needs `attribution`: `seen_before_decision` is `false` when you first opened the guidance while filling the draft, and `also_prescribed_by` lists the task prompt, Contract, skill, template, Constraint, or repository docs that already prescribed the same decision (`[]` only if nothing else did). Honest `false`/non-empty answers are valid evidence; do not tune them toward attribution. If `finish` reports `learning_maintenance`, a relevant LearningNote was withheld for evidence drift in files you touched: review it with the named command and republish or retire it only through the Learning owner. Its `note_scope` and `matching_note_scope` (the entries that matched your files) are review context: the withheld note is not active guidance, and its scope entries are not changes this task must make.
    ```bash
    tools/agent-loop/vendor/bin/agent-loop recall log-outcome \
      --draft <recall-root>/<task-id>/recall-log.draft.json \
@@ -44,22 +44,32 @@ Findings are **not** durable memory. A Run learning close-out records what happe
    tools/agent-loop/vendor/bin/agent-loop learn validate
    ```
 3. **Evaluate Reusable Learning, Then Record the Decision:** Before choosing the Learning disposition, decide whether the run exposed an evidence-backed reusable lesson. Finding creation stays sparse, but this evaluation is not optional.
-   - First read the observations that passing reviews recorded: `review_observations` in `tools/agent-loop/vendor/bin/agent-loop pipeline status <task-id> --format=json`, also projected under `learning_disposition` in the `finish` JSON. While any exist, `no_durable_learning` is refused: capture the reusable ones as Findings and/or link the issue that tracks the rest with a follow-up reference.
-   - Reusable lesson: capture it through the Learning owner, then reference the resulting Finding:
+   - First read the observations that passing reviews recorded: `review_observations` in `tools/agent-loop/vendor/bin/agent-loop pipeline status <task-id> --format=json`, also projected under `learning_disposition` in the `finish` JSON. While any exist, capture the reusable ones as Findings and/or link the issue that tracks the rest with a follow-up reference. `no_durable_learning` stays allowed only with a reason that says why they need no durable Learning (`finish --learning-reason <text>`, `workflow learn --reason <text>`).
+   - Reusable lesson: capture it through the Learning owner with the governed Run's session, then reference the resulting Finding. `finish` and `workflow learn` accept only a validated Finding whose task and session match the Run; without `--session` the owner stores `manual:<finding-id>` and both refuse the Finding for this Run. A captured Finding stays a candidate until a human validates it; when the human's validated conclusion is already known at finish time, `finish` records it with the Run's session instead, from one aligned set of `--finding-observation`, `--finding-hypothesis`, `--finding-conclusion`, `--finding-confidence` and `--finding-sensitivity`.
+   - A Finding's scope decides where Recall later offers the lesson. `finish --finding-*` gives it the Contract scope, where the fix happened. When the lesson applies elsewhere, capture it with `--scope <where it applies>` (repeatable; the directory when sibling files must receive it).
      ```bash
+     tools/agent-loop/vendor/bin/agent-loop workflow status <task-id> --details --format=json  # session id: manifest.references.session.session_id
      tools/agent-loop/vendor/bin/agent-loop learn capture \
        --task <task-id> \
+       --session <session-id> \
        --by <actor> \
        --observation "<what happened>" \
        --hypothesis "<why it happened>" \
-       --evidence "<where it was observed>"
+       --evidence "<where it was observed>" \
+       --scope <where the lesson applies>
+     ```
+     The captured Finding is a candidate, and `workflow learn` refuses a candidate. Ask the human to confirm the conclusion, then run both commands, the first under the name of that human. Without an answer, record `follow_up_required` with a reference instead.
+     ```bash
+     tools/agent-loop/vendor/bin/agent-loop learn finding-transition <finding-id> validated \
+       --by <human> \
+       --conclusion "<what they confirmed>"
 
      tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> \
        --finding <finding-id> \
        --by <actor>
      ```
    - Concrete out-of-scope work remains: record `follow_up_required` with its real reference.
-   - No reusable lesson, no follow-up, and no recorded review observations: explicitly record `no_durable_learning`:
+   - No reusable lesson and no follow-up: explicitly record `no_durable_learning` (add `--reason <why>` while review observations exist):
      ```bash
      tools/agent-loop/vendor/bin/agent-loop workflow learn <task-id> \
        --status no_durable_learning \
@@ -67,6 +77,8 @@ Findings are **not** durable memory. A Run learning close-out records what happe
      ```
 
    Do not choose `no_durable_learning` merely to make the Run complete.
+
+4. **Optional Post-Close Work:** After `findings_recorded`, a complete `finish` lists optional post-close work in `optional_follow_ups`. Its `finding_classify` entry names the Findings Learning still offers to classify: run its `command_template` for each one with the `agent-learning-consumer` skill. Its `learning_note` entry names Findings classified `ADD_LEARNING_NOTE`, for `agent-learning-note`. The Run is already complete, and neither step approves guidance.
 
 ### Bad vs Good Learning Disposition
 
@@ -80,7 +92,7 @@ tools/agent-loop/vendor/bin/agent-loop workflow learn TASK-1 --status findings_r
 ### Good
 Separating task close-out from durable promotion:
 ```bash
-# Record the finding in the task Run, validate candidate, await human review
+# A human confirmed the conclusion and the Finding is validated; now record it for the task Run
 tools/agent-loop/vendor/bin/agent-loop workflow learn TASK-1 \
   --status findings_recorded \
   --finding finding.TASK-1.001 \

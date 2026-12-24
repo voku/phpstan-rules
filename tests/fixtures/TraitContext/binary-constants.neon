@@ -1,0 +1,8 @@
+includes:
+    - ../../../rules.neon
+
+parameters:
+    level: 0
+    paths:
+        - BinaryConstants.php
+    tmpDir: ../../../build/logs/phpstan

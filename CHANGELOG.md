@@ -1,5 +1,15 @@
 # Changelog
 
+### 3.10.1 (2026-12-24)
+- describe how `switch` and `match` really compare an arm with the subject: an operator in the arm does not change that. Some texts are new, so update baselines and `ignoreErrors` entries that have an old one
+  - `switch ($items)` with `case null` or `case false`: "Use a function e.g. `count($foo) === 0` instead of `$foo == null`." (or `$foo == false`) replaces "Use a function e.g. `count($foo) > 0` instead of `$foo`.", because an empty array matches
+  - `switch ($items)` with `case !$flag`: "Use a function e.g. `count($foo) > 0` instead of `$foo`." replaces "Use a function e.g. `count($foo) === 0` instead of `!$foo`.", because the arm is negated and not the array
+  - in a trait, `switch ($items)` with `case self::FLAG` now has two messages if the constant is true in one using class and false in another; a `@phpstan-ignore` comment then needs the identifier twice
+  - an arm with `!=`, e.g. `match (false) { $a != 'x' => ... }`, is no longer called a double negative condition
+  - `match (['foo']) { 1 == 1 => ... }` no longer gets a message about loosely equal arrays, and `switch (['foo'])` with `case 1 != 1` now says "always false" instead of "always true"
+  - new findings: an arm like `$a ?? 'x'` is now compared with an object subject, as it was already the case for `$a ??= 'x'`, e.g. "Do not compare objects directly, ..." or, for `classesNotInIfConditions`, "Use a method to check the condition ..."
+- do not report two constants in a trait as the same if they differ only in bytes that are not valid UTF-8, e.g. `self::LETTER === "\xE9"` with `"\xE9"` in one using class and `"\xE8"` in another one
+
 ### 3.10.0 (2026-12-24)
 - do not report an array that `match` or `switch` compares with an arm as if it was used as a truth value, e.g. `match ($items) { [] => ... }`; `switch` keeps the hint for an arm of type `bool` or `null`, because `$items == true` checks the truth value
 - do not report `??` and `??=` as comparisons any more, e.g. "Coalesce: Do not compare objects directly" for `$this->logger ??= new Logger()` or "Do not compare boolean and string." for `$options['debug'] ?? 'default'`; `@phpstan-ignore` comments and baseline entries for these messages have to be removed
