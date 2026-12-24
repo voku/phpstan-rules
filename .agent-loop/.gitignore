@@ -5,3 +5,4 @@
 /tool-inventory.json
 *.lock
 /learning/.derived/
+/explanations/*/*.html
