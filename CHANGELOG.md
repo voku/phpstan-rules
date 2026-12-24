@@ -1,5 +1,12 @@
 # Changelog
 
+### Unreleased
+- say that a loose comparison with an array shape is "always true" or "always false" only if that is so for every value. Update baselines and `ignoreErrors` entries that have one of the old texts, and remove `@phpstan-ignore` comments for messages that are gone
+  - a shape that can be empty, e.g. `array{a?: string}`, has the same messages as `array<string, string>` now: "Condition between false and array{a?: string} are falsy, please do not mix types." replaces "Condition between array{a?: string} and false is always false, because only empty arrays are loosely equal to false. ..."; the same for `true` and `null`, and `switch ($shape)` with `case 1 != 1` has no message about it
+  - a shape that is known to be non-empty, e.g. `array{a?: string, b?: int}` after `if ($shape === []) { return; }`, is always equal to `true`; before it was "always false"
+  - two arrays that can be equal, e.g. `$x == ['a' => 'x']` for `array{a: string} $x`, are no longer reported with "... is always false, please do not mix types." (or "always true" for `!=`), and neither are an array and a `callable`. This message stays if one side is always empty and the other one never, e.g. `$x == []`. PHPStan reports most shapes that are never equal itself from level 4 (`equal.alwaysFalse`), but not a shape and e.g. a `list<string>`
+  - a trait has such an "always" message only if it is true in every using class. That can also add one, e.g. for `$this->x == true` if the shape is non-empty in every class, but has only optional keys in one of them
+
 ### 3.10.1 (2026-12-24)
 - describe how `switch` and `match` really compare an arm with the subject: an operator in the arm does not change that. Some texts are new, so update baselines and `ignoreErrors` entries that have an old one
   - `switch ($items)` with `case null` or `case false`: "Use a function e.g. `count($foo) === 0` instead of `$foo == null`." (or `$foo == false`) replaces "Use a function e.g. `count($foo) > 0` instead of `$foo`.", because an empty array matches

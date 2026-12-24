@@ -486,3 +486,17 @@ function switchOperatorInAnArm(array $items, $empty, bool $flag, string $name, ?
 
     return 9;
 }
+
+/**
+ * @param array{a?: string} $optional
+ */
+function switchWithAShapeThatMayBeEmpty(array $optional): int
+{
+    // OK: `[] == false`
+    switch ($optional) {
+        case 1 != 1:
+            return 1;
+    }
+
+    return 2;
+}
