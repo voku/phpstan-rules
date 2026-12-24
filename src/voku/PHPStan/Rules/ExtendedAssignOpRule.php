@@ -7,12 +7,11 @@ namespace voku\PHPStan\Rules;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 
 /**
- * @implements Rule<Node\Expr>
+ * @implements TraitContextRule<Node\Expr\AssignOp>
  */
-class ExtendedAssignOpRule implements Rule
+class ExtendedAssignOpRule implements TraitContextRule
 {
     private ExtendedAssignOpRuleDiagnostics $diagnostics;
 
@@ -40,10 +39,11 @@ class ExtendedAssignOpRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
-        if ($scope->isInTrait()) {
-            return [];
-        }
+        return $scope->isInTrait() ? [] : $this->findErrors($node, $scope);
+    }
 
+    public function findErrors(Node $node, Scope $scope, bool $withHiddenErrors = false): array
+    {
         return $this->diagnostics->processNode($node, $scope);
     }
 }

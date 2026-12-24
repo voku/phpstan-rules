@@ -15,6 +15,9 @@ use PHPStan\Rules\LineRuleError;
 /**
  * Collects assignment diagnostics for every using-class context of a trait expression.
  *
+ * @deprecated TraitContextComparisonCollector collects the findings of all rules now. Nothing reads the data of this
+ *             collector any more, and it will be removed in the next major version.
+ *
  * @implements Collector<AssignOp, array{
  *     string,
  *     string,

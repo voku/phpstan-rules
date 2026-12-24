@@ -182,11 +182,13 @@ final class IfConditionHelper
     }
 
     /**
+     * The object checks for every comparison in an arm of `match` or `switch`.
+     *
      * @param array<int, class-string> $classesNotInIfConditions
      *
-     * @return array<int, \PHPStan\Rules\RuleError>
+     * @return list<array{BinaryOp, array<int, \PHPStan\Rules\RuleError>}>
      */
-    public static function processNestedObjectComparisons(
+    public static function nestedObjectComparisons(
         Node                $cond,
         Scope               $scope,
         array               $classesNotInIfConditions,
@@ -199,12 +201,13 @@ final class IfConditionHelper
             $nodeFinder = new NodeFinder();
         }
 
-        $errors = [];
+        $comparisons = [];
 
         /** @var array<int, BinaryOp> $binaryOps */
         $binaryOps = $nodeFinder->findInstanceOf($cond, BinaryOp::class);
 
         foreach ($binaryOps as $binaryOp) {
+            $errors = [];
             $leftType = $scope->getType($binaryOp->left);
             $rightType = $scope->getType($binaryOp->right);
 
@@ -217,25 +220,21 @@ final class IfConditionHelper
             ) {
                 self::processObjectMethodUsageForComparison($leftType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
                 self::processObjectMethodUsageForComparison($rightType, $binaryOp, $errors, $classesNotInIfConditions, $origNode);
-
-                continue;
-            }
-
-            if (
-                $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
-                ||
-                $binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Concat
-                ||
-                $binaryOp instanceof BinaryOp\Pipe
+            } elseif (
+                !$binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Coalesce
+                &&
+                !$binaryOp instanceof \PhpParser\Node\Expr\BinaryOp\Concat
+                &&
+                !$binaryOp instanceof BinaryOp\Pipe
             ) {
-                continue;
+                self::processObjectComparison($leftType, $rightType, $binaryOp, $errors, $origNode, $reflectionProvider);
+                self::processObjectComparison($rightType, $leftType, $binaryOp, $errors, $origNode, $reflectionProvider);
             }
 
-            self::processObjectComparison($leftType, $rightType, $binaryOp, $errors, $origNode, $reflectionProvider);
-            self::processObjectComparison($rightType, $leftType, $binaryOp, $errors, $origNode, $reflectionProvider);
+            $comparisons[] = [$binaryOp, $errors];
         }
 
-        return self::deduplicateErrors($errors);
+        return $comparisons;
     }
 
     /**

@@ -1,0 +1,4 @@
+parameters:
+    voku:
+        classesNotInIfConditions:
+            - stdClass

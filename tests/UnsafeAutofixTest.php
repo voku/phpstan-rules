@@ -46,8 +46,6 @@ final class UnsafeAutofixTest extends RuleTestCase
         $phpDocOnly = [__DIR__ . '/fixtures/PhpDocOnlyAutofixFixtures.php'];
 
         return [
-            'if in a trait' => ['IfConditionBasicRule', $trait, [17]],
-            'elseif in a trait' => ['ElseIfConditionBasicRule', $trait, [29]],
             'cast in a trait' => ['NoRedundantScalarCastOnTypedPropertyRule', $trait, [38]],
             'inline @var in a trait' => ['NoRedundantInlineVarOnTypedPropertyRule', $trait, [44]],
             'if on a PHPDoc-only array' => ['IfConditionBasicRule', $phpDocOnly, [23, 33]],

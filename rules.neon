@@ -87,20 +87,7 @@ services:
 	-
 		class: voku\PHPStan\Rules\TraitContextComparisonCollector
 		arguments:
-			classesNotInIfConditions: %voku.classesNotInIfConditions%
-			checkYodaConditions: %voku.checkYodaConditions%
-			checkForAssignments: %voku.checkForAssignments%
-			reportDuplicateNativeComparisons: %voku.reportDuplicateNativeComparisons%
-			reportAlwaysTrueInLastCondition: %reportAlwaysTrueInLastCondition%
-			treatPhpDocTypesAsCertain: %treatPhpDocTypesAsCertain%
-		tags:
-			- phpstan.collector
-
-	-
-		class: voku\PHPStan\Rules\TraitContextAssignOpCollector
-		arguments:
-			checkYodaConditions: %voku.checkYodaConditions%
-			checkForAssignments: %voku.checkForAssignments%
+			rules: typed(voku\PHPStan\Rules\TraitContextRule)
 		tags:
 			- phpstan.collector
 

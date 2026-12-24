@@ -195,7 +195,15 @@ This extension then hides its own messages that state this result, even if they 
 
 All other messages stay, e.g. "Use a function e.g. `count($foo) > 0` instead of `$foo`.", and conditions that are always false are not affected. Set PHPStan's `reportAlwaysTrueInLastCondition: true` to see everything.
 
-PHPStan checks a trait once per using class. Findings on binary and assignment operators in a trait are only reported when all using classes agree. The ternary, `match`, `switch`, boolean and basic `if` / `elseif` rules still report once per using class. With `reportDuplicateNativeComparisons: false` the ternary, `match`, `switch` and boolean rules can hide a finding in a trait that PHPStan does not report either, because the using classes disagree.
+PHPStan checks a trait once per using class. The condition and operator rules report a finding in a trait once, in the file of the trait, and only if every using class has a finding of this kind there. If the types in the message differ, e.g. `int` and `int|null`, each message is reported, and its tip names a using class. Messages that differ only in the name of the using class are reported once. An `@phpstan-ignore voku.Equal` comment in the trait then needs the identifier once per message, as usual.
+
+- Two constants that are compared, e.g. `self::TYPE === 1`, have to be the same in every using class. Otherwise the comparison can be true in one using class and false in another, and a message that names the values is not reported. A message that is right for every value, e.g. "Do not compare boolean and string.", still is. The same applies to other values that PHPStan knows exactly, e.g. a property of type `null`. In `&&` and `||` only the operands that decide the result matter.
+- The advice about double negative conditions names a cast, e.g. `(int)$foo`, so it is only reported if the cast is the same in every using class.
+- A class does not count if it overrides the method, or if its `$this` cannot reach the code, e.g. because of `$this instanceof Foo`. If only its child classes can be a `Foo`, e.g. because `Foo` is an interface, it counts only if no using class is a `Foo` itself. A condition without `$this`, e.g. `if (self::HAS_LIST) { ... }`, does not exclude a class from its branch. Only code that PHPStan does not check at all, e.g. after `if (!self::HAS_LIST) { return; }`, does not count.
+- With `reportDuplicateNativeComparisons: false`, a finding in a trait can be hidden although PHPStan does not report it either. PHPStan also looks at the classes that do not count here, and it reports nothing if their results differ.
+- Code of an anonymous class inside a trait is still reported once per using class.
+- In `ignoreErrors`, use the path of the trait, not the path of the using class. If you update from 3.9 or older and your baseline has such findings, regenerate it.
+- If you register single rules instead of including `rules.neon`, replace your entry of `TraitContextComparisonCollector` with the one from there, and add the one of `TraitContextComparisonRule`. With the old entry PHPStan stops with an error, and without the new ones these rules report nothing in traits.
 
 ### ExtendedBinaryOpRule
 

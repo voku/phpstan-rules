@@ -55,7 +55,7 @@ final class IfConditionRuleDiagnostics
     /**
      * @return array<int, RuleError>
      */
-    public function processNode(BinaryOp $node, Scope $scope): array
+    public function processNode(BinaryOp $node, Scope $scope, bool $withHiddenErrors = false): array
     {
         if ($node instanceof BinaryOp\Pipe) {
             // `$value |> $callable` is a call, not a comparison of both operands
@@ -88,6 +88,10 @@ final class IfConditionRuleDiagnostics
             false,
             false
         );
+
+        if ($withHiddenErrors) {
+            return $errors;
+        }
 
         return IfConditionDiagnosticPolicy::filterBinaryComparison(
             $node,

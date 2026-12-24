@@ -25,7 +25,6 @@ use voku\PHPStan\Rules\InlineVarWrongDelimiterRule;
 use voku\PHPStan\Rules\NoLossyFloatToIntRule;
 use voku\PHPStan\Rules\NoRedundantInlineVarOnTypedPropertyRule;
 use voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule;
-use voku\PHPStan\Rules\TraitContextAssignOpCollector;
 use voku\PHPStan\Rules\TraitContextComparisonCollector;
 use voku\PHPStan\Rules\TraitContextComparisonRule;
 use voku\PHPStan\Rules\WrongCastRule;
@@ -68,7 +67,6 @@ final class RulesNeonRegistrationTest extends PHPStanTestCase
      * @var array<int, class-string<Collector>>
      */
     private const SHIPPED_COLLECTORS = [
-        TraitContextAssignOpCollector::class,
         TraitContextComparisonCollector::class,
     ];
 
