@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:b87d3f8f37231fe1f0c6ac0520b6d2d588e15027",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:1c40f9494c91326073cacae718f6c5d8c027bb8717eb7ff007cbaf7abc5cba87",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T01:48:34+00:00",
+    "reference": "execution-evidence:sha256:860acdf7e1a9ca839196a9c1e6c47d568417396c307c9e61fd4cdd91615f047a",
+    "run_id": "run:VPR-12:18684b2147bf6102",
+    "schema_version": "1.0",
+    "source_digest": "sha256:27fb1bad049b55c6fa5c493b3f1f11b1bddfcf706e282b7c48b25e27bb80f217",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/EveryRuleOtherConsumer.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-12"
+}
