@@ -1,0 +1,51 @@
+{
+    "acceptance_criteria": [
+        "Every expression named in the goal keeps its finding but gets no fix; the new fixture lines fail on the current code.",
+        "Everyday expressions keep their fix, e.g. $a ?: $b ?: $default, $v?->second ?? $address, and a value that was checked for null before as a whole.",
+        "The README lists the withheld cases and the remaining limits, and no longer says that PHPStan never reports a property changed by a later call."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-23T21:19:43+00:00",
+    "approved_by": "Lars Moelleken",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "2b26458f530bb6341aafca4cd524665404729809",
+    "behavior_anchors": [],
+    "created_at": "2026-12-23T21:06:46+00:00",
+    "goal": "phpstan analyse --fix no longer removes a needed scalar cast in the remaining expressions of the VPR-14 card: a directly called ternary or match over closures, a branch that shares only a part of an intersection type, ?-> on a value whose null PHPStan forgot, the right side of ?? and ??=, and an array literal that is read directly.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Change which findings are reported; only the offered fix changes.",
+        "A truthy value of another class on the left side of ?:, ?? or in clone, and an array offset or member name that depends on an ignored condition; the README documents these limits.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "recorded_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/RuleFixSupport.php",
+        "tests/UnsafeAutofixTest.php",
+        "tests/fixtures/UnsafeCastFixFixtures.php",
+        "tests/fixtures/UnsafeCastFixFixtures80.php",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "approved",
+    "tags": [
+        "phpstan-2.4",
+        "regression"
+    ],
+    "task_id": "VPR-14",
+    "updated_at": "2026-12-23T21:19:43+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}

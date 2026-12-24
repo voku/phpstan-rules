@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:2b26458f530bb6341aafca4cd524665404729809:17a29a3faa24a0fcc3264402377de3c696ab0e41",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:c4fb1bc9cafb3238ba0b1797491f216ef28e7f8f4c613e6fcbd1e8ac4a0ad599",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-23T23:52:38+00:00",
+    "reference": "execution-evidence:sha256:203b98f3bf464216f5835fb99daa934e2c278223df9400c8078ac247b51daa0e",
+    "run_id": "run:VPR-14:54162ce5bf43ecb3",
+    "schema_version": "1.0",
+    "source_digest": "sha256:99726d420745912ab37c036b47bf7106f2f64e1549ecf99c39319a3913d9d215",
+    "source_reference": "workspace-file:tests/UnsafeAutofixTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-14"
+}
