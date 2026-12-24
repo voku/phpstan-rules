@@ -9,11 +9,16 @@
         "Each new expectation except the one for the cast fix fails on the current code. The CHANGELOG names the changed texts, because baselines and ignoreErrors entries with the old texts have to be updated."
     ],
     "acceptance_observations": [],
-    "approved_at": null,
-    "approved_by": null,
+    "approved_at": "2026-12-24T11:37:18+00:00",
+    "approved_by": "Lars Moelleken",
+    "approved_contract_sha256": "sha256:93c05fd3b1664fb568dd38543a702190308150ad65eb0467e4d0ce688f14803c",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
     "base_commit": "758dea70286dcfe19c2804f8b6b54d855a19f2f5",
     "behavior_anchors": [],
     "created_at": "2026-12-24T10:58:27+00:00",
+    "explanation_digest": "sha256:d40590800cd87c5c82542e49121bcef8b173a9dd0016f9965c4d9f7c67207dd8",
     "goal": "The switch and match rules describe how an arm is really compared with the subject, instead of taking the operator inside the arm for that comparison, and a trait finding is no longer reported if two compared constants differ only in bytes that are not valid UTF-8.",
     "kind": "task_contract",
     "non_goals": [
@@ -25,6 +30,7 @@
     "operating_prompt_manifest": null,
     "operating_prompts": [],
     "planned_by": "Claude Code",
+    "recorded_by": "Claude Code",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
@@ -45,13 +51,13 @@
         "README.md",
         "CHANGELOG.md"
     ],
-    "status": "candidate",
+    "status": "approved",
     "tags": [
         "phpstan-2.4",
         "regression"
     ],
     "task_id": "VPR-16",
-    "updated_at": "2026-12-24T10:58:27+00:00",
+    "updated_at": "2026-12-24T11:37:18+00:00",
     "validation": [
         "php vendor/bin/phpunit -c phpunit.xml",
         "php vendor/bin/phpstan analyse"
