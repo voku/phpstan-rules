@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:758dea70286dcfe19c2804f8b6b54d855a19f2f5:7332378dfd549cba685da88a7bffff639c9c5452",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:c647b4b315e94cb5bcab88afeb288bb02422bcf868281112972b7120f9759767",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T12:00:56+00:00",
+    "reference": "execution-evidence:sha256:aa5b8dc2c574d1dc917669f4b014fd39298370f1b91473889a7f57cb4d7a67c9",
+    "run_id": "run:VPR-16:31485d5a4cb1e5d0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:e0766ee8d854d2733f542dd31a1f53d8ca6bbc9ec588657aad26be017ded369d",
+    "source_reference": "workspace-file:tests/IfConditionSwitchCaseRuleTest.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-16"
+}

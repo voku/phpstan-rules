@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:758dea70286dcfe19c2804f8b6b54d855a19f2f5:7332378dfd549cba685da88a7bffff639c9c5452",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:c647b4b315e94cb5bcab88afeb288bb02422bcf868281112972b7120f9759767",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T11:59:08+00:00",
+    "reference": "execution-evidence:sha256:c81af040a26fe44b071918dcfb7fe04943e13f36f5b271c0bb588fddbf1842ee",
+    "run_id": "run:VPR-16:31485d5a4cb1e5d0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:cd0343456e3c72898dbdfc6039b880bfc3fbef0847825814b5fc75fb8ff1b31b",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/BinaryConstants.php",
+    "stage_id": "build",
+    "task_id": "VPR-16"
+}

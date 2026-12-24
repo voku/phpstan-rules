@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:758dea70286dcfe19c2804f8b6b54d855a19f2f5:7332378dfd549cba685da88a7bffff639c9c5452",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:c647b4b315e94cb5bcab88afeb288bb02422bcf868281112972b7120f9759767",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-24T12:00:56+00:00",
+    "reference": "execution-evidence:sha256:fe992a1bb5f307dff18bf74293193e03389cf78c9bd23716170976c704c4911c",
+    "run_id": "run:VPR-16:31485d5a4cb1e5d0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:161d4530ecf75d22fe7c495ffaad72a435c38345eb85469e0a4c03f5636c1762",
+    "source_reference": "workspace-file:tests/fixtures/TraitContext/binary-constants.neon",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-16"
+}
