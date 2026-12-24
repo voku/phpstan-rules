@@ -1,0 +1,59 @@
+{
+    "acceptance_criteria": [
+        "switch ($items) with an array subject: an arm of type null or false says \"Use a function e.g. `count($foo) === 0` instead of `$foo == null`.\" (or `$foo == false`), and an arm like !$flag says \"Use a function e.g. `count($foo) > 0` instead of `$foo`.\", as the arm $flag does today. The text for an arm of type true or bool stays as it is.",
+        "A != arm of match or switch, e.g. match (false) { $a != \"a\" => ... }, no longer gets one of the messages \"Please do not use double negative ...\". The other messages for such an arm stay, e.g. \"Condition between 1 and bool are falsy, please do not mix types.\".",
+        "An arm with == or != and a constant array as subject: match no longer gets a message that explains the result with loosely equal arrays, and switch states the result of subject == arm, e.g. always false for switch ([\"foo\"]) { case 1 != 1: }.",
+        "An arm like $a ?? \"x\" is compared with an object subject, as an arm with ??= is today: \"Do not compare objects directly, ... found.\". Outside of switch and match, ?? is still not reported as a comparison.",
+        "A trait comparison self::BYTES === \"\\xE9\" is not reported if one using class has \"\\xE9\" and another one \"\\xE8\", and is still reported if both have the same bytes. The test runs PHPStan with parallel workers, because only they drop the bytes.",
+        "The cast fix has a fixture line for a possibly undefined variable in a nested branch, e.g. (int) ($row === $other ? ($n > 1 ? $entity : $row) : $entity)->views, which is reported without a fix; it passes on the current code, and it fails if the check of nested branches is removed.",
+        "Each new expectation except the one for the cast fix fails on the current code. The CHANGELOG names the changed texts, because baselines and ignoreErrors entries with the old texts have to be updated."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "758dea70286dcfe19c2804f8b6b54d855a19f2f5",
+    "behavior_anchors": [],
+    "created_at": "2026-12-24T10:58:27+00:00",
+    "goal": "The switch and match rules describe how an arm is really compared with the subject, instead of taking the operator inside the arm for that comparison, and a trait finding is no longer reported if two compared constants differ only in bytes that are not valid UTF-8.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Point 4 of the card: this package reports an array arm neither for switch (true) nor for match (true). The finding for match comes from PHPStan itself (match.alwaysFalse).",
+        "The other trait cases of point 8 (a constant hidden in an array or in a nested ternary, a block that no using class enters): the condition is always false in every existing using class, so the finding is right.",
+        "Compare arms with ===, !==, &&, || or and/or/xor with an object subject. They are skipped today, and reporting them changes nothing in ten public packages.",
+        "Publish a release."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/IfConditionHelper.php",
+        "src/voku/PHPStan/Rules/TraitContextComparisonCollector.php",
+        "tests/IfConditionSwitchCaseRuleTest.php",
+        "tests/IfConditionMatchRuleTest.php",
+        "tests/fixtures/IfConditionSwitchCaseRuleFixtures.php",
+        "tests/fixtures/IfConditionMatchRuleFixtures.php",
+        "tests/TraitContextEveryRuleIntegrationTest.php",
+        "tests/fixtures/TraitContext",
+        "tests/UnsafeAutofixTest.php",
+        "tests/fixtures/UnsafeCastFixFixtures.php",
+        "tests/fixtures/UnsafeCastFixFixtures80.php",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "candidate",
+    "tags": [
+        "phpstan-2.4",
+        "regression"
+    ],
+    "task_id": "VPR-16",
+    "updated_at": "2026-12-24T10:58:27+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}
