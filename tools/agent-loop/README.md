@@ -21,7 +21,7 @@ make agent_loop_install
 ## Use
 
 ```bash
-php tools/agent-loop/vendor/bin/agent-loop init doctor
+php tools/agent-loop/vendor/bin/agent-loop setup doctor
 php tools/agent-loop/vendor/bin/agent-loop board summary
 php tools/agent-loop/vendor/bin/agent-loop enter VPR-1 --format=json
 ```
