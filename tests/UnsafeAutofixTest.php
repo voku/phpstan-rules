@@ -87,7 +87,7 @@ final class UnsafeAutofixTest extends RuleTestCase
     }
 
     /**
-     * The fix is only offered for the safe branches at the end of the fixture.
+     * The fix is only offered for the safe branches of the fixture.
      *
      * @requires PHP 8.0
      */
@@ -95,8 +95,15 @@ final class UnsafeAutofixTest extends RuleTestCase
     {
         $this->ruleUnderTest = $this->createRule('NoRedundantScalarCastOnTypedPropertyRule');
 
-        $unsafe = [19, 20, 21, 22, 41, 42, 43, 44, 45, 54];
-        $safe = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+        $unsafe = [
+            19, 20, 21, 22, 41, 42, 43, 44, 45, 54, 67, 68, 69, 70, 71, 72, 73, 86, 107, 108, 109,
+            191, 192, 193, 194, 195, 196, 235, 236, 255, 256, 257, 267,
+            286, 287, 288, 289, 290, 303, 341, 342, 355, 364, 373, 382, 390, 395,
+        ];
+        $safe = [
+            121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 148, 149, 150, 165, 168,
+            221, 222, 223, 238, 311, 316, 321, 326,
+        ];
 
         $lines = [];
         $fixable = [];
@@ -111,7 +118,10 @@ final class UnsafeAutofixTest extends RuleTestCase
         \sort($lines);
         \sort($fixable);
 
-        static::assertSame(\array_merge($unsafe, $safe), $lines, 'The diagnostic itself must stay.');
+        $expected = \array_merge($unsafe, $safe);
+        \sort($expected);
+
+        static::assertSame($expected, $lines, 'The diagnostic itself must stay.');
         static::assertSame(\method_exists(\PHPStan\Rules\RuleErrorBuilder::class, 'removeNode') ? $safe : [], $fixable);
     }
 

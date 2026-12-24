@@ -5,6 +5,7 @@
 - do not report `??` and `??=` as comparisons any more, e.g. "Coalesce: Do not compare objects directly" for `$this->logger ??= new Logger()` or "Do not compare boolean and string." for `$options['debug'] ?? 'default'`; `@phpstan-ignore` comments and baseline entries for these messages have to be removed
   - an arm of `switch` or `match` is still compared with the subject, e.g. `case $a ?? 'x':`
   - the message was wrong for `"\0" === $key[0] ?? ''`, too, but this code means `("\0" === $key[0]) ?? ''`; PHPStan reports such a left side from level 4
+- do not offer the scalar cast autofix in more expressions that may read `null` although PHPStan does not say so: the right side of `??` and `??=`, a directly called choice between closures, a branch that has only a part of an intersection type, `?->` on a value that is only according to PHPDoc not `null`, and an array literal that is read directly
 
 ### 3.9.0 (2026-12-23)
 - do not offer the array-truthiness, scalar cast and inline `@var` autofixes inside a trait or when only PHPDoc proves the type, because `--fix` could turn working code into a `TypeError`; the findings themselves are still reported

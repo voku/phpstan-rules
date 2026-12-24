@@ -59,29 +59,47 @@ The first three are offered **only** under these conditions:
   - a property of a value that may be something else than an object, e.g. `null` or `false`
   - an offset of a value that may be neither an array nor an `ArrayAccess` object, e.g. `null`
   - the result of a directly called `function () { ... }` without a return type
-  - a ternary or `match` with a branch that PHPStan ignores, because it takes the condition for always true or always
-    false. In `($user->address ?: $fallback)->zip` with `?User $user` it ignores `$fallback`, but `$user` may be `null`.
-    The cast then stays unless `$fallback` is always an object of the same class or a subclass.
+  - a ternary, `match`, `??` or `??=` with a branch that PHPStan ignores, because it takes the condition for always true
+    or always false, or the left side of `??` for never `null`. In `($user->address ?: $fallback)->zip` with
+    `?User $user` it ignores `$fallback`, but `$user` may be `null`. The cast then stays unless `$fallback` is always an
+    object of the same class or a subclass; closures and intersection types have to match completely.
+  - `?->` on such a value, or on one that only PHPDoc or an earlier check of several values proves to be no `null`, e.g.
+    `$this->find($id)?->address->zip` with `@return ($id is null ? null : User)`, or `($address ?? $user?->address)->zip`
+    after `if ($address === null && $user === null) { return 0; }`; with `->` instead of `?->` they get no fix, either
+  - an array literal that is read directly, if one of its items may be `null`, e.g. `[$user->address][0]->zip`
 
 What PHPStan itself takes for a native type is trusted. It can be wrong if you use `@phpstan-assert` on a function
 that does not really check, if you use `assert()` while assertions are disabled at runtime, if a variable is changed
 by `include`, `extract()` or through a reference, if you read a property or array offset that does not exist, or if
 a variable (also in the `use` of a closure) is a copy of `$_SESSION` or of another variable that may be undefined.
+It can also be wrong after a check of a value that only PHPDoc proves to be no `null`: after
+`if ($this->find($id)?->name === 'admin') { return 1; }` PHPStan takes `$this->find($id)` for never `null`, so that the cast
+in `$this->find($id)?->address->zip` is removed.
 
-PHPStan also remembers a property or the result of a method that you checked. If a later call changes the property, or if
-the method returns something else the next time, the type is wrong and PHPStan does not report it at any level, e.g.
-`if ($queue->shift() !== null) { return (int) $queue->shift()->zip; }`.
+PHPStan also remembers a property or the result of a method that you checked. It forgets them after a call that is made
+on the same object or gets it as an argument, if it knows that the call changes something, e.g. because it returns
+nothing (`void`), is marked as `@phpstan-impure` or is a method of PHP like `XMLReader::read()`. After most other calls
+it still remembers them. If such a call changes the property, or if the method returns something else the next time, the
+type is wrong and PHPStan does not report it at any level, e.g.
+`if ($queue->shift() !== null) { return (int) $queue->shift()->zip; }`. PHPStan does not report either that `$user` may
+be `null` in an array offset inside `??` or `isset()`, e.g. in
+`$user->labels[strtolower((string) $user->name)] ?? 'none'` with `?User $user`.
 
 PHPStan can also be wrong in what it concludes from a variable that may be undefined or from a property of something that
 may not be an object. With `?User $user` it takes `$user->address` for an `Address`, but it may be `null`. The array and
 the cast fix can then break the code, for example for:
 
-- a variable, property or array that holds it or depends on it, e.g. after `$address = $user->address;` or
+- a variable, property or stored array that holds it or depends on it, e.g. after `$address = $user->address;` or
   `if (!$user->address) { $address = $fallback; }`
+- a variable that may be undefined, after a condition compared it, e.g. `$address` after
+  `if ($address instanceof BusinessAddress) { return 0; }`
 - the result of a closure in a variable, e.g. after `$load = fn () => $user->address;`
 - a value that a condition compares or combines with it, e.g. `$fallback` after `if ($fallback === $user->address)` or in
   `$fallback || !$user->address ? $fallback : $address`
-- the right side of `??` if PHPStan takes the left side for never `null`, e.g. `(@$user->address) ?? $fallback`
+- an ignored branch of another class that `?:`, `??` or `clone` hands on, e.g.
+  `(($user->address ? $address : $other) ?: $address)->zip`
+- an array offset, a class or the name of a property or method that depends on it, e.g.
+  `[$address, $fallback][$user->address ? 0 : 1]->zip` or `($user->address ? $address : $other)::create()->zip`
 
 PHPStan reports the read `$user->address` for `User|false` only from level 7 and for `?User` only from level 8. Fix these
 findings before you run `--fix`.
