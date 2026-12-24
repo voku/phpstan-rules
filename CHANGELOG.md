@@ -1,6 +1,6 @@
 # Changelog
 
-### Unreleased
+### 3.10.0 (2026-12-24)
 - do not report an array that `match` or `switch` compares with an arm as if it was used as a truth value, e.g. `match ($items) { [] => ... }`; `switch` keeps the hint for an arm of type `bool` or `null`, because `$items == true` checks the truth value
 - do not report `??` and `??=` as comparisons any more, e.g. "Coalesce: Do not compare objects directly" for `$this->logger ??= new Logger()` or "Do not compare boolean and string." for `$options['debug'] ?? 'default'`; `@phpstan-ignore` comments and baseline entries for these messages have to be removed
   - an arm of `switch` or `match` is still compared with the subject, e.g. `case $a ?? 'x':`
