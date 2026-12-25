@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99415e772d8f754b955875978bfba104",
+    "content-hash": "d2bfff29c81711e899660c13f594ed8e",
     "packages": [
         {
             "name": "doctrine/deprecations",
@@ -1189,16 +1189,16 @@
         },
         {
             "name": "voku/agent-loop",
-            "version": "0.23.1",
+            "version": "0.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-loop.git",
-                "reference": "0eebd6a459bf96c2e6efa435e09164eb749464d7"
+                "reference": "e5c8d376931cf1687052191d1ac12a37e2cb15e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-loop/zipball/0eebd6a459bf96c2e6efa435e09164eb749464d7",
-                "reference": "0eebd6a459bf96c2e6efa435e09164eb749464d7",
+                "url": "https://api.github.com/repos/voku/agent-loop/zipball/e5c8d376931cf1687052191d1ac12a37e2cb15e9",
+                "reference": "e5c8d376931cf1687052191d1ac12a37e2cb15e9",
                 "shasum": ""
             },
             "require": {
@@ -1209,7 +1209,7 @@
                 "voku/agent-learning": "^0.27.1",
                 "voku/agent-map": "^0.26.15",
                 "voku/agent-recall-compiler": "^0.31.3",
-                "voku/agent-session": "^0.7.5",
+                "voku/agent-session": "^0.7.7",
                 "voku/agent-skills": "^0.3.3",
                 "voku/portable-utf8": "^6.1 || ^7.0"
             },
@@ -1221,7 +1221,7 @@
                 "phpunit/phpunit": "^12.0.1",
                 "symfony/yaml": "^7.4",
                 "voku/itp-context": "^0.4.0",
-                "voku/phpstan-agent-format": "^0.3.1 || ^0.4.0"
+                "voku/phpstan-agent-format": "^0.3.1 || ^0.4.0 || ^0.6.0 || ^0.7.0 || ^0.8.0"
             },
             "suggest": {
                 "ext-curl": "Reads Jira issues and downloads issue attachments for `agent-loop board card context`.",
@@ -1233,7 +1233,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "0.23.x-dev"
+                    "dev-main": "0.24.x-dev"
                 }
             },
             "autoload": {
@@ -1276,8 +1276,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T21:01:33+00:00",
-            "published-time": "2026-12-22T21:13:02+00:00"
+            "time": "2026-12-25T01:58:21+00:00",
+            "published-time": "2026-12-25T02:07:42+00:00"
         },
         {
             "name": "voku/agent-map",
@@ -1430,16 +1430,16 @@
         },
         {
             "name": "voku/agent-session",
-            "version": "0.7.6",
+            "version": "0.7.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-session.git",
-                "reference": "717cbe474698ba6cb36c11c36687c877d3b0ed45"
+                "reference": "30ddbd77b59c63e74969cf596d8bbd5523fd87e8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-session/zipball/717cbe474698ba6cb36c11c36687c877d3b0ed45",
-                "reference": "717cbe474698ba6cb36c11c36687c877d3b0ed45",
+                "url": "https://api.github.com/repos/voku/agent-session/zipball/30ddbd77b59c63e74969cf596d8bbd5523fd87e8",
+                "reference": "30ddbd77b59c63e74969cf596d8bbd5523fd87e8",
                 "shasum": ""
             },
             "require": {
@@ -1498,8 +1498,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T11:10:36+00:00",
-            "published-time": "2026-12-18T11:14:04+00:00"
+            "time": "2026-12-23T21:29:54+00:00",
+            "published-time": "2026-12-23T21:31:24+00:00"
         },
         {
             "name": "voku/agent-skills",
