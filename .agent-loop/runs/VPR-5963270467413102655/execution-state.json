@@ -1,0 +1,281 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+    "history": [
+        {
+            "accepted_at": "2026-12-28T13:35:22+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:35:22+00:00",
+                "artifact_references": [],
+                "candidate_revision": "5cd9359374c7a36d7f2e4f47d7477226623d5c8b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "5cd9359374c7a36d7f2e4f47d7477226623d5c8b",
+                "context_id": "main-builder",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "outcome": "completed",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:cd2a082c",
+                "summary": "Stage result: completed",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-28T13:36:17+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:36:17+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:014121644cbc3426e611498e199bb5d98e52a1122782fe8a638ae4206f368a4e",
+                    "execution-evidence:sha256:69b9dbdc9198736b29acefd1a2bbd62245603633913a27e2b33cddffc8d56755",
+                    "execution-evidence:sha256:818d6f542cfebddc39b891c621813d2a1e9d7eae2b8c282eb98b332442f1a8d3",
+                    "execution-evidence:sha256:ddbdb4cb06c404b904ca5e1ddd14b2588c7eacbc5c531077d07371f5e3f98fa8",
+                    "execution-evidence:sha256:b6d141964a968b91275d736e456852afa9b0d4fe1a554b48d2e6602b1106fb72",
+                    "execution-evidence:sha256:d3620746f6e3a7c8e77a89a414ccd97365f7fccbff602a21666c2697c6ad4d65",
+                    "execution-evidence:sha256:87f3832fea16884ff03d7f82a2d5175caa8ec72cc97222400533bdc3729e6e9e"
+                ],
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:014121644cbc3426e611498e199bb5d98e52a1122782fe8a638ae4206f368a4e",
+                    "execution-evidence:sha256:69b9dbdc9198736b29acefd1a2bbd62245603633913a27e2b33cddffc8d56755",
+                    "execution-evidence:sha256:818d6f542cfebddc39b891c621813d2a1e9d7eae2b8c282eb98b332442f1a8d3",
+                    "execution-evidence:sha256:ddbdb4cb06c404b904ca5e1ddd14b2588c7eacbc5c531077d07371f5e3f98fa8",
+                    "execution-evidence:sha256:b6d141964a968b91275d736e456852afa9b0d4fe1a554b48d2e6602b1106fb72",
+                    "execution-evidence:sha256:d3620746f6e3a7c8e77a89a414ccd97365f7fccbff602a21666c2697c6ad4d65",
+                    "execution-evidence:sha256:87f3832fea16884ff03d7f82a2d5175caa8ec72cc97222400533bdc3729e6e9e"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "context_id": "main-builder",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "outcome": "completed",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:12394050",
+                "summary": "Stage result: completed",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-28T13:36:28+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:36:28+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:bc4d66983980f619f623c4d24d8aa6fe9681f5db9beb07953d3c01e47910742c",
+                    "execution-evidence:sha256:b6534d74255e756bb6378eb89fe869ad3fd782824aaf97a3ea40a3654cc768e9"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "outcome": "pass",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:a8bd75b2936a919cb830d0c6780bfad3103c453f930218ffbe65c4e4e25f5a03",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php vendor/bin/phpstan analyse",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": [
+                    "execution-evidence:sha256:bc4d66983980f619f623c4d24d8aa6fe9681f5db9beb07953d3c01e47910742c",
+                    "execution-evidence:sha256:b6534d74255e756bb6378eb89fe869ad3fd782824aaf97a3ea40a3654cc768e9"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-28T13:39:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:39:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:b0ac81e647eedce6fc1d99c815566bb84d89e7418635b63859333f4382cae288",
+                    "execution-evidence:sha256:4890b1885640793aa2809b855383d33f3e2d3ca1be76cbf58103b4afc982a1e3",
+                    "execution-evidence:sha256:412398f5cbacd09bef22d0406cda3ee74bd3598d6cdc461138795e912ba72563",
+                    "execution-evidence:sha256:3bf20ea3f4367afd3c2f20924f9fe274463c1861255b8bac52573f678db1fca3",
+                    "execution-evidence:sha256:5300d4374687b57f8a215a836ea619d89df50c1fa4c626cc0292dfd6a4159665",
+                    "execution-evidence:sha256:80b477ff018f9fef52b311812712b3c63ecd64718de9523fb6391bd8c3e5de46",
+                    "execution-evidence:sha256:222e42f9dbe1c43ec6268c568a9bf31d4944a2c44d1c4facb94a2e443ce89e18"
+                ],
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:b0ac81e647eedce6fc1d99c815566bb84d89e7418635b63859333f4382cae288",
+                    "execution-evidence:sha256:4890b1885640793aa2809b855383d33f3e2d3ca1be76cbf58103b4afc982a1e3",
+                    "execution-evidence:sha256:412398f5cbacd09bef22d0406cda3ee74bd3598d6cdc461138795e912ba72563",
+                    "execution-evidence:sha256:3bf20ea3f4367afd3c2f20924f9fe274463c1861255b8bac52573f678db1fca3",
+                    "execution-evidence:sha256:5300d4374687b57f8a215a836ea619d89df50c1fa4c626cc0292dfd6a4159665",
+                    "execution-evidence:sha256:80b477ff018f9fef52b311812712b3c63ecd64718de9523fb6391bd8c3e5de46",
+                    "execution-evidence:sha256:222e42f9dbe1c43ec6268c568a9bf31d4944a2c44d1c4facb94a2e443ce89e18"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "context_id": "a75e6a34c9b4de255",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "observations": [
+                    "Extra brackets on their own line: the error is on the line of the first operand (src/voku/PHPStan/Rules/ComplexConditionRule.php:65)",
+                    "Conditions in unreachable code are not reported, PHPStan does not pass it to rules",
+                    "PHP 7.4 was not run natively, the CI job covers it"
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:909218bf",
+                "summary": "Meets the acceptance criteria; about 45 conditions probed through the PHPStan command, README snippets work",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-28T13:39:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:39:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:f24e1c9349fb2ffa44adb8e9f4e5784db2bdc5a5487ee05eb83da4294023088e",
+                    "execution-evidence:sha256:1895a78e5869b6bba81c6113a6a48c46ab7af312eed0fca2a5704367bd8a7035",
+                    "execution-evidence:sha256:77b690808150bdbaab5a22bc9f1050d2bbb85ca6eedc9bf5137b0e7c6c1d24df",
+                    "execution-evidence:sha256:86a51ab0b49f5fb14e85211b26c1097164e954a98b865900b768c6c9f9faed8a",
+                    "execution-evidence:sha256:07ac419f89adfdb79fc061f78200cb974c06c978234a2380d76ce5a4ff0acb1a",
+                    "execution-evidence:sha256:fec866ebcb74cbf455fc319e11b78b9ab57be8a4cde105f3743c96e315233fe0",
+                    "execution-evidence:sha256:5cdc887e32c1ac6d0352ce8cb9d8dc047426608b0bc740cbcbf42567dd1f2698"
+                ],
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:f24e1c9349fb2ffa44adb8e9f4e5784db2bdc5a5487ee05eb83da4294023088e",
+                    "execution-evidence:sha256:1895a78e5869b6bba81c6113a6a48c46ab7af312eed0fca2a5704367bd8a7035",
+                    "execution-evidence:sha256:77b690808150bdbaab5a22bc9f1050d2bbb85ca6eedc9bf5137b0e7c6c1d24df",
+                    "execution-evidence:sha256:86a51ab0b49f5fb14e85211b26c1097164e954a98b865900b768c6c9f9faed8a",
+                    "execution-evidence:sha256:07ac419f89adfdb79fc061f78200cb974c06c978234a2380d76ce5a4ff0acb1a",
+                    "execution-evidence:sha256:fec866ebcb74cbf455fc319e11b78b9ab57be8a4cde105f3743c96e315233fe0",
+                    "execution-evidence:sha256:5cdc887e32c1ac6d0352ce8cb9d8dc047426608b0bc740cbcbf42567dd1f2698"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "context_id": "ad5f0455b33292e89",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "observations": [
+                    "Test gap: the ClassLike check (src/voku/PHPStan/Rules/ComplexConditionRule.php:94) is not covered, an operator in a property default of the anonymous class would cover it; the code is correct",
+                    "Extra brackets on their own line: the error is on the line of the first operand",
+                    "Unreachable code and unused traits are not reported"
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:90438776",
+                "summary": "No blocking defect, 5 of 6 mutants caught",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-28T13:39:15+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-28T13:39:15+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "schema_version": "1.0",
+                "task_id": "VPR-5963270467413102655",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:45da3452b0a7f6afc61d74d460dc5509df6ad32582fe903f3ca9fead63e4195c",
+                    "execution-evidence:sha256:5c25c5f3e98f6da6233526f53727b9eb75afe444f0fa990481f5cea71e1aefbc"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+                "consistency_references": [
+                    "execution-evidence:sha256:9c20cc5492a835e3aa1783677052cd70a8aa64c9642233c4276d49ef5d95a28b"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+                "outcome": "pass",
+                "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:b54e628c2cc43c846dad7ad6d92016647dd60a332e8ee97dd198ad15cd066c69",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task VPR-5963270467413102655: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/phpstan-rules/.agent-loop/tasks\n[OK] board: task VPR-5963270467413102655 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:VPR-5963270467413102655:b37b6aeb0e48c920 binds active Session 2026-12-28-vpr-5963270467413102655-r1-f60e6708 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phpstan-rules/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: VPR-5963270467413102655 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] php vendor/bin/phpunit -c phpunit.xml (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:baaebca5c55670650c25844d695bb5cef5b61fec0362264ef002e96460597127)\n\n[REUSED] php vendor/bin/phpstan analyse (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:0f039b2c84bb26cf7040556b04291eacc9708ec5e8c5b1fd16b97240aa4564db)",
+                "task_id": "VPR-5963270467413102655",
+                "validation_references": [
+                    "execution-evidence:sha256:45da3452b0a7f6afc61d74d460dc5509df6ad32582fe903f3ca9fead63e4195c",
+                    "execution-evidence:sha256:5c25c5f3e98f6da6233526f53727b9eb75afe444f0fa990481f5cea71e1aefbc"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "task_id": "VPR-5963270467413102655"
+}

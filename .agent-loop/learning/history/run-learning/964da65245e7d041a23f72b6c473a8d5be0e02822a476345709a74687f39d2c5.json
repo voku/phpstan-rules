@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "decision": "no_durable_learning",
+    "decided_by": "claude",
+    "decided_at": "2026-12-28T13:39:20+00:00",
+    "reason": "The observations are limits of the parser or of PHPStan and one small test gap; they are named in the pull request.",
+    "finding_ids": [],
+    "follow_up_ref": null,
+    "contract_revision": 1,
+    "implementation_snapshot": "sha256:b8be387b82aece9d803e730add32add3acdb37e3d1b8d2c3308c00ee3aed784e",
+    "validation_evidence_sha256": "sha256:e40294c19a0f17066899118f955c1c15f8c413df0c23b2779d5e5c5aef4d2397",
+    "review_evidence_sha256": "sha256:7a6a973643dba1f64d5600abf5807fcc7e33ea97fe4465479afbd1b5a7de32ac"
+}

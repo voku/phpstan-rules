@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-28T13:36:17+00:00",
+    "reference": "execution-evidence:sha256:014121644cbc3426e611498e199bb5d98e52a1122782fe8a638ae4206f368a4e",
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "source_digest": "sha256:87eeebc7774fc6762390f5e984cfb8ae935fbe585b4814acc045b2585f94d09f",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/ComplexConditionRule.php",
+    "stage_id": "build",
+    "task_id": "VPR-5963270467413102655"
+}

@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-28T13:36:17+00:00",
+    "reference": "execution-evidence:sha256:ddbdb4cb06c404b904ca5e1ddd14b2588c7eacbc5c531077d07371f5e3f98fa8",
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "source_digest": "sha256:137bf64b6b991d309c411e40e186a6fad4bd2bbd8c5017bd18b396262c691b79",
+    "source_reference": "workspace-file:tests/RulesNeonRegistrationTest.php",
+    "stage_id": "build",
+    "task_id": "VPR-5963270467413102655"
+}

@@ -1,0 +1,217 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-28T13:34:53+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "content_binding": {
+                "contract_sha256": "sha256:3a250ec26d276ea86b22951095a73a21411445509c39640a31b33958568b4e58",
+                "status": "verified"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "claude",
+            "source": {
+                "path": ".agent-loop/contracts/VPR-5963270467413102655/contract.json",
+                "sha256": "sha256:0f0fea1aef17fb1021deb03291a24db5fbfd435514be9271418db02f087e6175"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "VPR-5963270467413102655",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:4f5eb2e4a6d692aee2eee1e64f8086b69756d26a7192a1d4b6490a3bc2321951"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan VPR-5963270467413102655 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:b8be387b82aece9d803e730add32add3acdb37e3d1b8d2c3308c00ee3aed784e",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+            "source": {
+                "path": ".agent-loop/runs/VPR-5963270467413102655/verification.json",
+                "sha256": "sha256:a786d8402dc105b666d0bd2440806fa30997eedb73c3140082861e6b24c45dca"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The rule reports a condition with more logical operators than the constructor argument int $maxLogicalOperators allows. The default is 3, so 3 operators are silent and 4 are reported.",
+                "A condition is the condition of if (also else if), elseif, while, do-while and ternary (also ?:), and each comma-separated expression in the condition part of for. Nothing else is a condition, for example an assignment, a return, an argument outside of a condition, a match arm or a switch case.",
+                "Logical operators are &&, ||, and, or and xor. All of them inside the condition count, also behind a !, in brackets, in arguments of a call and in a nested ternary or match, in any mix. Code inside a closure, an arrow function or an anonymous class in the condition does not count for it. Comparisons, !, ??, & and | do not count.",
+                "A ternary or another condition inside of a condition, or inside of a closure in it, is also checked on its own by the same rule.",
+                "One error for each such condition, on the line where the condition starts, with the identifier voku.complexCondition and the message: 'Condition has 4 logical operators, but at most 3 are allowed. Give parts of it a name, e.g. with a variable or a method.' Both numbers are the real ones. There is no autofix.",
+                "The rule is not part of rules.neon and has no parameter there. RulesNeonRegistrationTest lists it as opt-in, NoErrorsOnValidCodeTest runs it. The rule can be registered below 'rules:' with the default limit and below 'services:' with another limit; the README shows both.",
+                "The README lists the rule in the table of the opt-in rules. The changelog gets an entry without a version number and date, because the release is not part of this.",
+                "The code runs on PHP 7.4 to 8.5 and with PHPStan 2.1.56 and later. No existing rule changes."
+            ],
+            "content_sha256": "sha256:3a250ec26d276ea86b22951095a73a21411445509c39640a31b33958568b4e58",
+            "goal": "A new opt-in rule ComplexConditionRule reports conditions with too many logical operators, so that hard to read conditions are found by PHPStan.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/VPR-5963270467413102655/contract.json",
+                "sha256": "sha256:0f0fea1aef17fb1021deb03291a24db5fbfd435514be9271418db02f087e6175"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/VPR-5963270467413102655/contract.json",
+                "sha256": "sha256:0f0fea1aef17fb1021deb03291a24db5fbfd435514be9271418db02f087e6175"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/VPR-5963270467413102655/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-28T13:39:20+00:00",
+            "decided_by": "claude",
+            "decision": "no_durable_learning",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/964da65245e7d041a23f72b6c473a8d5be0e02822a476345709a74687f39d2c5.json",
+                "sha256": "sha256:f81c566e745a0466bbf75b73a5ca476aa7cc9568702d0288d7d4e95b2f888bfe"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:b40dfab81ed05127c726ea61f54aeaf917ab7b66a594cf05e9d8be30d7537da2",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:d360f323e5eaf6f963cf8f04ed22e0e5c9dea404749b50bfdd15ddab0ef6618f"
+            },
+            "stale_entries": [
+                {
+                    "path": "tests/NoErrorsOnValidCodeTest.php",
+                    "reason": "hash"
+                },
+                {
+                    "path": "tests/RulesNeonRegistrationTest.php",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "23e87a785b74228009956c56f9d001d56eb009358b335cb11de1a4a469247995",
+            "compilation_id": "compilation.VPR-5963270467413102655.2026-12-28-133453.ac06dee5",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "7755d62d3562f7823865e253133d8dce1b96d1b031b86ec30ee841c918e7d6f7",
+            "source": {
+                "path": ".agent-loop/recall/VPR-5963270467413102655/meta.json",
+                "sha256": "sha256:805961ec20a790b1a6095a40821a50432ff0e04754502063151df4843f1ab3a6"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/VPR-5963270467413102655/reviews/VPR-5963270467413102655.blindspots.json",
+                "sha256": "sha256:7a6a973643dba1f64d5600abf5807fcc7e33ea97fe4465479afbd1b5a7de32ac"
+            },
+            "state": "ok"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "5cd9359374c7a36d7f2e4f47d7477226623d5c8b",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-28-vpr-5963270467413102655-r1-f60e6708",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-28-vpr-5963270467413102655-r1-f60e6708/session.json",
+                "sha256": "sha256:fa6f522f7c325ed89786c2defb350711562f2da2803cf5c7c1dbc22dd2faa092"
+            },
+            "state": "done",
+            "task_id": "VPR-5963270467413102655"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:b8be387b82aece9d803e730add32add3acdb37e3d1b8d2c3308c00ee3aed784e",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+            "source": {
+                "path": ".agent-loop/runs/VPR-5963270467413102655/verification.json",
+                "sha256": "sha256:a786d8402dc105b666d0bd2440806fa30997eedb73c3140082861e6b24c45dca"
+            },
+            "source_session_id": "2026-12-28-vpr-5963270467413102655-r1-f60e6708",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "VPR-5963270467413102655"
+}

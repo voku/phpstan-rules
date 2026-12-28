@@ -1,5 +1,8 @@
 # Changelog
 
+### unreleased
+- add the opt-in rule `ComplexConditionRule` (`voku.complexCondition`): it reports conditions with more than 3 logical operators, e.g. `if ($a && $b && ($c || $d) && $e)`; the README shows how to change the limit
+
 ### 3.10.2 (2026-12-24)
 - say that a loose comparison with an array shape is "always true" or "always false" only if that is so for every value. Update baselines and `ignoreErrors` entries that have one of the old texts, and remove `@phpstan-ignore` comments for messages that are gone
   - a shape that can be empty, e.g. `array{a?: string}`, has the same messages as `array<string, string>` now: "Condition between false and array{a?: string} are falsy, please do not mix types." replaces "Condition between array{a?: string} and false is always false, because only empty arrays are loosely equal to false. ..."; the same for `true` and `null`, and `switch ($shape)` with `case 1 != 1` has no message about it
