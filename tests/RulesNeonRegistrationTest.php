@@ -7,6 +7,7 @@ namespace voku\PHPStan\Rules\Test;
 use PHPStan\Collectors\Collector;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\PHPStanTestCase;
+use voku\PHPStan\Rules\ComplexConditionRule;
 use voku\PHPStan\Rules\DisallowedCallMethodOnNullRule;
 use voku\PHPStan\Rules\ElseIfConditionBasicRule;
 use voku\PHPStan\Rules\EmptyWithBooleanExpressionRule;
@@ -77,6 +78,7 @@ final class RulesNeonRegistrationTest extends PHPStanTestCase
      * @var array<int, class-string<Rule>>
      */
     private const OPT_IN_RULES = [
+        ComplexConditionRule::class,
         DisallowedCallMethodOnNullRule::class,
         InArrayLooseComparisonRule::class,
         EmptyWithBooleanExpressionRule::class,

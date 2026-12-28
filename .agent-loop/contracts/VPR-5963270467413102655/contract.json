@@ -1,0 +1,57 @@
+{
+    "acceptance_criteria": [
+        "The rule reports a condition with more logical operators than the constructor argument int $maxLogicalOperators allows. The default is 3, so 3 operators are silent and 4 are reported.",
+        "A condition is the condition of if (also else if), elseif, while, do-while and ternary (also ?:), and each comma-separated expression in the condition part of for. Nothing else is a condition, for example an assignment, a return, an argument outside of a condition, a match arm or a switch case.",
+        "Logical operators are &&, ||, and, or and xor. All of them inside the condition count, also behind a !, in brackets, in arguments of a call and in a nested ternary or match, in any mix. Code inside a closure, an arrow function or an anonymous class in the condition does not count for it. Comparisons, !, ??, & and | do not count.",
+        "A ternary or another condition inside of a condition, or inside of a closure in it, is also checked on its own by the same rule.",
+        "One error for each such condition, on the line where the condition starts, with the identifier voku.complexCondition and the message: 'Condition has 4 logical operators, but at most 3 are allowed. Give parts of it a name, e.g. with a variable or a method.' Both numbers are the real ones. There is no autofix.",
+        "The rule is not part of rules.neon and has no parameter there. RulesNeonRegistrationTest lists it as opt-in, NoErrorsOnValidCodeTest runs it. The rule can be registered below 'rules:' with the default limit and below 'services:' with another limit; the README shows both.",
+        "The README lists the rule in the table of the opt-in rules. The changelog gets an entry without a version number and date, because the release is not part of this.",
+        "The code runs on PHP 7.4 to 8.5 and with PHPStan 2.1.56 and later. No existing rule changes."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-28T13:34:53+00:00",
+    "approved_by": "Lars Moelleken",
+    "approved_contract_sha256": "sha256:3a250ec26d276ea86b22951095a73a21411445509c39640a31b33958568b4e58",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "5cd9359374c7a36d7f2e4f47d7477226623d5c8b",
+    "behavior_anchors": [
+        "condition of if, elseif, while, do-while, for and ternary -> ComplexConditionRule -> voku.complexCondition"
+    ],
+    "created_at": "2026-12-28T13:24:47+00:00",
+    "goal": "A new opt-in rule ComplexConditionRule reports conditions with too many logical operators, so that hard to read conditions are found by PHPStan.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Enabling the rule for this repository. Its src has 19 conditions with 4 or more operators today; to change them is a separate task.",
+        "Cognitive complexity, nesting depth, long assignments or returns, match arms and switch cases.",
+        "One finding for a trait with several using classes. Like the other opt-in rules, this one reports a trait once for each using class."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "recorded_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/PHPStan/Rules/ComplexConditionRule.php",
+        "tests/ComplexConditionRuleTest.php",
+        "tests/fixtures/ComplexConditionFixtures.php",
+        "tests/RulesNeonRegistrationTest.php",
+        "tests/NoErrorsOnValidCodeTest.php",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "VPR-5963270467413102655",
+    "updated_at": "2026-12-28T13:34:53+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}

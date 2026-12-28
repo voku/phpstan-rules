@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-28T13:39:14+00:00",
+    "reference": "execution-evidence:sha256:412398f5cbacd09bef22d0406cda3ee74bd3598d6cdc461138795e912ba72563",
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "source_digest": "sha256:6d479e1fcc2a19741d25b067f0f7cac73fbcdd02de23ac5787064221685002b8",
+    "source_reference": "workspace-file:tests/fixtures/ComplexConditionFixtures.php",
+    "stage_id": "correctness-review",
+    "task_id": "VPR-5963270467413102655"
+}

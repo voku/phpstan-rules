@@ -7,6 +7,7 @@ namespace voku\PHPStan\Rules\Test;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
 use PHPStan\Type\FileTypeMapper;
+use voku\PHPStan\Rules\ComplexConditionRule;
 use voku\PHPStan\Rules\DisallowedCallMethodOnNullRule;
 use voku\PHPStan\Rules\ElseIfConditionBasicRule;
 use voku\PHPStan\Rules\EmptyWithBooleanExpressionRule;
@@ -58,6 +59,7 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
     public function provideRuleNames(): array
     {
         $ruleNames = [
+            'ComplexConditionRule',
             'DisallowedCallMethodOnNullRule',
             'ElseIfConditionBasicRule',
             'EmptyWithBooleanExpressionRule',
@@ -171,6 +173,8 @@ final class NoErrorsOnValidCodeTest extends RuleTestCase
                 return new ExtendedAssignOpRule($reflectionProvider, true, true);
             case 'WrongCastRule':
                 return new WrongCastRule([WrongCastBaseClass::class]);
+            case 'ComplexConditionRule':
+                return new ComplexConditionRule(1);
             case 'DisallowedCallMethodOnNullRule':
                 return new DisallowedCallMethodOnNullRule($reflectionProvider);
             case 'EmptyWithBooleanExpressionRule':

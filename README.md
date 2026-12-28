@@ -244,7 +244,7 @@ rules:
     - voku\PHPStan\Rules\InArrayLooseComparisonRule
 ```
 
-### Opt-in PHPDoc, cast and `empty()` rules
+### Opt-in PHPDoc, cast, `empty()` and condition rules
 
 These rules are **not** part of `rules.neon`; enable the ones you want. Each has a stable `voku.*` identifier for `@phpstan-ignore` and baselines.
 
@@ -255,6 +255,7 @@ These rules are **not** part of `rules.neon`; enable the ones you want. Each has
 | `EmptyWithBooleanExpressionRule` | `empty($a && $b)` / `empty($a \|\| $b)`, almost always a typo | `voku.emptyWithBooleanExpression` |
 | `NoRedundantScalarCastOnTypedPropertyRule` | a scalar cast of a property whose native type already is that scalar (`(int) $row->id` with `public int $id`); autofix on PHPStan >= 2.3.5 | `voku.redundantScalarCastOnTypedProperty` |
 | `NoLossyFloatToIntRule` | `(int) $float` / `intval($float)`, which truncates the fractional digits; `round()`, `floor()`, `ceil()` and constant whole numbers that fit into an int (`(int) 1e6`) are allowed | `voku.lossyFloatToInt` |
+| `ComplexConditionRule` | a condition of `if`, `elseif`, `while`, `do-while`, `for` or a ternary with more than 3 logical operators (`&&`, `\|\|`, `and`, `or`, `xor`); the code of closures and anonymous classes in it does not count | `voku.complexCondition` |
 
 ```neon
 rules:
@@ -263,7 +264,22 @@ rules:
     - voku\PHPStan\Rules\EmptyWithBooleanExpressionRule
     - voku\PHPStan\Rules\NoRedundantScalarCastOnTypedPropertyRule
     - voku\PHPStan\Rules\NoLossyFloatToIntRule
+    - voku\PHPStan\Rules\ComplexConditionRule
 ```
+
+To change the limit of `ComplexConditionRule`, register it below `services` instead of `rules` (not in both, otherwise it runs twice):
+
+```neon
+services:
+    -
+        class: voku\PHPStan\Rules\ComplexConditionRule
+        arguments:
+            maxLogicalOperators: 5
+        tags:
+            - phpstan.rules.rule
+```
+
+It reports a condition in a trait once per using class.
 
 `NoRedundantScalarCastOnTypedPropertyRule` overlaps with `cast.useless` from [`phpstan/phpstan-strict-rules`](https://github.com/phpstan/phpstan-strict-rules), which checks every expression but only fixes int and bool casts. With strict-rules installed, you will usually want only one of both.
 

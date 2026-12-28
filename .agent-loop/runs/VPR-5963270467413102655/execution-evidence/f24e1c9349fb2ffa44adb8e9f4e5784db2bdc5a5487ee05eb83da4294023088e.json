@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:5cd9359374c7a36d7f2e4f47d7477226623d5c8b:b0b34014d3a3be1c2502738673bc94d8854ea85a",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:b100b6e61d769b1ab749b1fd85329505ff0ba0ab0aa2753d4a30e688610eb992",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-28T13:39:14+00:00",
+    "reference": "execution-evidence:sha256:f24e1c9349fb2ffa44adb8e9f4e5784db2bdc5a5487ee05eb83da4294023088e",
+    "run_id": "run:VPR-5963270467413102655:b37b6aeb0e48c920",
+    "schema_version": "1.0",
+    "source_digest": "sha256:87eeebc7774fc6762390f5e984cfb8ae935fbe585b4814acc045b2585f94d09f",
+    "source_reference": "workspace-file:src/voku/PHPStan/Rules/ComplexConditionRule.php",
+    "stage_id": "blindspot-review",
+    "task_id": "VPR-5963270467413102655"
+}
