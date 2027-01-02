@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f1edbb7e1b1c66f825b61738dcf93f45",
+    "content-hash": "2ee77f0b8cec161a6cef203e036122f0",
     "packages": [
         {
             "name": "doctrine/deprecations",
@@ -928,71 +928,6 @@
             "published-time": "2024-09-09T12:24:36+00:00"
         },
         {
-            "name": "voku/agent-edit",
-            "version": "0.9.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/voku/agent-edit.git",
-                "reference": "26bb73290e33c7a2e48e5b78f80df7d4f9c577a8"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-edit/zipball/26bb73290e33c7a2e48e5b78f80df7d4f9c577a8",
-                "reference": "26bb73290e33c7a2e48e5b78f80df7d4f9c577a8",
-                "shasum": ""
-            },
-            "require": {
-                "helgesverre/toon": "^3.1",
-                "nikic/php-parser": "^5.2",
-                "php": "^8.3",
-                "voku/agent-map": "^0.26.15",
-                "voku/simple-php-code-parser": "^0.22.17"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^12.0"
-            },
-            "bin": [
-                "bin/agent-edit"
-            ],
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "voku\\AgentEdit\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Lars Moelleken",
-                    "homepage": "https://github.com/voku"
-                }
-            ],
-            "description": "Deterministic, evidence-backed source mutation for coding agents: validate, apply transactionally and verify agent-map plans.",
-            "homepage": "https://github.com/voku/agent-edit",
-            "keywords": [
-                "Agent",
-                "agent-loop",
-                "agent-map",
-                "ai",
-                "coding-agent",
-                "deterministic",
-                "llm",
-                "php",
-                "refactoring",
-                "source-mutation"
-            ],
-            "support": {
-                "issues": "https://github.com/voku/agent-edit/issues",
-                "source": "https://github.com/voku/agent-edit"
-            },
-            "time": "2026-12-28T00:34:21+00:00",
-            "published-time": "2026-12-28T00:49:40+00:00"
-        },
-        {
             "name": "voku/agent-graph",
             "version": "0.3.3",
             "source": {
@@ -1189,29 +1124,31 @@
         },
         {
             "name": "voku/agent-loop",
-            "version": "0.26.0",
+            "version": "0.29.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-loop.git",
-                "reference": "81fb0916d2ac85ff1689e54b731c8fd898643fae"
+                "reference": "f11b115017868ac8c645f3a39ed230b8d8a372a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-loop/zipball/81fb0916d2ac85ff1689e54b731c8fd898643fae",
-                "reference": "81fb0916d2ac85ff1689e54b731c8fd898643fae",
+                "url": "https://api.github.com/repos/voku/agent-loop/zipball/f11b115017868ac8c645f3a39ed230b8d8a372a0",
+                "reference": "f11b115017868ac8c645f3a39ed230b8d8a372a0",
                 "shasum": ""
             },
             "require": {
                 "helgesverre/toon": "^3.1",
                 "php": "^8.3",
-                "voku/agent-edit": "^0.9.0",
                 "voku/agent-kanban": "^0.6.1",
                 "voku/agent-learning": "^0.28.0",
-                "voku/agent-map": "^0.26.22",
+                "voku/agent-map": "^0.26.41",
                 "voku/agent-recall-compiler": "^0.32.0",
                 "voku/agent-session": "^0.7.8",
                 "voku/agent-skills": "^0.3.8",
                 "voku/portable-utf8": "^6.1 || ^7.0"
+            },
+            "conflict": {
+                "voku/agent-edit": "<0.9.1 || >=0.10.0"
             },
             "require-dev": {
                 "brianium/paratest": "^7.8",
@@ -1220,11 +1157,13 @@
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^12.0.1",
                 "symfony/yaml": "^7.4",
+                "voku/agent-edit": "^0.9.1",
                 "voku/itp-context": "^0.4.0",
                 "voku/phpstan-agent-format": "^0.3.1 || ^0.4.0 || ^0.6.0 || ^0.7.0 || ^0.8.0"
             },
             "suggest": {
                 "ext-curl": "Reads Jira issues and downloads issue attachments for `agent-loop board card context`.",
+                "voku/agent-edit": "Needed by `agent-loop edit`, which applies the rename plans of agent-map, and its plans for PHP moves and removals (^0.9.1).",
                 "voku/housekeeping": "Standalone cron runner to auto-run agent-loop maintenance tasks against a target repository."
             },
             "bin": [
@@ -1233,7 +1172,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "0.26.x-dev"
+                    "dev-main": "0.29.x-dev"
                 }
             },
             "autoload": {
@@ -1276,21 +1215,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T11:43:22+00:00",
-            "published-time": "2026-12-30T11:52:55+00:00"
+            "time": "2027-01-02T08:09:26+00:00",
+            "published-time": "2027-01-02T08:18:49+00:00"
         },
         {
             "name": "voku/agent-map",
-            "version": "0.26.22",
+            "version": "0.26.42",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-map.git",
-                "reference": "b40d780ba8f9c50017da03e5ca2647743b83c255"
+                "reference": "1b4c980954c8170a842d713a57e1490bee386ef8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-map/zipball/b40d780ba8f9c50017da03e5ca2647743b83c255",
-                "reference": "b40d780ba8f9c50017da03e5ca2647743b83c255",
+                "url": "https://api.github.com/repos/voku/agent-map/zipball/1b4c980954c8170a842d713a57e1490bee386ef8",
+                "reference": "1b4c980954c8170a842d713a57e1490bee386ef8",
                 "shasum": ""
             },
             "require": {
@@ -1354,8 +1293,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T09:33:00+00:00",
-            "published-time": "2026-12-30T09:42:03+00:00"
+            "time": "2027-01-02T08:47:50+00:00",
+            "published-time": "2027-01-02T09:05:50+00:00"
         },
         {
             "name": "voku/agent-recall-compiler",
