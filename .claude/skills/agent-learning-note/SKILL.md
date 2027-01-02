@@ -14,7 +14,7 @@ A normal run creates or updates exactly one stable `pattern_key`.
 
 ## Completion contract
 
-A run is complete only when the Learning owner accepts the final candidate through `agent-learning-note publish` and returns the persisted note projection.
+A run is complete only when the Learning owner accepts the final candidate through `agent-learning-note publish` and returns the persisted note projection. A run that retires a note is complete when `agent-learning-note retire` returns the retired note; report it as `LEARNING_NOTE_COMPLETE` with the ID of that note.
 
 Return exactly one terminal status in your final result:
 
@@ -82,7 +82,7 @@ Before stating current code behavior, public APIs, commands, file ownership, con
 3. verify current code/docs rather than trusting historical wording;
 4. preserve exact source paths/hashes in `repository_evidence` when the owner candidate format can carry them.
 
-Record in `repository_evidence` only sources that **prove** the lesson: the test, code or configuration that encodes the rule. Never record a file the note's guidance tells a later agent to edit. The owner marks the note `review_needed` when any recorded file's bytes change, so a recorded subject file makes the note go stale, and Recall withholds it, every time the lesson is applied correctly. For "when you change A, also change B" lessons, record the check that enforces the coupling, not A or B. If no such proof exists, record no file for that claim and say so in `verification`.
+Record in `repository_evidence` only sources that **prove** the lesson: the test, code or configuration that encodes the rule. Never record a file the note's guidance tells a later agent to edit. The owner marks the note `review_needed` when any recorded file's bytes change, so a recorded subject file makes the note go stale, and Recall withholds it, every time the lesson is applied correctly. For "when you change A, also change B" lessons, record the check that enforces the coupling, not A or B. If no such proof exists, record no file for that claim and say so in `verification`. Recall does not deliver a note without any recorded file; it does not settle its Findings, so Recall can still offer them.
 
 `publish` only adds evidence to an existing note. If an existing note already records such a subject file, remove that one source with the owner command instead of republishing:
 
@@ -241,9 +241,17 @@ Do not auto-re-anchor or auto-retire a note merely because evidence drifted. A c
 
 A drifted or missing source is a reason to ask whether the underlying problem still exists, not only whether the bytes match. Decide from current repository evidence, the note's scope and its recorded proof:
 
-- **still applicable:** re-ground the claim and its evidence as above. You may do this without a named human confirming only when the lesson itself stays unchanged and you show with exact `path:line` evidence that the cited claim still holds; land it through a normal reviewable change (PR). If the claim no longer holds or the lesson would need rewording, do not re-ground it: a new Finding or retirement stays with a human;
+- **still applicable:** re-ground the claim and its evidence as above. You may do this without a named human confirming only when the lesson itself stays unchanged and you show with exact `path:line` evidence that the cited claim still holds; land it through a normal reviewable change (PR). If the claim no longer holds or the lesson would need rewording, do not re-ground it: record a new Finding, or retire the note with the evidence named below;
 - **uncertain:** keep it withheld and ask the maintainer when the decision matters;
-- **verified obsolete** (for example, its root cause was removed): propose retirement with that evidence. Retire with `agent-learning-note retire` only when the maintainer or the task's authority decides it. Retirement stops Recall from injecting the note; its lineage and history stay.
+- **verified obsolete**: the root cause was removed, or a test or check now prevents the problem. Retire the note in the same change, with that evidence as the reason; the normal review of the change is enough.
+
+Evidence means: name the check and show that it fails when the mistake is put back, or show that the cause no longer exists in the current source. Your own statement that something is covered is not evidence, and neither is a changed hash. A clearer error message only helps after the mistake; it does not prevent it. If the check covers only a part of the note, publish the note again with the part that is not covered instead of retiring it. That replaces the wording; the note keeps its paths, so say in `when_not_to_apply` which cases the check covers.
+
+```bash
+vendor/bin/agent-learning-note retire --root <learning-root> <learning-note-id> --reason "<check or removed cause, and how you proved it>"
+```
+
+Retirement stops Recall from injecting the note. Its Findings stay valid. If the problem comes back, record a new Finding with the same `pattern_key`: it is open work again, and Dream counts it together with the earlier ones.
 
 Do not keep re-grounding a workaround whose cause is gone, and do not widen a Contract or change production behaviour just to make a note obsolete.
 
@@ -268,7 +276,7 @@ A LearningNote may reveal that repeated evidence deserves stronger durable treat
 - create or activate a Constraint automatically;
 - rewrite MEMORY.md, ADRs, README, project policy, or other durable guidance;
 - change `ADD_LEARNING_NOTE` into `UPDATE_SKILL`/`CREATE_SKILL` silently;
-- retire a note because stronger guidance exists.
+- retire a note without the evidence named under "Drift handling".
 
 You may report a bounded **promotion candidate** after publication, with source Finding IDs and rationale. Actual mutation stays in the existing reviewed Learning/Proposal flow.
 
@@ -288,7 +296,7 @@ Return `LEARNING_NOTE_BLOCKED` when any material ambiguity remains, including:
 
 ## Validation checklist
 
-Before `LEARNING_NOTE_COMPLETE`, verify:
+Before you report a published note as `LEARNING_NOTE_COMPLETE`, verify:
 
 - prepare succeeded through the owner;
 - one stable `pattern_key` owns the run;

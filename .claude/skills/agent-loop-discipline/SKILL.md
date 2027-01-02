@@ -22,7 +22,7 @@ Do not decide mutation legality, gates, contract currency, or superseded scope. 
 
 SessionStart/SubagentStart hints are navigation only. Never infer approval, validation, review, learning, product intent, or a next command from them.
 
-Human authority exists only for lifecycle `decision_required`: resolve agent-owned facts first, then relay its `human_decision.brief` as `agent-loop-workflow`'s Decision & Review Presentation says. Review acknowledgement and Learning disposition are your work, recorded under your own actor name, unless the lifecycle says otherwise.
+Human authority exists only for lifecycle `decision_required`: resolve agent-owned facts first, then explain its `human_decision.brief` as `agent-loop-workflow`'s Decision & Review Presentation says. Review acknowledgement and Learning disposition are your work, recorded under your own actor name, unless the lifecycle says otherwise.
 
 ## Workflow Evidence Integrity
 

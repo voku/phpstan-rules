@@ -10,7 +10,7 @@ metadata:
 Thin workflow overlay for `code-review-simplicity`. General simplicity rules belong to that engineering lens, not here.
 
 - Supply the complete raw diff, not a summary.
-- Use `agent-loop map changed`, `map file`, and `map related` only to verify callers and focused `agent-*` package ownership.
+- Verify callers and focused `agent-*` package ownership against real source. Choose between text search and the map (`agent-loop map changed`, `map file`, `map related`) as `agent-loop-investigate` says.
 - Dispatch `code-review-simplicity` as the dominant lens.
 - Preserve its `STATUS: findings|clean|blocked` result and optional single `HANDOFF:` without widening into a review swarm.
 - Keep agent-* ownership as the local overlay: prefer an existing focused package/API over umbrella duplication.

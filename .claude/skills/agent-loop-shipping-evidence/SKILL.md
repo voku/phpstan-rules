@@ -26,24 +26,6 @@ The check resolves the target ref to an exact commit and proves:
 1. `candidate -> integrated` by Git ancestry (or `candidate tree == integrated tree` for squash merges).
 2. `integrated -> target` by Git ancestry.
 
-### Bad vs Good Shipping Claim
-
-### Bad
-```text
-# Unverified claim based on remote metadata
-"The PR #42 was merged into main, so the bug fix is shipped."
-```
-
-### Good
-```bash
-# Exact cryptographic verification of integrated ancestry
-tools/agent-loop/vendor/bin/agent-loop verify \
-  --candidate-sha=9f83a2e7c41b80d5... \
-  --integrated-sha=e4b2d1c981a0f32a... \
-  --target-ref=main \
-  --format=toon
-```
-
 ## Release Claims
 
 For a tagged release claim, bind the proof to the exact tag:

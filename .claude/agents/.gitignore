@@ -1,0 +1,9 @@
+# agent-loop:generated-assets:begin
+# Regenerate with agent-loop setup install-assets --agent=<host>.
+/.agent-loop-manifest.json
+/agent-loop-blindspot-reviewer.md
+/agent-loop-code-reviewer.md
+/agent-loop-investigator.md
+/agent-loop-solution-triager.md
+/agent-loop-surgical-builder.md
+# agent-loop:generated-assets:end

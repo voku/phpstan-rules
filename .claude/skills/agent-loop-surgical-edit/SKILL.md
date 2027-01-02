@@ -1,6 +1,6 @@
 ---
 name: agent-loop-surgical-edit
-description: Apply an already-localized 1-2 file PHP change with the smallest verified diff. Use agent-map evidence, load coding-simplicity for implementation choices when installed, prefer deterministic agent-loop edit when possible, and escalate instead of silently widening scope.
+description: Apply an already-localized 1-2 file PHP change with the smallest verified diff. Load coding-simplicity for implementation choices when installed, and escalate instead of silently widening scope.
 metadata:
   author: Lars Moelleken <lars@moelleken.org>
 ---
@@ -18,23 +18,12 @@ This is investigation within the existing task, **not a new lifecycle phase or a
 ## Contract
 
 1. Read the exact target source. Never edit from map output alone.
-2. Check relevant callers/tests with `agent-loop map related` when shared behavior changes.
+2. Check relevant callers/tests when shared behavior changes; choose the tool as `agent-loop-investigate` says.
 3. Apply `coding-simplicity` when installed; it owns implementation minimization. This role owns only the bounded workflow/edit contract.
 4. Apply the smallest correct change in the owning layer.
-5. Prefer deterministic execution for exact replacements:
-
-```bash
-tools/agent-loop/vendor/bin/agent-loop edit '<Class>::<method>' \
-  --runner=auto \
-  --replace-old='<old>' \
-  --replace-new='<new>' -- \
-  '<exact requested behavior>'
-```
-
-6. Otherwise edit only the verified target ranges.
-   A PHP rename, move or removal is not a range edit: build the `map <kind>-plan` listed by `map plan-capabilities` and apply it with `edit refactor` (dry-run, apply, `edit refactor verify`). Hand-edit only when no executable plan type fits.
-7. Run the narrowest meaningful validation, then the required repository gate.
-8. Re-read the changed range and inspect the complete raw diff.
+5. Edit only the verified target ranges. For a rename, move or removal, find every use first and change them all. With `voku/agent-edit` installed, `agent-loop edit --runner=auto` is an option for an exact replacement in a PHP method, never a requirement.
+6. Run the narrowest meaningful validation, then the required repository gate. In a governed stage whose prompt says that agent-loop runs checks right after the submit, leave a long command to that run only when the prompt lists it for that run; run every other required check yourself.
+7. Re-read the changed range and inspect the complete raw diff.
 
 ## Do Not Expand Silently
 

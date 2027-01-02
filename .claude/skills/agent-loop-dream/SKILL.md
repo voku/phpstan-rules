@@ -65,7 +65,7 @@ Written guidance (AGENTS.md, MEMORY.md, skills, ADRs) drifts apart because each 
 
 1. `learn guidance-consistency --source <glob>... --format markdown` (needs `voku/agent-learning` 0.18.32+) lists facts only: a path a file names that does not exist, and wording repeated in two files. These rows are candidates, not contradictions.
 2. Search by topic for what the tool cannot see: the same command, location or owner stated differently (for example which Make target runs a check, where a rule lives, who may commit), a rule that the example next to it breaks, a rule that the code no longer follows. Quote both sides with file and line; a contradiction you cannot quote on both sides is not a row.
-3. Present ONE table in the user's language: `# | Aussage A | Aussage B | Befund | Vorschlag | Urteil`, leaving `Urteil` empty for the human. Each Vorschlag names the surviving wording and the single owning file; duplicates are resolved by pointing to one home, not by editing both copies. Say that coverage is sampled, not exhaustive.
+3. Present one table in the user's language with these columns: number, statement A, statement B, assessment, proposal, verdict. Leave the verdict column empty for the human. Each proposal names the surviving wording and the single owning file; duplicates are resolved by pointing to one home, not by editing both copies. Say that coverage is sampled, not exhaustive.
 4. Nothing changes until the human gives a verdict per row. Apply approved rows under a governed task (docs and skills directly, memory rows through their proposal); record a finding only when it changes project code, docs or skills, never one about this process.
 
 ## Cross-host prompt audit (on request)

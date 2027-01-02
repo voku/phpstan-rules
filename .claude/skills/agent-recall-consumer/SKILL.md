@@ -26,9 +26,11 @@ Callers still select every recipe and provide every required argument explicitly
 The standalone CLI owns compact `.agent-loop` defaults:
 
 ```text
-learning root: <cwd>/.agent-loop/learning
+learning root: <project>/.agent-loop/learning, or paths.learning_root in <project>/.agent-loop/init.json
 recall output: <cwd>/.agent-loop/recall/<task-id>
 ```
+
+`<project>` is the working directory or the nearest directory above it that has a learning root.
 
 Do not copy historical project-specific roots or ad-hoc output directories into new automation. Override `--root` or `--output-dir` only when the consuming project intentionally uses a different location.
 
