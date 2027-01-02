@@ -977,16 +977,16 @@
         },
         {
             "name": "voku/agent-kanban",
-            "version": "0.6.5",
+            "version": "0.6.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-kanban.git",
-                "reference": "522b7baa7f038b5eb789a6aa434ced7fee96e15e"
+                "reference": "f475f0cdd041f6bd3ec69979081aee24f990771d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-kanban/zipball/522b7baa7f038b5eb789a6aa434ced7fee96e15e",
-                "reference": "522b7baa7f038b5eb789a6aa434ced7fee96e15e",
+                "url": "https://api.github.com/repos/voku/agent-kanban/zipball/f475f0cdd041f6bd3ec69979081aee24f990771d",
+                "reference": "f475f0cdd041f6bd3ec69979081aee24f990771d",
                 "shasum": ""
             },
             "require": {
@@ -1042,7 +1042,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2027-01-02T08:22:54+00:00"
+            "time": "2027-01-02T10:21:37+00:00"
         },
         {
             "name": "voku/agent-learning",
@@ -1117,24 +1117,24 @@
         },
         {
             "name": "voku/agent-loop",
-            "version": "0.29.12",
+            "version": "0.29.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-loop.git",
-                "reference": "f11b115017868ac8c645f3a39ed230b8d8a372a0"
+                "reference": "0eb8f55249142086fe1d26f5bd98d215b22064f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-loop/zipball/f11b115017868ac8c645f3a39ed230b8d8a372a0",
-                "reference": "f11b115017868ac8c645f3a39ed230b8d8a372a0",
+                "url": "https://api.github.com/repos/voku/agent-loop/zipball/0eb8f55249142086fe1d26f5bd98d215b22064f1",
+                "reference": "0eb8f55249142086fe1d26f5bd98d215b22064f1",
                 "shasum": ""
             },
             "require": {
                 "helgesverre/toon": "^3.1",
                 "php": "^8.3",
-                "voku/agent-kanban": "^0.6.1",
+                "voku/agent-kanban": "^0.6.5",
                 "voku/agent-learning": "^0.28.0",
-                "voku/agent-map": "^0.26.41",
+                "voku/agent-map": "^0.26.42",
                 "voku/agent-recall-compiler": "^0.32.0",
                 "voku/agent-session": "^0.7.8",
                 "voku/agent-skills": "^0.3.8",
@@ -1208,7 +1208,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2027-01-02T08:09:26+00:00"
+            "time": "2027-01-02T11:14:22+00:00"
         },
         {
             "name": "voku/agent-map",
@@ -1362,16 +1362,16 @@
         },
         {
             "name": "voku/agent-session",
-            "version": "0.7.8",
+            "version": "0.7.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-session.git",
-                "reference": "352e95ac3e1ce68285094c335c72b994a79e9f3e"
+                "reference": "48a663b41c3089038ef7881d489fba10ce835277"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-session/zipball/352e95ac3e1ce68285094c335c72b994a79e9f3e",
-                "reference": "352e95ac3e1ce68285094c335c72b994a79e9f3e",
+                "url": "https://api.github.com/repos/voku/agent-session/zipball/48a663b41c3089038ef7881d489fba10ce835277",
+                "reference": "48a663b41c3089038ef7881d489fba10ce835277",
                 "shasum": ""
             },
             "require": {
@@ -1430,7 +1430,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T08:53:25+00:00"
+            "time": "2027-01-02T10:21:42+00:00"
         },
         {
             "name": "voku/agent-skills",

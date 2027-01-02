@@ -42,7 +42,7 @@ Example of a removable cause: a dependency version declared in the Composer mani
 Start from explicit validated Finding IDs. Never infer source Findings from chat history or scan `notes/**` directly.
 
 ```bash
-vendor/bin/agent-learning-note prepare \
+tools/agent-loop/vendor/bin/agent-learning-note prepare \
   --root <learning-root> \
   --finding <finding-id> \
   [--finding <finding-id> ...] \
@@ -87,7 +87,7 @@ Record in `repository_evidence` only sources that **prove** the lesson: the test
 `publish` only adds evidence to an existing note. If an existing note already records such a subject file, remove that one source with the owner command instead of republishing:
 
 ```bash
-vendor/bin/agent-learning-note drop-evidence \
+tools/agent-loop/vendor/bin/agent-learning-note drop-evidence \
   --root <learning-root> \
   <learning-note-id> \
   --source-ref <subject-source-ref>
@@ -207,7 +207,7 @@ When updating a same-pattern note, pass only the new explicit source Findings an
 ## 8. Publish through the owner
 
 ```bash
-vendor/bin/agent-learning-note publish \
+tools/agent-loop/vendor/bin/agent-learning-note publish \
   --root <learning-root> \
   [--task-id-pattern <regex>] \
   --input <candidate.json>
@@ -224,7 +224,7 @@ After success, inspect the returned projection. Preserve its exact note ID, `pat
 If the owner reports `review_needed` or `source_missing` for an existing/current candidate, first inspect the exact owner-backed drift:
 
 ```bash
-vendor/bin/agent-learning-note review \
+tools/agent-loop/vendor/bin/agent-learning-note review \
   --root <learning-root> \
   <learning-note-id>
 ```
@@ -248,7 +248,7 @@ A drifted or missing source is a reason to ask whether the underlying problem st
 Evidence means: name the check and show that it fails when the mistake is put back, or show that the cause no longer exists in the current source. Your own statement that something is covered is not evidence, and neither is a changed hash. A clearer error message only helps after the mistake; it does not prevent it. If the check covers only a part of the note, publish the note again with the part that is not covered instead of retiring it. That replaces the wording; the note keeps its paths, so say in `when_not_to_apply` which cases the check covers.
 
 ```bash
-vendor/bin/agent-learning-note retire --root <learning-root> <learning-note-id> --reason "<check or removed cause, and how you proved it>"
+tools/agent-loop/vendor/bin/agent-learning-note retire --root <learning-root> <learning-note-id> --reason "<check or removed cause, and how you proved it>"
 ```
 
 Retirement stops Recall from injecting the note. Its Findings stay valid. If the problem comes back, record a new Finding with the same `pattern_key`: it is open work again, and Dream counts it together with the earlier ones.
@@ -258,7 +258,7 @@ Do not keep re-grounding a workaround whose cause is gone, and do not widen a Co
 If an inspected source was moved and the exact SHA-256 is unchanged, use the narrow owner command only with the literal old and new project-relative paths:
 
 ```bash
-vendor/bin/agent-learning-note reanchor \
+tools/agent-loop/vendor/bin/agent-learning-note reanchor \
   --root <learning-root> \
   <learning-note-id> \
   --from <old-source-ref> \

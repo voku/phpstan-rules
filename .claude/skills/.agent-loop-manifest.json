@@ -13,7 +13,7 @@
             "source_path": null,
             "source_reference": "resources/skills/agent-hard-constraint-author",
             "source_sha256": "sha256:f0e83624fefac3ae1de9de0674d8fe7a7c20a4709fe7142c90ecd154d6777f73",
-            "representation_sha256": "sha256:f0e83624fefac3ae1de9de0674d8fe7a7c20a4709fe7142c90ecd154d6777f73",
+            "representation_sha256": "sha256:b1990ebe6df46e9349defce58b34cd70f4459d0df41821ba5a3e678d49671f53",
             "adopted": false
         },
         {
@@ -23,7 +23,7 @@
             "source_path": null,
             "source_reference": "resources/skills/agent-learning-consumer",
             "source_sha256": "sha256:6a947b671557e1efe46d9c512a50a71203c0df9f2226ed68c25735fc6c883529",
-            "representation_sha256": "sha256:6a947b671557e1efe46d9c512a50a71203c0df9f2226ed68c25735fc6c883529",
+            "representation_sha256": "sha256:5a339bfaeba6766f3579d19a3f94836d423269da1a9b5376df2b48a6f8bf0c04",
             "adopted": false
         },
         {
@@ -43,7 +43,7 @@
             "source_path": null,
             "source_reference": "resources/skills/agent-learning-note",
             "source_sha256": "sha256:36528d05a5648b20111f86fdc7d517bf32200d556548357121c0c7dc01ef2e17",
-            "representation_sha256": "sha256:36528d05a5648b20111f86fdc7d517bf32200d556548357121c0c7dc01ef2e17",
+            "representation_sha256": "sha256:bf7820dadf37d5e14b00cadb61853fd63aa113b774c16be6841b39ddc72648f0",
             "adopted": false
         },
         {
@@ -233,7 +233,7 @@
             "source_path": null,
             "source_reference": "resources/skills/agent-skill-promotion",
             "source_sha256": "sha256:08ed958c03569156cd7e7f8bf2b93d3064da3ea3e92d1992a3ef920b8c88d247",
-            "representation_sha256": "sha256:08ed958c03569156cd7e7f8bf2b93d3064da3ea3e92d1992a3ef920b8c88d247",
+            "representation_sha256": "sha256:1fc8ea4442889b937305013e204c081a88e49e80d0a7874e73e1bd5597681377",
             "adopted": false
         },
         {

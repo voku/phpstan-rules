@@ -16,7 +16,7 @@ Use this skill when repeated learning should become an executable check. The poi
 3. Export the constraint package before changing enforcement:
 
 ```bash
-vendor/bin/agent-learning constraint-export \
+tools/agent-loop/vendor/bin/agent-learning constraint-export \
   --proposal proposal.2026-06-15.001
 ```
 
@@ -31,7 +31,7 @@ vendor/bin/agent-learning constraint-export \
 
 ```bash
 : "${VALIDATION_JSON:?Set VALIDATION_JSON to an existing reviewed validation report}"
-vendor/bin/agent-learning constraint-loop \
+tools/agent-loop/vendor/bin/agent-learning constraint-loop \
   proposal.2026-06-15.001 \
   --by agent \
   --commit working-tree \

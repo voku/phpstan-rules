@@ -17,7 +17,7 @@ This skill is an agentic authoring layer over Learning's existing deterministic 
 A run is complete only when the authored consolidation result is accepted by:
 
 ```bash
-vendor/bin/agent-learning proposal-import \
+tools/agent-loop/vendor/bin/agent-learning proposal-import \
   --root <learning-root> \
   --input <consolidation-result.json>
 ```
@@ -39,7 +39,7 @@ A candidate is ready for Proposal review. It is not approved or active guidance.
 Start from explicit validated Finding IDs:
 
 ```bash
-vendor/bin/agent-learning prepare \
+tools/agent-loop/vendor/bin/agent-learning prepare \
   --root <learning-root> \
   --finding <finding-id> \
   [--finding <finding-id> ...] \
@@ -153,7 +153,7 @@ Follow the owner rules rather than the example mechanically:
 Run:
 
 ```bash
-vendor/bin/agent-learning proposal-import \
+tools/agent-loop/vendor/bin/agent-learning proposal-import \
   --root <learning-root> \
   --input <consolidation-result.json>
 ```
