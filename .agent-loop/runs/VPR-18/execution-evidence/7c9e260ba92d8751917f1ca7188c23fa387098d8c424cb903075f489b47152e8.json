@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+    "contract_revision": 2,
+    "evidence_kind": "validation",
+    "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T10:57:28+00:00",
+    "reference": "execution-evidence:sha256:7c9e260ba92d8751917f1ca7188c23fa387098d8c424cb903075f489b47152e8",
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.0",
+    "source_digest": "sha256:59c4d2b4ac4b9fc3e7656c364bacadd0c68cae5231128eb8bcae7f2a4f2c1bec",
+    "source_reference": "php vendor/bin/phpunit --no-coverage tests/WithoutBleedingEdgeIntegrationTest.php",
+    "stage_id": "pre-review-validation",
+    "task_id": "VPR-18"
+}

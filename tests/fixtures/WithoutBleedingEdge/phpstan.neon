@@ -1,0 +1,7 @@
+includes:
+	- ../../../rules.neon
+
+parameters:
+	customRulesetUsed: true
+	paths:
+		- EmptyArrayAndShapeFixtures.php

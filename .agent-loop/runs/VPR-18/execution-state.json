@@ -1,0 +1,201 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+    "contract_revision": 2,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+    "history": [
+        {
+            "accepted_at": "2027-01-02T10:56:38+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T10:56:38+00:00",
+                "artifact_references": [],
+                "candidate_revision": "c3804111454e86ad0aa31cad0d8ceddac124320c",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "schema_version": "1.0",
+                "task_id": "VPR-18",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "c3804111454e86ad0aa31cad0d8ceddac124320c",
+                "context_id": "claude-session",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "outcome": "completed",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:4d05b5c6",
+                "summary": "VERIFIED: RuleTestCase loads bleeding edge, so none of the tests sees what a normal analysis reports for array shapes. IfConditionHelper::getLooseEqualResultForConstantArray() decides the case: its array check must stand before the accepts() check. A prototype of the test runs in about 1 s, passes on PHPStan 2.1.56 and 2.4.1 and fails on both with the accepts() check moved. To check in build: that PHPStan's result cache cannot hide a changed rule from the new test.",
+                "task_id": "VPR-18",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T10:57:21+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T10:57:21+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "schema_version": "1.0",
+                "task_id": "VPR-18",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "context_id": "claude-session",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "outcome": "completed",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:ac7c706d",
+                "summary": "Added the test, its fixture and its PHPStan configuration. The test starts the phpstan command as a user does. Checked on PHPStan 2.1.56 and 2.4.1 in the order normal, normal again, moved check, restored: it passes, passes, fails, passes, so the result cache does not hide a changed rule. No rule or message changed.",
+                "task_id": "VPR-18",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T10:57:28+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T10:57:28+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "schema_version": "1.0",
+                "task_id": "VPR-18",
+                "to_stage": "review",
+                "validation_references": [
+                    "execution-evidence:sha256:7c9e260ba92d8751917f1ca7188c23fa387098d8c424cb903075f489b47152e8"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "outcome": "pass",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:cd92a8a68d6331c884b5518f849b028b3406f5617d8daf230b2f5f665ac2cdb1",
+                "summary": "[OK] php vendor/bin/phpunit --no-coverage tests/WithoutBleedingEdgeIntegrationTest.php",
+                "task_id": "VPR-18",
+                "validation_references": [
+                    "execution-evidence:sha256:7c9e260ba92d8751917f1ca7188c23fa387098d8c424cb903075f489b47152e8"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T10:59:24+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T10:59:24+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:aade1867ab110249324988c172d55736f2b965358769727762f5bf13630c0a9d",
+                    "execution-evidence:sha256:686b6b614bcf7e9e15061ed3fd1e7a94180a7cda004df3c1fb2f9d758064cb3f",
+                    "execution-evidence:sha256:ec9c02ae90a5404722141be04bb7981fe5f8edeec73b7135d57eba8453dcfaa2"
+                ],
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "from_stage": "review",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "schema_version": "1.0",
+                "task_id": "VPR-18",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:aade1867ab110249324988c172d55736f2b965358769727762f5bf13630c0a9d",
+                    "execution-evidence:sha256:686b6b614bcf7e9e15061ed3fd1e7a94180a7cda004df3c1fb2f9d758064cb3f",
+                    "execution-evidence:sha256:ec9c02ae90a5404722141be04bb7981fe5f8edeec73b7135d57eba8453dcfaa2"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "context_id": "vpr18-fresh-reviewer",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "observations": [
+                    "PHP 7.4 was not run: no 7.4 binary here. CI for PHP 7.4 with PHPStan 2.1.56 is the proof and has to be green before merge.",
+                    "tests/WithoutBleedingEdgeIntegrationTest.php:34 reads stdout to the end before stderr. It could only hang if phpstan wrote more than 64 KB to stderr."
+                ],
+                "outcome": "pass",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "stage_id": "review",
+                "submission_id": "submission:review:1:b1e1764f",
+                "summary": "The diff meets the Contract. On fresh exports of the candidate (PHP 8.3.6) the new test and the full suite pass on PHPStan 2.1.56 and 2.4.1; with the accepts() check moved in front of the array check, only the new test fails on both versions. PHP 7.4 was not run here, only judged from the syntax and API used. No rule or message changes.",
+                "task_id": "VPR-18",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T10:59:34+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T10:59:34+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "schema_version": "1.0",
+                "task_id": "VPR-18",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:59abf13e0a6131ed1d7ab507bee985bfec114a1e8baf7056dda1f8d259505dbd",
+                    "execution-evidence:sha256:463761b9b3f4ad4d06e872d6deff4dd2343b00098a5ffd3b09e56aa335376e14"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+                "consistency_references": [
+                    "execution-evidence:sha256:3e7455b8e1959614b398bf0020f130a0ed9cf90f858776edf052178bdbe74771"
+                ],
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+                "outcome": "pass",
+                "run_id": "run:VPR-18:38e0666a3259b14f",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:951f84e82e93aacb7e01543bb009a0360b39cb6aefbb11e713ff715042e73b3d",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task VPR-18: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/phpstan-rules/.agent-loop/tasks\n[OK] board: task VPR-18 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:VPR-18:38e0666a3259b14f binds active Session 2027-01-02-vpr-18-r2-dc4459fe to approved Contract revision 2\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phpstan-rules/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: VPR-18 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] php vendor/bin/phpunit -c phpunit.xml (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] php vendor/bin/phpstan analyse (executed; not reused: an earlier command executed)",
+                "task_id": "VPR-18",
+                "validation_references": [
+                    "execution-evidence:sha256:59abf13e0a6131ed1d7ab507bee985bfec114a1e8baf7056dda1f8d259505dbd",
+                    "execution-evidence:sha256:463761b9b3f4ad4d06e872d6deff4dd2343b00098a5ffd3b09e56aa335376e14"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.0",
+    "task_id": "VPR-18"
+}

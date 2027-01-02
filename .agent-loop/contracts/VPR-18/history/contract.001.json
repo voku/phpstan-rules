@@ -1,0 +1,41 @@
+{
+    "acceptance_criteria": [
+        "The new test runs IfConditionRule without bleeding edge on a comparison of [] with a parameter of the type non-empty-array{a?: string, b?: int}, and expects both messages that the rule gives today.",
+        "With the accepts() check of IfConditionHelper::getLooseEqualResultForConstantArray() moved in front of the array check, the new test fails on PHPStan 2.4.1, while the rest of the suite still passes. The moved check is only tried and not part of the change."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "c3804111454e86ad0aa31cad0d8ceddac124320c",
+    "behavior_anchors": [],
+    "created_at": "2027-01-02T09:40:46+00:00",
+    "goal": "A test fails when the finding for an empty array compared with a non-empty array shape is lost in an analysis without PHPStan's bleeding edge, which is what most users of the rules run.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Points 2 and 3 of the card (no array hint for an arm that is a binary operator, names with bytes that are not valid UTF-8) stay open, and no rule or message changes.",
+        "The other rule tests keep running with bleeding edge only. All 243 pass without it today too, so there is no difference to record for them."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "pre_review_validation": [
+        "php vendor/bin/phpunit --no-coverage tests/ArrayShapeWithoutBleedingEdgeTest.php"
+    ],
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "tests/ArrayShapeWithoutBleedingEdgeTest.php",
+        "tests/fixtures/EmptyArrayAndShapeFixtures.php"
+    ],
+    "status": "superseded",
+    "tags": [],
+    "task_id": "VPR-18",
+    "updated_at": "2027-01-02T10:25:24+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php vendor/bin/phpstan analyse"
+    ]
+}
