@@ -40,7 +40,7 @@ Use this skill when a project wants to run `voku/agent-learning` locally. The go
 
 ```bash
 # A lesson nobody has confirmed yet: a candidate, then the decision of a human.
-vendor/bin/agent-learning finding-capture \
+tools/agent-loop/vendor/bin/agent-learning finding-capture \
   --task PROJECT-123 \
   --by agent \
   --scope src/ \
@@ -48,12 +48,12 @@ vendor/bin/agent-learning finding-capture \
   --hypothesis "Possible reusable explanation." \
   --evidence "Where it was observed."
 
-vendor/bin/agent-learning finding-transition finding.2026-06-15.001 validated \
+tools/agent-loop/vendor/bin/agent-learning finding-transition finding.2026-06-15.001 validated \
   --by <human> \
   --conclusion "What the human confirmed."
 
 # A conclusion a human has already confirmed: one step.
-vendor/bin/agent-learning finding-create \
+tools/agent-loop/vendor/bin/agent-learning finding-create \
   --task PROJECT-123 \
   --session session_PROJECT-123 \
   --by agent \
@@ -65,7 +65,7 @@ vendor/bin/agent-learning finding-create \
   --sensitivity public \
   --evidence-json '{"type":"manual_verification","summary":"Reproduced locally."}'
 
-vendor/bin/agent-learning finding-classify \
+tools/agent-loop/vendor/bin/agent-learning finding-classify \
   finding.2026-06-15.001 \
   NO_DURABLE_LEARNING \
   --pattern-key phpstan.rule.fixtures.stay.out.of.process \
@@ -73,12 +73,12 @@ vendor/bin/agent-learning finding-classify \
   --when "A new validated manifestation strengthens the same pattern." \
   --then "Preserve lineage without creating new soft guidance."
 
-vendor/bin/agent-learning validate
-vendor/bin/agent-learning prepare --task PROJECT-123
-vendor/bin/agent-learning proposal-validate --proposal proposal.2026-06-15.001.json
+tools/agent-loop/vendor/bin/agent-learning validate
+tools/agent-loop/vendor/bin/agent-learning prepare --task PROJECT-123
+tools/agent-loop/vendor/bin/agent-learning proposal-validate --proposal proposal.2026-06-15.001.json
 : "${RECALL_SELECTION_HISTORY:?Set RECALL_SELECTION_HISTORY to the immutable recall-selection history path}"
 : "${GUIDANCE_OUTCOME_HISTORY:?Set GUIDANCE_OUTCOME_HISTORY to the immutable per-guidance outcome history path}"
-vendor/bin/agent-learning guidance-evaluate --selection-history "$RECALL_SELECTION_HISTORY" --outcome-history "$GUIDANCE_OUTCOME_HISTORY"
+tools/agent-loop/vendor/bin/agent-learning guidance-evaluate --selection-history "$RECALL_SELECTION_HISTORY" --outcome-history "$GUIDANCE_OUTCOME_HISTORY"
 ```
 
 ## From validated Finding to applied memory or skill guidance
@@ -104,13 +104,13 @@ Follow the owner diagnostic. When the target still satisfies the proposal's revi
 
 ```bash
 # Automated verification and re-anchoring when guidance wording is unchanged:
-vendor/bin/agent-learning proposal-reanchor --auto
+tools/agent-loop/vendor/bin/agent-learning proposal-reanchor --auto
 
 # Or targeted to one file:
-vendor/bin/agent-learning proposal-reanchor MEMORY.md --auto
+tools/agent-loop/vendor/bin/agent-learning proposal-reanchor MEMORY.md --auto
 
 # Or with explicit actor and reason:
-vendor/bin/agent-learning proposal-reanchor MEMORY.md \
+tools/agent-loop/vendor/bin/agent-learning proposal-reanchor MEMORY.md \
   --by maintainer \
   --reason 'The shared guidance file changed legitimately outside this proposal.'
 ```
@@ -120,25 +120,25 @@ vendor/bin/agent-learning proposal-reanchor MEMORY.md \
 When consolidation already recorded the triage on a candidate Proposal (`learning_decision`, `pattern_key`, `validation_case`), copy it onto the cited Finding instead of retyping it:
 
 ```bash
-vendor/bin/agent-learning finding-classify finding.2026-06-15.001 \
+tools/agent-loop/vendor/bin/agent-learning finding-classify finding.2026-06-15.001 \
   --from-proposal proposal.2026-06-16.001
 ```
 
-It requires a candidate Proposal that cites the Finding, refuses `--pattern-key`/`--given`/`--when`/`--then` alongside it, and checks an explicit classification argument against the Proposal. It does not approve, reject or apply the Proposal: a Memory candidate whose `learning_decision` is `ADD_LEARNING_NOTE` still needs its own named closure once the LearningNote exists. Close it with `proposal-reject`; `proposal-acknowledge` only accepts candidates whose `action` is `NO_DURABLE_LEARNING` and refuses any other action.
+It requires a candidate Proposal that cites the Finding, refuses `--pattern-key`/`--given`/`--when`/`--then` alongside it, and checks an explicit classification argument against the Proposal. It does not approve, reject or apply the Proposal: a Memory candidate whose `learning_decision` is `ADD_LEARNING_NOTE` still needs its own named closure once the LearningNote exists. Close it with `proposal-reject`; `proposal-acknowledge` only accepts candidates whose `action` is `NO_DURABLE_LEARNING` and refuses any other action. Rejecting it also settles the Finding: if the note has no `repository_evidence`, neither the note nor the Finding reaches a later task.
 
 For a Finding already classified `ADD_LEARNING_NOTE`, the deterministic LearningNote boundary is separate:
 
 ```bash
-vendor/bin/agent-learning-note prepare \
+tools/agent-loop/vendor/bin/agent-learning-note prepare \
   --finding finding.2026-06-15.001
 
 # Author one bounded candidate with the package-owned agent-learning-note skill.
 
-vendor/bin/agent-learning-note publish \
+tools/agent-loop/vendor/bin/agent-learning-note publish \
   --input learning-note-candidate.json
 ```
 
-`finding-create` writes one `status=validated` record, so use it only for a conclusion a human confirmed. It allocates its ID when `--id` is omitted, and creates `findings/validated/` when needed. Repeat `--scope` and `--evidence-json` for multiple values. Scope decides where the lesson can be delivered later: a LearningNote inherits it, and Recall selects the note only for tasks touching that scope. When the lesson is about a decision whose home is wider than the incident's files, add that home as another `--scope`. A file scope matches only that file, so use the directory when the lesson must reach sibling files; add the owner class file as well only when tasks touching that file also need the note. If every entry is a single file, the output carries a non-blocking `scope_advisories` entry `scope_names_only_files`. `finding-id` remains available when an ID must be allocated before the record can be created.
+`finding-create` writes one `status=validated` record, so use it only for a conclusion a human confirmed. It allocates its ID when `--id` is omitted, and creates `findings/validated/` when needed. Repeat `--scope` and `--evidence-json` for multiple values. Scope decides where the lesson can be delivered later: a LearningNote inherits it, and Recall selects the note only for tasks touching that scope or sharing a tag. Recall versions newer than 0.31.5 also offer the open Finding itself, only for tasks touching its scope; with older ones a Finding reaches no task until a note or guidance carries it. A Finding without a scope is never offered, and neither is one that names only `*` or `/`, or only the changelog or the Composer lock file at the project root. When the lesson is about a decision whose home is wider than the incident's files, add that home as another `--scope`. A file scope matches that file, and in the same newer versions a task planned for a directory above it, but no sibling file, so use the directory when the lesson must reach sibling files; add the owner class file as well only when tasks touching that file also need the note. If every entry is a single file, the output carries a non-blocking `scope_advisories` entry `scope_names_only_files`. `finding-id` remains available when an ID must be allocated before the record can be created.
 
 Use `--task-id-pattern` when the consuming project does not use the default ticket format.
 

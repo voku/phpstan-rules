@@ -15,21 +15,22 @@ metadata:
 
 ## Navigation Decision Table
 
-| Question / Target | Primary Tool Command | Follow-up Verification |
+Choose by the question, not by habit. For a known file, name or literal, text search and a bounded read are enough. The map adds relationships that text search cannot establish, such as which of several same-named methods a call reaches, inheritance, or the impact of a change. It is a choice, not a requirement. Whichever you use, check it against the real source.
+
+| Question / Target | Tool Command | Follow-up Verification |
 |---|---|---|
-| Named class/method/function | `tools/agent-loop/vendor/bin/agent-loop map scope '<symbol>' --format=toon` | Read exact source range reported |
+| Named class/method/function | `rg -F '<name>'` or `tools/agent-loop/vendor/bin/agent-loop map scope '<symbol>' --format=toon` | Read exact source range reported |
 | Method edit preparation | `tools/agent-loop/vendor/bin/agent-loop map context '<symbol>' --format=toon` | Inspect callers, callees, tests |
 | Exact callers / callees | `tools/agent-loop/vendor/bin/agent-loop map callers '<symbol>' --format=toon`<br>`tools/agent-loop/vendor/bin/agent-loop map callees '<symbol>' --format=toon` | Verify call sites in calling files |
 | File-scoped symbols | `tools/agent-loop/vendor/bin/agent-loop map file <path> --format=toon` | Inspect classes/methods in file |
-| Approximate keyword search | `tools/agent-loop/vendor/bin/agent-loop map query <term> --format=toon`<br>`tools/agent-loop/vendor/bin/agent-loop map related <term> --format=toon` | Switch to `map scope` once identity resolved |
+| Approximate keyword search | `tools/agent-loop/vendor/bin/agent-loop map query <term> --format=toon`<br>`tools/agent-loop/vendor/bin/agent-loop map related <term> --format=toon` | Verify the matches in source |
 | Diff symbol changes | `tools/agent-loop/vendor/bin/agent-loop map changed --base=<ref> --format=toon` | Inspect modified public symbols |
 | Unfamiliar repository | `tools/agent-loop/vendor/bin/agent-loop map discover --limit=10`<br>`tools/agent-loop/vendor/bin/agent-loop map discover --region=<region-id>` | Narrow to region, then symbol `scope` |
 | Deep change impact | `tools/agent-loop/vendor/bin/agent-loop map impact '<symbol>' --depth=2` | Inspect uncertain propagation paths |
 | Temporal co-change | `tools/agent-loop/vendor/bin/agent-loop map history coupling --commits=100 --top=20`<br>`tools/agent-loop/vendor/bin/agent-loop map history claims --commits=100` | Verify claims in current source |
-| Literal/config/template | `rg '<pattern>'` or `rg --files` | Only when Map cannot model the entity |
+| Literal/config/template | `rg '<pattern>'` or `rg --files` | Read the matches in source |
 
 Never dump generated `.agent-loop/map` databases. Map output is navigation coordinates; verify against real source.
-Do not use text search to rediscover a PHP identity that `scope` already resolves.
 `map history claims` is a heuristic lead, never source truth. Do not run `history observe` during investigation; record history only at a clean Git checkpoint.
 Read-only: locate and report without editing.
 
@@ -64,7 +65,7 @@ When history is relevant, append a compact evidence summary to the normal `STATU
 
 ### Changes A Merge Dropped
 
-Default `git log` and pickaxe do not diff merge commits, and `git blame` cannot show deleted code. A path-limited `git log` or pickaxe without `--follow` also simplifies history: where a merge kept one parent's version of the path, Git walks only that parent, so the commit that added the content on the other side never appears (#1497: from `019f5a29` the plain pickaxe printed nothing for 4 of the 5 reverted files). `--follow` walks both parents and lists the adding commit, but it still does not diff merges, so it shows the addition and not the removal. An empty path-limited result is therefore not evidence; check `git merge-base --is-ancestor <adding-commit> HEAD`, or search with `--full-history` or `-m` from the start. A merge can remove intended work together with the tests that would catch the loss, so the merged revision's own tests still pass (#1497: its own `PipelineCandidateDriftTest.php` passed with 20 tests, the known-good 24-test version failed 3). Suspect this when a commit that adds the missing content is reachable from HEAD, the content is absent at HEAD, and no non-merge commit removes it. Then:
+Default `git log` and pickaxe do not diff merge commits, and `git blame` cannot show deleted code. A path-limited `git log` or pickaxe without `--follow` also simplifies history: where a merge kept one parent's version of the path, Git walks only that parent, so the commit that added the content on the other side never appears. `--follow` walks both parents and lists the adding commit, but it still does not diff merges, so it shows the addition and not the removal. An empty path-limited result is therefore not evidence; check `git merge-base --is-ancestor <adding-commit> HEAD`, or search with `--full-history` or `-m` from the start. A merge can remove intended work together with the tests that would catch the loss, so the merged revision's own tests still pass. Suspect this when a commit that adds the missing content is reachable from HEAD, the content is absent at HEAD, and no non-merge commit removes it. Then:
 
 ```bash
 # -m diffs each merge against each parent, so it also lists merges that only brought the content in;
@@ -77,7 +78,7 @@ git --no-pager diff --stat <merge>^1 <merge>          # what the merge brought i
 git --no-pager diff --stat <merge>^2 <merge>          # what the merged-in side lost; for "merge main into branch", paths beyond the branch's own scope are suspects
 ```
 
-Choose a literal that `git grep -F` does not find at HEAD in that path; the filter cannot see a merge that removed only some occurrences. Do not cap the unfiltered `-m` list with `--max-count`: on a busy history later merge-ins fill it and push the culprit out (#1497: 24 hits for `src/Execution/ExecutionGateway.php` from main, the culprit at position 15). A `-m` hit says only that the literal's count changed against one parent; read the direction from the parent diffs (or `git --no-pager show -m --format= <merge> -- src/path.php`, bounded as above) before calling it a removal. A remaining hit can also be an enabling cause, such as an ours-merge that recorded the content as merged while discarding it, rather than the merge that reverted it.
+Choose a literal that `git grep -F` does not find at HEAD in that path; the filter cannot see a merge that removed only some occurrences. Do not cap the unfiltered `-m` list with `--max-count`: on a busy history later merge-ins fill it and push the culprit out. A `-m` hit says only that the literal's count changed against one parent; read the direction from the parent diffs (or `git --no-pager show -m --format= <merge> -- src/path.php`, bounded as above) before calling it a removal. A remaining hit can also be an enabling cause, such as an ours-merge that recorded the content as merged while discarding it, rather than the merge that reverted it.
 
 `git show --remerge-diff <merge>` shows only how the recorded merge differs from Git's automatic merge result. It cannot reveal a revert that the automatic merge itself produced without a conflict; an empty remerge-diff is not evidence that the merge kept the other side's work.
 
@@ -89,16 +90,18 @@ History yields suspects; behavior confirms them. When the diagnosis depends on i
 
 ### Bad
 ```bash
-# Grepping repository repeatedly to find class declaration and callers
-grep -rn "class UserService" src/
+# Taking every `->save(` match for a call to UserService::save
 grep -rn -e "->save(" src/
 ```
 
 ### Good
 ```bash
-# Exact structural resolution via map scope and context
-tools/agent-loop/vendor/bin/agent-loop map scope 'App\Service\UserService::save' --format=toon
-tools/agent-loop/vendor/bin/agent-loop map context 'App\Service\UserService::save' --format=toon
+# Several classes may have save(): find the matches, then establish each receiver in source
+grep -rn -e "->save(" src/
+
+# Or, instead of reading every match: ask the map, then check in source the callers and unresolved calls it lists;
+# each list stops at --limit and reports how many it left out
+tools/agent-loop/vendor/bin/agent-loop map callers 'App\Service\UserService::save' --format=toon
 ```
 
 ## Terminal Result Contract

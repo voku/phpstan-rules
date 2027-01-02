@@ -26,7 +26,6 @@ metadata:
 | Exact-symbol Architecture Intent | `<itp-path>/itp-context-summarize <file>` | After repository-appropriate navigation identifies an annotated edit target, summarize it before the first edit |
 | Concept Architecture Search | `<itp-path>/itp-context-query var/itp-context --text='<concepts>'` | Search exported architecture intent when the relevant symbol is not yet known |
 | PHPStan Repair Context | Repository PHPStan command (for example `composer phpstan`) | PHPStan diagnostics; configured Agent Format + ITP integration can add advisory ITP notices for diagnosed annotated files |
-| Scoped Method Edit | `tools/agent-loop/vendor/bin/agent-loop edit '<Class>::<method>' --runner=auto --replace-old='<old>' --replace-new='<new>' -- '<purpose>'` | Deterministic mechanical edit |
 
 Use the repository-appropriate navigation method to identify the likely source
 target; use Map when structural navigation adds value. Before proposing the
@@ -43,24 +42,7 @@ repository configures Agent Format with ITP integration, a diagnosed annotated
 file can add advisory ITP notices. Even then, a green run emits no ITP notice
 and does not replace the pre-edit symbol summary.
 
-### Bad vs Good Context Construction
-
-### Bad
-```bash
-# Duplicating Recall schemas or hand-editing generated artifacts
-vim .agent-loop/recall/TASK-1/facts.json
-# Bypassing the contract gate and implementing without ready state
-```
-
-### Good
-```bash
-# Governed contract compilation and persistence
-tools/agent-loop/vendor/bin/agent-loop workflow context TASK-1 --max-lines 120 --max-bytes 12000
-tools/agent-loop/vendor/bin/agent-loop workflow contract TASK-1 \
-  --status ready \
-  --from .agent-loop/recall/TASK-1/contract.md \
-  --by model-agent
-```
+Do not hand-edit generated artifacts (for example `facts.json`, `system.md`, `recall.bundle.json`); `recall-log.draft.json` is the one you complete before logging it. When the task requires an L2 execution contract, do not start implementing before it is `ready`; `ready` does not replace Contract approval.
 
 ## Review and Outcome Flow
 

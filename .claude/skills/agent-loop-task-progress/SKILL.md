@@ -41,30 +41,6 @@ tools/agent-loop/vendor/bin/agent-loop session record <task-id> \
 
 Triggers must be observable ("Revisit when latency > 200ms"), not speculative ("Revisit later if needed").
 
-### Bad vs Good Progress Recording
-
-### Bad
-```bash
-# Dumping whole terminal logs or vague unverified notes
-tools/agent-loop/vendor/bin/agent-loop session record TASK-1 --kind note --title "Tests" --body "$(cat /tmp/full-test-run.log)"
-tools/agent-loop/vendor/bin/agent-loop session checkpoint TASK-1 --title "Progress" --body "Done with some stuff, looks good."
-```
-
-### Good
-```bash
-# Exact commands, exit codes, and bounded decisions
-tools/agent-loop/vendor/bin/agent-loop session validation record TASK-1 \
-  --contract-revision 1 \
-  --command "vendor/bin/phpunit tests/Unit/ParserTest.php" \
-  --status passed \
-  --exit-code 0 \
-  --by model-agent
-
-tools/agent-loop/vendor/bin/agent-loop session checkpoint TASK-1 \
-  --title "Ready for review" \
-  --body "Implementation complete; full diff inspected; required validation evidence recorded."
-```
-
 ## Before Review & Close
 
-Record the "Ready for review" checkpoint, then follow the current `next_action`. Use `agent-loop-review-close` when it asks for review or close-out. Do not duplicate review or close choreography here.
+Record the "Ready for review" checkpoint only after implementation is complete, you have inspected the full diff and required validation evidence is recorded. Then follow the current `next_action`. Use `agent-loop-review-close` when it asks for review or close-out. Do not duplicate review or close choreography here.
