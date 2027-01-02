@@ -1,0 +1,116 @@
+{
+    "base_commit": "c3804111454e86ad0aa31cad0d8ceddac124320c",
+    "contract_revision": 2,
+    "contract_source": {
+        "path": ".agent-loop/contracts/VPR-18/contract.json",
+        "sha256": "sha256:096e13f8b8278f62e5e6a1ba4b04fe499f5ee22f384d51368a43ae472e9ef16a"
+    },
+    "digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+    "kind": "governed_execution_plan",
+    "prepared_at": "2027-01-02T10:56:26+00:00",
+    "profile": "surgical",
+    "roles": [
+        {
+            "id": "investigator",
+            "may_mutate": false,
+            "required_capabilities": [
+                "inspect",
+                "report"
+            ]
+        },
+        {
+            "id": "builder",
+            "may_mutate": true,
+            "required_capabilities": [
+                "inspect",
+                "mutate",
+                "validate"
+            ]
+        },
+        {
+            "id": "reviewer",
+            "may_mutate": false,
+            "required_capabilities": [
+                "inspect",
+                "review"
+            ]
+        }
+    ],
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.0",
+    "stages": [
+        {
+            "id": "investigate",
+            "kind": "agent",
+            "may_mutate": false,
+            "requires": [],
+            "role": "investigator",
+            "transitions": {
+                "completed": "build"
+            }
+        },
+        {
+            "id": "build",
+            "kind": "agent",
+            "may_mutate": true,
+            "requires": [
+                "investigate"
+            ],
+            "role": "builder",
+            "transitions": {
+                "completed": "pre-review-validation"
+            }
+        },
+        {
+            "id": "pre-review-validation",
+            "kind": "deterministic",
+            "may_mutate": false,
+            "requires": [
+                "build"
+            ],
+            "role": null,
+            "transitions": {
+                "failed": "build",
+                "pass": "review"
+            }
+        },
+        {
+            "context_policy": "fresh_required",
+            "id": "review",
+            "kind": "agent",
+            "may_mutate": false,
+            "requires": [
+                "build",
+                "pre-review-validation"
+            ],
+            "role": "reviewer",
+            "transitions": {
+                "changes_required": "build",
+                "pass": "verify"
+            }
+        },
+        {
+            "id": "verify",
+            "kind": "deterministic",
+            "may_mutate": false,
+            "requires": [
+                "review"
+            ],
+            "role": null,
+            "transitions": {
+                "failed": "build",
+                "pass": null
+            }
+        }
+    ],
+    "task_id": "VPR-18",
+    "validation_policy": {
+        "acceptance": [
+            "php vendor/bin/phpunit -c phpunit.xml",
+            "php vendor/bin/phpstan analyse"
+        ],
+        "pre_review": [
+            "php vendor/bin/phpunit --no-coverage tests/WithoutBleedingEdgeIntegrationTest.php"
+        ]
+    }
+}

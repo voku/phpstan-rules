@@ -1,0 +1,30 @@
+{
+    "contract_revision": 2,
+    "contract_sha256": "sha256:096e13f8b8278f62e5e6a1ba4b04fe499f5ee22f384d51368a43ae472e9ef16a",
+    "implementation_snapshot": "sha256:395a775f242c140ef8c685da0567091666c9ae46397744d40f02db24b3d36389",
+    "kind": "run_verification_receipt",
+    "obligations": [
+        {
+            "command": "php vendor/bin/phpunit -c phpunit.xml",
+            "duration_ms": 9809,
+            "executed_at": "2027-01-02T10:59:15+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        },
+        {
+            "command": "php vendor/bin/phpstan analyse",
+            "duration_ms": 3155,
+            "executed_at": "2027-01-02T10:59:18+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        }
+    ],
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.1",
+    "source_session_id": "2027-01-02-vpr-18-r2-dc4459fe",
+    "task_id": "VPR-18",
+    "verdict": "satisfied",
+    "verified_at": "2027-01-02T10:59:43+00:00"
+}

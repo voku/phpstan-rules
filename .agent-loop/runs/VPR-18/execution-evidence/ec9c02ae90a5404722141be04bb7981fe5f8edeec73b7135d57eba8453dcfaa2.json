@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:c3804111454e86ad0aa31cad0d8ceddac124320c:2c84bbe3a79bca09e89637fa87538ddbacdf5bf6",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T10:59:24+00:00",
+    "reference": "execution-evidence:sha256:ec9c02ae90a5404722141be04bb7981fe5f8edeec73b7135d57eba8453dcfaa2",
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.0",
+    "source_digest": "sha256:16b16844976e39eb5d0584bf2116c7166bd2bda1e8fe06cab772a059ec0a6196",
+    "source_reference": "workspace-file:tests/fixtures/WithoutBleedingEdge/phpstan.neon",
+    "stage_id": "review",
+    "task_id": "VPR-18"
+}

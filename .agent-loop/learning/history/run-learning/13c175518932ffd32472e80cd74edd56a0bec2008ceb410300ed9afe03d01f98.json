@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "decision": "no_durable_learning",
+    "decided_by": "claude",
+    "decided_at": "2027-01-02T10:59:43+00:00",
+    "reason": "What was learned, that RuleTestCase turns on bleeding edge and a normal analysis does not, stands in the docblock of the new test, where the next person who changes these rules reads it. The two review observations concern only CI on PHP 7.4 and a pipe limit that was not reached.",
+    "finding_ids": [],
+    "follow_up_ref": null,
+    "contract_revision": 2,
+    "implementation_snapshot": "sha256:395a775f242c140ef8c685da0567091666c9ae46397744d40f02db24b3d36389",
+    "validation_evidence_sha256": "sha256:596631fbd7e7ad917a25288a1e2d8023ce66a134176b8264c2e001a641aecbdf",
+    "review_evidence_sha256": "sha256:70d148377409cb174100aec7cb48f6f1eff76c34d94c8ce71f9ed57af6184198"
+}

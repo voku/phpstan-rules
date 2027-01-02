@@ -1,0 +1,195 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2027-01-02T10:44:32+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "content_binding": {
+                "contract_sha256": "sha256:67952d108b86033efa2183849dfdd009c8f1e28e30901c5ed6a592ed08b10198",
+                "status": "verified"
+            },
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "claude",
+            "source": {
+                "path": ".agent-loop/contracts/VPR-18/contract.json",
+                "sha256": "sha256:096e13f8b8278f62e5e6a1ba4b04fe499f5ee22f384d51368a43ae472e9ef16a"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "VPR-18",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:38c84c78ce3d889cfcf0cd8f6340f7323ee220947f256644a3bb8b0584ad3b8d"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan VPR-18 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:395a775f242c140ef8c685da0567091666c9ae46397744d40f02db24b3d36389",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-18:38e0666a3259b14f",
+            "source": {
+                "path": ".agent-loop/runs/VPR-18/verification.json",
+                "sha256": "sha256:0b46921c2dac17353763f3764b03d512b39af95912b35b101353a23b229a6975"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The new test runs the real phpstan command without bleeding edge on a comparison of [] with a parameter of the type non-empty-array{a?: string, b?: int}, and expects exactly the two findings that the rules give today.",
+                "With the accepts() check of IfConditionHelper::getLooseEqualResultForConstantArray() moved in front of the array check, the new test fails on PHPStan 2.4.1 and on 2.1.56, while the rest of the suite still passes. The moved check is only tried and not part of the change.",
+                "The new test passes on PHPStan 2.4.1 and on 2.1.56, the two versions that CI pins, and it runs on PHP 7.4."
+            ],
+            "content_sha256": "sha256:67952d108b86033efa2183849dfdd009c8f1e28e30901c5ed6a592ed08b10198",
+            "goal": "A test fails when the finding for an empty array compared with a non-empty array shape is lost in an analysis without PHPStan's bleeding edge, which is what most users of the rules run.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/VPR-18/contract.json",
+                "sha256": "sha256:096e13f8b8278f62e5e6a1ba4b04fe499f5ee22f384d51368a43ae472e9ef16a"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/VPR-18/contract.json",
+                "sha256": "sha256:096e13f8b8278f62e5e6a1ba4b04fe499f5ee22f384d51368a43ae472e9ef16a"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:d253f58cdd761907127ec2a078eb58287f6e76ebfe8d0202f31cc3acb5d5bf81",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/VPR-18/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "surgical",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2027-01-02T10:59:43+00:00",
+            "decided_by": "claude",
+            "decision": "no_durable_learning",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-18:38e0666a3259b14f",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/13c175518932ffd32472e80cd74edd56a0bec2008ceb410300ed9afe03d01f98.json",
+                "sha256": "sha256:3c6485cc90ea338218da871d4fb66404b6d446973df28b75360f2ed8f56eb4fc"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "state": "missing"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:VPR-18:38e0666a3259b14f",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "6459fda76814dd29a8cf69b4d7d3ec51ef410788805953b52a57633e182e8939",
+            "compilation_id": "compilation.VPR-18.2027-01-02-105626.afdb7c66",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "61bbde795c62745fbacb6d592438e2d8c7ba249f35c27fa9305b2c7aded7588d",
+            "source": {
+                "path": ".agent-loop/recall/VPR-18/meta.json",
+                "sha256": "sha256:b137204e4ed7005f118dae2f98a12029dc69b82161337580176a1c82b16a45a1"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/VPR-18/reviews/VPR-18.blindspots.json",
+                "sha256": "sha256:70d148377409cb174100aec7cb48f6f1eff76c34d94c8ce71f9ed57af6184198"
+            },
+            "state": "ok"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "c3804111454e86ad0aa31cad0d8ceddac124320c",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2027-01-02-vpr-18-r2-dc4459fe",
+            "source": {
+                "path": ".agent-loop/sessions/2027-01-02-vpr-18-r2-dc4459fe/session.json",
+                "sha256": "sha256:eea358b2b517790447ecf8d5e59e2ffd806fde9515b458bbdf61ea5726a81442"
+            },
+            "state": "done",
+            "task_id": "VPR-18"
+        },
+        "verification": {
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:395a775f242c140ef8c685da0567091666c9ae46397744d40f02db24b3d36389",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:VPR-18:38e0666a3259b14f",
+            "source": {
+                "path": ".agent-loop/runs/VPR-18/verification.json",
+                "sha256": "sha256:0b46921c2dac17353763f3764b03d512b39af95912b35b101353a23b229a6975"
+            },
+            "source_session_id": "2027-01-02-vpr-18-r2-dc4459fe",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:VPR-18:38e0666a3259b14f",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "VPR-18"
+}
